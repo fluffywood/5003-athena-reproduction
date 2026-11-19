@@ -35,6 +35,7 @@ Mac 上已验证数据库初始化、候选计划生成和 983 条作者记录�
 | 配置脚本及复现改动 | [setup.sh](setup.sh) · [Athena 源码与配置](Athena) |
 | 论文解读与实验计划 | [Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>) |
 | Athena 上游代码 | [固定提交 d5d52e9](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e) |
+| MoEPlan 源码 | [Jason010122/MoEPlan](https://github.com/Jason010122/MoEPlan) |
 | 原始论文和数据 | [Athena DOI](https://doi.org/10.1145/3725395) · [MoEPlan DOI](https://doi.org/10.1145/3800575) · [JOB IMDb 归档](https://event.cwi.nl/da/job/imdb.tgz) |
 
 脚本会把 IMDb 原始归档下载到本地。新训练的模型也保存在本地，论文可通过上面的 DOI 链接访问。
