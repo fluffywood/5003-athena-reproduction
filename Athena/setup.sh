@@ -101,47 +101,8 @@ if ! "${compose[@]}" up -d --no-build --wait --wait-timeout 900 postgres; then
 fi
 
 printf '%s\n' 'Checking the database and the shared candidate file...'
-"${compose[@]}" run --rm --no-deps -T --user "$(id -u):$(id -g)" "$client" python - "$mode" <<'PY'
-import os
-from pathlib import Path
-import subprocess
-import sys
-
-import psycopg2
-
-plans = Path(os.environ['ATHENA_PLANS_FILE'])
-original_mtime = plans.stat().st_mtime_ns
-with psycopg2.connect(dbname='imdb', host='localhost') as connection, connection.cursor() as cursor:
-    cursor.execute("SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public'")
-    tables = cursor.fetchone()[0]
-    cursor.execute('SELECT count(*) FROM public.title')
-    titles = cursor.fetchone()[0]
-    if (tables, titles) != (21, 2528312):
-        raise SystemExit(f'Unexpected IMDb contents: {tables} tables, {titles} titles')
-    cursor.execute('SHOW pg_hint_plan.enable_hint')
-    if cursor.fetchone()[0] != 'on':
-        raise SystemExit('pg_hint_plan is disabled')
-    cursor.execute('SET enable_join_order_plans = on')
-    cursor.execute('SET geqo_threshold = 20')
-    cursor.execute('EXPLAIN ' + Path('workloads/JOB/1a.sql').read_text())
-
-if plans.stat().st_mtime_ns == original_mtime or not plans.read_text().strip():
-    raise SystemExit('PostgreSQL did not update the shared candidate file')
-print(f'IMDb ready: {tables} tables, {titles:,} titles, and candidate plans are visible.', flush=True)
-
-if sys.argv[1] == 'gpu':
-    import torch
-
-    if not torch.cuda.is_available():
-        raise SystemExit('PyTorch cannot access CUDA in the training container')
-    values = torch.ones((8, 8), device='cuda')
-    if (values @ values)[0, 0].item() != 8:
-        raise SystemExit('PyTorch CUDA calculation failed')
-    for entry in ('src/Athena/train.py', 'src/Athena/test.py'):
-        subprocess.run([sys.executable, entry, '--help'], stdout=subprocess.DEVNULL, check=True)
-    print(f'PyTorch {torch.__version__}, CUDA {torch.version.cuda}, GPU {torch.cuda.get_device_name(0)}')
-    print('Athena training and inference entry points loaded successfully.')
-PY
+"${compose[@]}" run --rm --no-deps -T --user "$(id -u):$(id -g)" "$client" \
+    python scripts/check_setup.py "$mode"
 
 if [[ "$mode" == gpu ]]; then
     printf '%s\n' 'Setup complete. To train JOB from this directory:'

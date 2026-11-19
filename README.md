@@ -2,7 +2,27 @@
 
 ## 一键配置与训练
 
-项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并计划验证受 MoEPlan 启发的候选计划路由。完整源码和复现配置都在 [Athena/](Athena)。克隆本仓库后，根目录的 [setup.sh](setup.sh) 会下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL 并运行环境检查。
+项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并用受 MoEPlan 启发的岭回归模型筛选候选计划。完整源码和 Docker 配置都在 [Athena/](Athena)。安装入口会下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL，再检查数据库和选计划流程。
+
+### 在 Windows 上一键配置
+
+先打开 Docker Desktop，确认它运行的是 Linux 容器。用可以访问这个私有仓库的 GitHub 账号克隆项目。已经克隆过的电脑在仓库根目录运行 `git pull --ff-only` 即可更新。
+
+```powershell
+git clone https://github.com/fluffywood/5003-athena-reproduction.git
+cd 5003-athena-reproduction
+.\setup.cmd
+```
+
+克隆后，也可以双击项目根目录的 [setup.cmd](setup.cmd)。默认模式配置 PostgreSQL、IMDb、作者结果回放和岭回归的 CPU 环境。第一次会下载约 1.2 GB 的 IMDb 归档并导入数据库。看到 `Setup complete` 就表示环境检查通过。再次运行会复用已校验的归档和数据库卷。
+
+要在 Windows 上配置 Tree-Mamba 的训练环境，使用带 NVIDIA GPU 的电脑、支持 WSL 2 的 Windows NVIDIA 驱动，以及 Docker Desktop 的 WSL 2 后端。以下命令先验证 CUDA，再用仓库自带的 JOB 数据启动训练。 [Docker Desktop GPU 配置](https://docs.docker.com/desktop/features/gpu/)
+
+```powershell
+.\setup.cmd -Gpu
+cd Athena
+docker compose run --rm athena
+```
 
 ### 在 Linux 服务器上训练
 
@@ -32,7 +52,7 @@ Mac 上已验证数据库初始化、候选计划生成和 983 条作者记录�
 
 | 内容 | 位置 |
 | --- | --- |
-| 配置脚本及复现改动 | [setup.sh](setup.sh) · [Athena 源码与配置](Athena) |
+| 配置脚本及复现改动 | [Windows](setup.cmd) · [Linux 和 Mac](setup.sh) · [Athena 源码与配置](Athena) |
 | 论文解读与实验计划 | [Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>) |
 | Athena 上游代码 | [固定提交 d5d52e9](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e) |
 | MoEPlan 源码 | [Jason010122/MoEPlan](https://github.com/Jason010122/MoEPlan) |
@@ -132,6 +152,32 @@ MoEPlan 从默认计划提取特征，学会先挑出值得尝试的优化器，
 **离线准备**。每个 JOB 模板保存 3–5 条连接顺序，用 Leading 提示表达“先连哪些表”。仓库每个模板只有 2–6 条原始训练查询。先划好训练、校准和测试，再用训练查询建库，补测各候选的耗时。用这些耗时教一个跨模板共享的小模型，根据默认计划的估计行数和提示的结构给候选排序。测试查询留到最后评估。
 
 **在线挑选**。同一个模板换了演员或年份，先筛哪张表可能就要变。模型先看这次查询的默认计划，再挑两条提示。PostgreSQL 只为这两条提示生成新计划，Tree-Mamba 从它们和默认计划中选一条。遇到未见模板时，走完整 Athena。
+
+#### 在 Mac 上跑岭回归小模型
+
+[岭回归实验脚本](Athena/scripts/run_ridge_router.py) 从 JOB 训练查询收集 `Leading` 提示和实测耗时。它读取默认计划里的估计行数，用岭回归预测每条提示相对默认计划的耗时，再为分数最低的两条提示生成候选。先在已经配好 IMDb 的 Mac 上试模板 1。串行运行采集命令，因为数据库把候选顺序写到共享文件里。
+
+```bash
+cd Athena
+docker compose -f docker-compose.yml -f compose.mac.yml build replay
+docker compose -f docker-compose.yml -f compose.mac.yml up -d --wait postgres
+ridge_dir=$(mktemp -d /tmp/athena-ridge.XXXXXX)
+
+docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps replay \
+  python scripts/run_ridge_router.py collect --template 1 > "$ridge_dir/samples.json"
+
+docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps \
+  -v "$ridge_dir:/ridge:ro" replay \
+  python scripts/run_ridge_router.py train --samples /ridge/samples.json > "$ridge_dir/model.json"
+
+docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps \
+  -v "$ridge_dir:/ridge:ro" replay \
+  python scripts/run_ridge_router.py route --model /ridge/model.json --query 00_0000 > "$ridge_dir/route.json"
+
+printf '实验文件保存在 %s\n' "$ridge_dir"
+```
+
+`samples.json` 保存提示和实测耗时，`model.json` 保存岭回归权重和候选库，`route.json` 保存默认计划、生成的候选和规划次数。`fallback_required` 表示该查询应交给完整 Athena。这个 CPU 实验在生成候选后结束，完整实验再用 Tree-Mamba 选出要执行的计划。
 
 #### 怎样验证挑得值不值
 
