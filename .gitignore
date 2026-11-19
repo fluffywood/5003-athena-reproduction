@@ -1,5 +1,6 @@
-/Athena/
-/.athena-bootstrap.*/
 /essay/*.pdf
+/Athena/models/athena/
 .DS_Store
 ~$*
+__pycache__/
+*.pyc

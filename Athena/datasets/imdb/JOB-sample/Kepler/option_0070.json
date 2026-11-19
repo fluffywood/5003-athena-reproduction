@@ -1,0 +1,1 @@
+["", "/*+  SeqScan(mi) SeqScan(mk) SeqScan(k) IndexScan(t title_pkey) HashJoin(mk k) HashJoin(mi mk k) NestLoop(mi mk k t) Leading(((mi (mk k)) t)) */"]

@@ -2,13 +2,15 @@
 
 ## 一键配置与训练
 
-项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并计划验证受 MoEPlan 启发的候选计划路由。根目录的 [setup.sh](setup.sh) 会拉取固定版本的 Athena 上游代码并应用 [复现补丁](athena-repro.patch)，然后下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL 和运行环境检查。使用 `bash setup.sh --prepare-only` 可以只准备代码。
+项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并计划验证受 MoEPlan 启发的候选计划路由。完整源码和复现配置都在 [Athena/](Athena)。克隆本仓库后，根目录的 [setup.sh](setup.sh) 会下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL 并运行环境检查。
 
 ### 在 Linux 服务器上训练
 
-默认训练镜像适用于 Linux amd64。服务器需提前装好 Docker、Docker Compose v2、NVIDIA 驱动和 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。克隆本仓库后，从仓库根目录运行以下命令。
+默认训练镜像适用于 Linux amd64。服务器需提前装好 Docker、Docker Compose v2、NVIDIA 驱动和 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。用具有该私有仓库访问权限的 GitHub 账号克隆并运行以下命令。
 
 ```bash
+git clone https://github.com/fluffywood/5003-athena-reproduction.git
+cd 5003-athena-reproduction
 bash setup.sh --gpu
 cd Athena
 docker compose run --rm --user "$(id -u):$(id -g)" athena
@@ -30,12 +32,12 @@ Mac 上已验证数据库初始化、候选计划生成和 983 条作者记录�
 
 | 内容 | 位置 |
 | --- | --- |
-| 配置脚本及复现改动 | [setup.sh](setup.sh) · [athena-repro.patch](athena-repro.patch) |
+| 配置脚本及复现改动 | [setup.sh](setup.sh) · [Athena 源码与配置](Athena) |
 | 论文解读与实验计划 | [Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>) |
 | Athena 上游代码 | [固定提交 d5d52e9](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e) |
 | 原始论文和数据 | [Athena DOI](https://doi.org/10.1145/3725395) · [MoEPlan DOI](https://doi.org/10.1145/3800575) · [JOB IMDb 归档](https://event.cwi.nl/da/job/imdb.tgz) |
 
-安装后的 `Athena/`、下载的论文 PDF、IMDb 归档和训练输出保存在本地。GitHub 仓库保存复现改动和项目文档。
+脚本会把 IMDb 原始归档下载到本地。新训练的模型也保存在本地，论文可通过上面的 DOI 链接访问。
 
 ## Athena 论文解读与复现实验计划
 

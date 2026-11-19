@@ -1,0 +1,1 @@
+["", "/*+  SeqScan(an) SeqScan(ci) SeqScan(mc) SeqScan(mk) SeqScan(k) IndexScan(t title_pkey) IndexScan(cn company_name_pkey) IndexOnlyScan(n name_pkey) HashJoin(mk k) HashJoin(mc mk k) NestLoop(mc mk k t) NestLoop(mc mk k t cn) HashJoin(ci mc mk k t cn) NestLoop(ci mc mk k t cn n) HashJoin(an ci mc mk k t cn n) Leading((an ((ci (((mc (mk k)) t) cn)) n))) */"]

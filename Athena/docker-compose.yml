@@ -1,0 +1,65 @@
+services:
+  athena:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTORCH_IMAGE: ${ATHENA_PYTORCH_IMAGE:-pytorch/pytorch:2.5.0-cuda12.4-cudnn9-runtime}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: python scripts/run_experiments.py --models athena --workloads JOB --methods athena
+    volumes:
+      - .:/workspace
+      - athena-plans:/var/lib/athena-plans:ro
+    environment:
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      ATHENA_PLANS_FILE: /var/lib/athena-plans/Athena_join_order_plans.txt
+      CUBLAS_WORKSPACE_CONFIG: ':4096:8'
+    network_mode: service:postgres
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  postgres:
+    build:
+      context: ./postgres_service
+      dockerfile: Dockerfile
+    shm_size: 1gb
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - ${ATHENA_PGDATA:-postgres-data}:/var/lib/postgresql/data
+      - athena-plans:/var/lib/athena-plans
+      - type: bind
+        source: ./postgres_service/imdb.tgz
+        target: /imdb.tgz
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - athena
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$POSTGRES_PASSWORD" psql -X -h 127.0.0.1 -U "$$POSTGRES_USER"
+          -d imdb -Atq -c "SELECT 1 FROM pg_extension WHERE extname = 'pg_prewarm'" | grep -qx 1
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10m
+
+networks:
+  athena:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  athena-plans:

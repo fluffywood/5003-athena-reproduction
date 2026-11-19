@@ -1,0 +1,29 @@
+services:
+  athena:
+    profiles: [cuda]
+
+  postgres:
+    container_name: ${COMPOSE_PROJECT_NAME:-athena}-postgres
+
+  replay:
+    profiles: [replay]
+    build:
+      context: .
+      dockerfile: Dockerfile.replay
+    depends_on:
+      postgres:
+        condition: service_healthy
+    network_mode: service:postgres
+    environment:
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PYTHONDONTWRITEBYTECODE: '1'
+      ATHENA_PLANS_FILE: /var/lib/athena-plans/Athena_join_order_plans.txt
+    volumes:
+      - .:/workspace:ro
+      - athena-plans:/var/lib/athena-plans:ro
+    working_dir: /workspace
+    command: >-
+      python -u scripts/test_model.py --database=imdb --workload=JOB-sample
+      --plan_generation_method=Athena --model=Athena --result_path=Athena
+
