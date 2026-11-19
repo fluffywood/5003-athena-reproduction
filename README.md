@@ -1,2 +1,147 @@
-# 5003-athena-reproduction
-COMP5003 project: reproducing Athena query optimization on PostgreSQL with Docker, JOB/IMDb, and a MoEPlan-inspired routing experiment
+# COMP5003 Athena 查询优化复现
+
+## 一键配置与训练
+
+项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并计划验证受 MoEPlan 启发的候选计划路由。根目录的 [setup.sh](setup.sh) 会拉取固定版本的 Athena 上游代码并应用 [复现补丁](athena-repro.patch)，然后下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL 和运行环境检查。使用 `bash setup.sh --prepare-only` 可以只准备代码。
+
+### 在 Linux 服务器上训练
+
+默认训练镜像适用于 Linux amd64。服务器需提前装好 Docker、Docker Compose v2、NVIDIA 驱动和 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。克隆本仓库后，从仓库根目录运行以下命令。
+
+```bash
+bash setup.sh --gpu
+cd Athena
+docker compose run --rm --user "$(id -u):$(id -g)" athena
+```
+
+训练检查点写入 `Athena/models/athena/JOB/athena/3407/models/`。如果服务器需要其他 PyTorch CUDA 镜像，可在配置和训练前设置 `ATHENA_PYTORCH_IMAGE`。
+
+### 在 Mac 上配置与回放
+
+```bash
+bash setup.sh --cpu
+cd Athena
+docker compose -f docker-compose.yml -f compose.mac.yml run --rm replay
+```
+
+Mac 上已验证数据库初始化、候选计划生成和 983 条作者记录的回放。GPU 镜像构建和实际训练仍需在 NVIDIA 服务器上验证。
+
+### 项目材料和来源
+
+| 内容 | 位置 |
+| --- | --- |
+| 配置脚本及复现改动 | [setup.sh](setup.sh) · [athena-repro.patch](athena-repro.patch) |
+| 论文解读与实验计划 | [Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>) |
+| Athena 上游代码 | [固定提交 d5d52e9](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e) |
+| 原始论文和数据 | [Athena DOI](https://doi.org/10.1145/3725395) · [MoEPlan DOI](https://doi.org/10.1145/3800575) · [JOB IMDb 归档](https://event.cwi.nl/da/job/imdb.tgz) |
+
+安装后的 `Athena/`、下载的论文 PDF、IMDb 归档和训练输出保存在本地。GitHub 仓库保存复现改动和项目文档。
+
+## Athena 论文解读与复现实验计划
+
+[Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>)
+
+Athena 用机器学习帮 PostgreSQL 给同一条 SQL 选更快的执行计划。我们先在电影数据库 IMDB 上复现它的 JOB 主实验。接着试一个小改动，让模型先挑几条值得试的连接顺序，再生成对应的计划，看看能否省下搜索时间。这台 Mac 已经能运行数据库、生成候选连接顺序和回放作者记录。剩下的关键工作是重新训练模型，再自己测一遍查询耗时。
+
+### 同一条 SQL 为什么有快有慢
+
+假设你想找某位演员参演的法国电影。数据库可以先筛出这位演员的作品，再查这些电影的出品国。它也可以先找出所有法国电影，再查每部电影的演员。两条路返回同样的答案，但中途要读和拼接的数据量可能差很多。数据库把这些操作安排成一棵树，叫作执行计划。PostgreSQL 会在执行前估算每条路要处理多少行，再挑一个它认为最便宜的计划。估算偏差大时，就容易选错。
+
+### Athena 怎样选计划
+
+**先找不同走法**。Athena 重点改变最后一次连接把哪些表分到左右两边。它复用 PostgreSQL 在规划过程中已经算过的子计划，让不同的“最后一步”带出结构不同的完整候选。这样能扩大搜索范围，又省去把所有连接顺序逐个试一遍的成本。
+
+**再给计划打分**。Tree-Mamba 读取计划树上的操作类型、估计行数等信息。它先看相邻节点怎么配合，再从子节点往上汇总两条分支的信息，让上层知道下层做了什么。模型给每个候选一个相对分数，选分数最低的一条。这个分数用来排顺序。
+
+**让模型重视代价大的错误**。训练时，Athena 比较同一条 SQL 的两个计划，用实际耗时的差距给比较加权。把 100 毫秒和 110 毫秒排反，只多花 10 毫秒。把 100 毫秒和 10 秒排反，就会多花近 10 秒。作者用加权 TaiLr，让后面这类错误对训练的影响更大。
+
+论文表 2 报告，JOB 的端到端总耗时从原生 PostgreSQL 的 1666 秒降到 Athena 的 954 秒，耗时约为原来的 57%。STATS-CEB、TPC-DS 和 DSB 也有改善。我们先以 JOB 为主，因为我们已经用 Docker 配好 IMDB，仓库也提供了这组实验的查询和候选计划。[1][2]
+
+### 我们要复现哪些内容
+
+#### 第一步核对本地环境
+
+这一步已完成。我们在 Apple Silicon Mac 上跑通了 Athena_PG 16.1，核对了 IMDB 的 21 张表和 title 表的 2,528,312 行。JOB 的 1a.sql 成功执行，优化器还为它生成了 12 条候选连接顺序。README 第 3.3 步读到了作者的全部 983 条 JOB-sample 执行记录。其总计约 818.366 秒，统计的是作者记录中的执行时间。论文的 954 秒还包括规划和模型打分，两组数字的计时范围不同。
+
+```bash
+cd Athena
+docker compose -f docker-compose.yml -f compose.mac.yml up -d --wait postgres
+docker compose -f docker-compose.yml -f compose.mac.yml run --rm replay
+```
+
+#### 第二步准备训练和测试用的查询计划
+
+使用 workloads/JOB 中的 113 条原始查询训练，用 workloads/JOB-sample 中的 983 条扩展查询测试。这两组来自同一批 33 个查询模板，对应论文的 JOB 主实验。先用仓库自带的候选计划和耗时跑训练流程，再按参与连接的表数分组，每组挑几条重新采集，核实我们能生成候选、把提示传回数据库并得到实际耗时。接着为 983 条测试查询生成新的候选，并保留默认计划作为第 0 个候选。 [1 §7.1][2]
+
+```bash
+python -u src/Athena/generate_dataset.py --database imdb --workload JOB
+python -u src/Athena/generate_dataset.py --database imdb --workload JOB-sample \
+  --generate_candidate_plans
+```
+
+上面第一条只有在我们要重采全部训练候选时才需要运行。生成脚本会写进 datasets。请在独立实验副本里运行，按查询名和计划指纹保存每个候选的对应关系。重新生成的候选编号可能变化，不能沿用旧的选中编号或耗时。候选生成脚本逐个拼接提示，重采前要确保每次都从原始 SQL 开始拼。脚本还要能读到数据库写的 /tmp/Athena_join_order_plans.txt。把客户端和数据库放在同一容器，或共享存放该文件的目录，并让客户端指向数据库。
+
+#### 第三步重新训练并让模型选计划
+
+原版训练和推理显式调用 CUDA。把这一步放到有 NVIDIA GPU 的 Linux 主机。若沿用上游 Compose，把训练命令里过时的 ours 改为 athena。沿用仓库的 JOB 训练参数。随机种子 3407，训练 200 轮，批大小 512，学习率 0.00001，加权损失的 α=1、γ=0.9。仓库没有训练好的权重。我们固定用最后一轮生成的 199.pt 为测试查询逐条选计划。下面的命令在配好的 GPU 环境中运行。 [2]
+
+```bash
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+python scripts/run_experiments.py --models athena --workloads JOB \
+  --methods athena --seeds 3407
+python src/Athena/test.py --dataset imdb/JOB-sample/Athena \
+  --model models/athena/JOB/athena/3407/models/199.pt
+```
+
+### 怎样知道我们复现到了什么
+
+#### 第四步在同一台机器上计时
+
+对同一批 983 条测试 SQL，测原生 PostgreSQL 默认计划和完整 Athena。用相同数据、数据库参数、预热方式、超时限制和并发数。预热后交错运行各组，每条查询重复至少三次，取中位数。分别记录候选规划、模型打分和选中计划的执行时间，同时测从提交到完成的墙钟时间。端到端计时用当次生成的计划和当次打分。逐条记录执行计划、超时状态和每次耗时。
+
+正式计时要走实时执行路径。当前 scripts/test_model.py 优先读缓存，且实时分支只识别 JOP，README 却传 Athena。先修通该分支或写一个独立计时脚本，确认候选 0 不附加提示，其余候选只附加对应的 Leading 提示，并用 EXPLAIN 核对执行树。脚本打印的 GMRL 写死为 1，本次用逐查询实测数据自行计算指标。 [2]
+
+#### 需要交付的结果
+
+| **实验** | **论文的 JOB 对照** | **我们要交付的结果** |
+| --- | --- | --- |
+| 整体效果 | 表 2<br>PostgreSQL 1666 秒<br>Athena 954 秒 | 两组端到端总时间及加速比 |
+| 分项开销 | 表 9 至 11<br>规划、推理、训练 | 各阶段耗时及每条查询的候选数 |
+| 单条查询有没有变慢 | 图 8<br>36 条变慢，161 条变快 | 逐查询快慢、超时数及 P95 延迟 |
+| 加权损失有没有帮助 | 表 8<br>加权 TaiLr 954 秒<br>普通 BCE 1034 秒 | 用同一批候选和同一模型结构<br>重训对照组并实际计时 |
+
+表中的秒数来自作者的实验机器。图 8 略去差距小于 1 秒的查询。 [1 §7]
+
+P95 是 95% 的查询都能在其内完成的时间。先完成前三项。第四项专门检查训练时按耗时差加权有没有用。固定候选、训练设置和种子，只改训练损失。普通 BCE 对照用等权，仓库代码里可设 α=0、γ=0。最终报告给出环境配置、每次运行的原始记录和汇总表。主要看 Athena 在我们机器上能否复现改善趋势，以及改善来自执行时间还是规划时间。 [2]
+
+当前范围是 JOB 主实验。论文还在另外三个数据集上做了对照，并让训练和测试使用不同模板来检验稳健性。扩展复现需要单独准备这些数据和划分。 [1 §7.1–7.2]
+
+### 先选连接顺序再生成计划
+
+#### 为什么借鉴 MoEPlan
+
+论文表 9 中，JOB 的累计规划时间是 Athena 132 秒、原生 PostgreSQL 11 秒。仓库脚本先搜索连接顺序，再逐个生成计划。我们的目标是省下全量搜索时间，同时保留快计划。 [1][2]
+
+MoEPlan 从默认计划提取特征，学会先挑出值得尝试的优化器，再让胜出的优化器生成计划。我们借用先筛后生成的办法，把筛选对象换成 Athena 找到的连接顺序。生成计划后，仍由 Athena 的 Tree-Mamba 做最后一轮比较。 [3 §3]
+
+#### 怎样建库和挑选
+
+**离线准备**。每个 JOB 模板保存 3–5 条连接顺序，用 Leading 提示表达“先连哪些表”。仓库每个模板只有 2–6 条原始训练查询。先划好训练、校准和测试，再用训练查询建库，补测各候选的耗时。用这些耗时教一个跨模板共享的小模型，根据默认计划的估计行数和提示的结构给候选排序。测试查询留到最后评估。
+
+**在线挑选**。同一个模板换了演员或年份，先筛哪张表可能就要变。模型先看这次查询的默认计划，再挑两条提示。PostgreSQL 只为这两条提示生成新计划，Tree-Mamba 从它们和默认计划中选一条。遇到未见模板时，走完整 Athena。
+
+#### 怎样验证挑得值不值
+
+**Mac 上先做小样本**。先挑几个模板，两组都保留默认计划、额外生成两条候选。一组固定挑训练时平均最快的两条，另一组让模型按当前 SQL 挑。把小候选库里的计划都实测一遍，再记录两组的规划器调用次数、规划耗时，以及各自保留的最快计划离全库最快差多少。
+
+**用 GPU 做完整对照**。锁定候选库和路由，用同一个 Tree-Mamba 检查点比较完整 Athena、固定两条和模型挑两条，另测原生 PostgreSQL。记录端到端总耗时、P95 和明显变慢的查询数，把读取默认计划和路由的耗时也算进去。第一轮结论只覆盖已见模板的新参数。
+
+学习组要比固定组少漏快计划，并且比完整 Athena 的端到端总时间更短、P95 没有恶化，才值得保留。
+
+#### 参考资料
+
+- [1] Li 等，Athena，SIGMOD 2025。 [原文 DOI](https://doi.org/10.1145/3725395)
+
+- [2] Athena 作者仓库，复现代码基于 d5d52e9。 [README 和源码](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e)
+
+- [3] Liu 等，MoEPlan，ACM TKDD，2026 年 4 月。 [论文 DOI](https://doi.org/10.1145/3800575)
