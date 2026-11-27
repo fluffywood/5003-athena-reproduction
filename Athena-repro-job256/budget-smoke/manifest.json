@@ -1,0 +1,52 @@
+{
+  "query_count": 6,
+  "query_indexes": [
+    30,
+    120,
+    300,
+    510,
+    841,
+    982
+  ],
+  "checkpoint_sha256": "d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705",
+  "budgets": {
+    "k5": 5,
+    "k10": 10,
+    "k20": 20
+  },
+  "policy": "first K unique Leading hints in original seeded order",
+  "python_hash_seed": "3407",
+  "baseline_rounds": [
+    "online",
+    "online-repeat-2",
+    "online-repeat-3"
+  ],
+  "arm_orders": [
+    [
+      "postgres",
+      "k5",
+      "k10",
+      "k20"
+    ],
+    [
+      "k5",
+      "k20",
+      "postgres",
+      "k10"
+    ],
+    [
+      "k10",
+      "postgres",
+      "k20",
+      "k5"
+    ],
+    [
+      "k20",
+      "k10",
+      "k5",
+      "postgres"
+    ]
+  ],
+  "timeout_ms": 1800000,
+  "started_utc": "2026-11-25T10:08:14+00:00"
+}

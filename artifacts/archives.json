@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "repository": "fluffywood/5003-athena-reproduction",
+  "release_tag": "job256-progress-20261128",
+  "prepared_date_china": "2026-11-28",
+  "archives": [
+    {
+      "name": "athena-job256-candidates-20261128.zip",
+      "bytes": 52317724,
+      "sha256": "6ceab0f9d5cbc87d451dbe31e6f79754ca077c45940f326d1b12a6096413523b",
+      "files": 3297,
+      "uncompressed_bytes": 943986593,
+      "description": "本轮候选计划、采集审计、训练/评估日志与运行工作负载"
+    },
+    {
+      "name": "athena-job256-online-records-20261128.zip",
+      "bytes": 36981938,
+      "sha256": "20d70691bda118ab0ea6a2c5901c5967aa03fedf13f75a9480ffa97ff905f7ea",
+      "files": 6887,
+      "uncompressed_bytes": 392627259,
+      "description": "三轮全量及候选限额的逐查询在线原始记录和分阶段执行记录"
+    },
+    {
+      "name": "athena-early-routing-records-20261128.zip",
+      "bytes": 18825060,
+      "sha256": "3a2e07a6bc412dc8136c20e0f7203e152c54afd04398949f56e7044683d26cd6",
+      "files": 34,
+      "uncompressed_bytes": 160122225,
+      "description": "早期全量、固定/学习 Top-2、BCE 与路由标签原始记录"
+    }
+  ],
+  "note": "Archives extract relative to the repository root. Do not extract into Athena alone. Publication is tracked separately from preparation."
+}

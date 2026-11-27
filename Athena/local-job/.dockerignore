@@ -1,0 +1,6 @@
+*
+!Dockerfile.pg
+!downloads/
+downloads/*
+!downloads/athena-pg.tar.gz
+!downloads/pg_hint_plan.tar.gz

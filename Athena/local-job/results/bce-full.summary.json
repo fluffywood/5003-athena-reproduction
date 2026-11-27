@@ -1,0 +1,26 @@
+{
+  "query_count": 983,
+  "repeats": 3,
+  "timeout_ms_per_statement": 120000,
+  "timeout_handling": "Observed capped durations are included in wall-clock aggregates.",
+  "arms": {
+    "bce": {
+      "sum_of_query_medians_seconds": 2801.68114743472,
+      "p95_query_median_seconds": 4.004546139010927,
+      "observed_total_seconds_all_runs": 8433.058767643757,
+      "sql_execution_seconds_sum_of_query_medians": 757.57875,
+      "fallback_count": 0,
+      "top2_hint_mismatches": 0,
+      "candidate_explain_calls": 106866,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 5925.35752458006,
+        "ranking_ms": 165.43964761160896,
+        "routing_ms": 0.0,
+        "planning_ms": 53.162439,
+        "execution_ms": 2280.89635
+      }
+    }
+  }
+}

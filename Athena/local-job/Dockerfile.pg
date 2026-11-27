@@ -1,0 +1,19 @@
+FROM postgres:16.1 AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential bison flex pkg-config libicu-dev libreadline-dev zlib1g-dev ca-certificates && apt-get clean
+COPY downloads/athena-pg.tar.gz downloads/pg_hint_plan.tar.gz /build/
+WORKDIR /build
+RUN mkdir pg hints \
+    && tar -xf athena-pg.tar.gz -C pg --strip-components=1 \
+    && tar -xf pg_hint_plan.tar.gz -C hints --strip-components=1 \
+    && cd pg \
+    && ./configure --prefix=/opt/athena-pg \
+    && make -j8 -s \
+    && make -s install \
+    && make -s -C contrib/pg_prewarm install \
+    && make -s -C ../hints PG_CONFIG=/opt/athena-pg/bin/pg_config install \
+    && /opt/athena-pg/bin/postgres --version
+
+FROM postgres:16.1
+COPY --from=builder /opt/athena-pg /opt/athena-pg
+ENV PATH="/opt/athena-pg/bin:${PATH}"
+

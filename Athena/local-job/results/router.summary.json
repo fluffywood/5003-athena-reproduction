@@ -1,0 +1,45 @@
+{
+  "router_version": 2,
+  "calibration": {
+    "fixed-top2": {
+      "queries": 32,
+      "missed_oracle": 13,
+      "total_added_execution_ms": 1904.4840000000002,
+      "median_best_over_oracle": 1.0
+    },
+    "learned-top2": {
+      "queries": 32,
+      "missed_oracle": 14,
+      "total_added_execution_ms": 961.1380000000006,
+      "median_best_over_oracle": 1.0
+    }
+  },
+  "held_out_test_pilot": {
+    "fixed-top2": {
+      "queries": 30,
+      "missed_oracle": 10,
+      "total_added_execution_ms": 2494.8519999999994,
+      "median_best_over_oracle": 1.0
+    },
+    "learned-top2": {
+      "queries": 30,
+      "missed_oracle": 13,
+      "total_added_execution_ms": 389.5690000000001,
+      "median_best_over_oracle": 1.0
+    }
+  },
+  "oracle_comparison_exclusions": {
+    "calibration": {
+      "33c": "hint_mismatch"
+    },
+    "held_out_test_pilot": {
+      "07_0000": "fewer_than_two_hints",
+      "29_0000": "timeout",
+      "32_0000": "hint_mismatch"
+    }
+  },
+  "covered_templates": 33,
+  "train_count": 80,
+  "calibration_count": 33,
+  "pilot_count": 33
+}

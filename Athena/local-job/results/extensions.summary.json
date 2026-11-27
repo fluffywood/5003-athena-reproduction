@@ -1,0 +1,255 @@
+{
+  "method": "Same workload and timing protocol. Main, Top-2 and BCE full measurements are separate runs.",
+  "query_count": 983,
+  "repeats": 3,
+  "arms": {
+    "postgres": {
+      "sum_of_query_medians_seconds": 910.7614596179337,
+      "p95_query_median_seconds": 1.9746071769986884,
+      "observed_total_seconds_all_runs": 2750.7860860391083,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 0.0,
+        "ranking_ms": 0.0,
+        "planning_ms": 21.951576,
+        "execution_ms": 2726.699825
+      },
+      "sql_execution_seconds_sum_of_query_medians": 902.721087,
+      "queries_with_all_sql_execution_times": 983
+    },
+    "athena": {
+      "sum_of_query_medians_seconds": 2887.7353847970226,
+      "p95_query_median_seconds": 4.025351584998134,
+      "observed_total_seconds_all_runs": 8774.286440339012,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 6161.450476960315,
+        "ranking_ms": 164.59741376199963,
+        "planning_ms": 53.645373,
+        "execution_ms": 2386.2117439999997
+      },
+      "sql_execution_seconds_sum_of_query_medians": 792.555612,
+      "queries_with_all_sql_execution_times": 983
+    },
+    "fixed-top2": {
+      "sum_of_query_medians_seconds": 884.0597455612733,
+      "p95_query_median_seconds": 1.7100202059955336,
+      "observed_total_seconds_all_runs": 2666.678234344959,
+      "sql_execution_seconds_sum_of_query_medians": 787.463937,
+      "fallback_count": 90,
+      "top2_hint_mismatches": 0,
+      "candidate_explain_calls": 10305,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 138.22659589568502,
+        "ranking_ms": 97.89103520350181,
+        "routing_ms": 0.35020603440352716,
+        "planning_ms": 55.336067,
+        "execution_ms": 2371.71676
+      },
+      "queries_with_all_sql_execution_times": 983,
+      "slower_queries_vs_postgres": 749,
+      "over_one_second_slower_vs_postgres": 25,
+      "slower_queries_vs_athena": 136,
+      "over_one_second_slower_vs_athena": 14,
+      "speedup_vs_full_athena": 3.2664482228671687,
+      "p95_ratio_vs_full_athena": 0.4248126331047742
+    },
+    "learned-top2": {
+      "sum_of_query_medians_seconds": 874.718917434453,
+      "p95_query_median_seconds": 1.805979325028602,
+      "observed_total_seconds_all_runs": 2638.949847080308,
+      "sql_execution_seconds_sum_of_query_medians": 777.6021010000001,
+      "fallback_count": 90,
+      "top2_hint_mismatches": 0,
+      "candidate_explain_calls": 10305,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 138.95675129021402,
+        "ranking_ms": 97.55879256557091,
+        "routing_ms": 1.7420429090270773,
+        "planning_ms": 54.970099999999995,
+        "execution_ms": 2343.9646009999997
+      },
+      "queries_with_all_sql_execution_times": 983,
+      "slower_queries_vs_postgres": 749,
+      "over_one_second_slower_vs_postgres": 27,
+      "slower_queries_vs_athena": 175,
+      "over_one_second_slower_vs_athena": 6,
+      "speedup_vs_full_athena": 3.3013295211068927,
+      "p95_ratio_vs_full_athena": 0.44865132570263155
+    },
+    "bce": {
+      "sum_of_query_medians_seconds": 2801.68114743472,
+      "p95_query_median_seconds": 4.004546139010927,
+      "observed_total_seconds_all_runs": 8433.058767643757,
+      "sql_execution_seconds_sum_of_query_medians": 757.57875,
+      "fallback_count": 0,
+      "top2_hint_mismatches": 0,
+      "candidate_explain_calls": 106866,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 5925.35752458006,
+        "ranking_ms": 165.43964761160896,
+        "routing_ms": 0.0,
+        "planning_ms": 53.162439,
+        "execution_ms": 2280.89635
+      },
+      "queries_with_all_sql_execution_times": 983,
+      "slower_queries_vs_postgres": 825,
+      "over_one_second_slower_vs_postgres": 135,
+      "slower_queries_vs_athena": 310,
+      "over_one_second_slower_vs_athena": 4,
+      "speedup_vs_full_athena": 1.0307152144850944,
+      "p95_ratio_vs_full_athena": 0.9948313965754579
+    }
+  },
+  "learned_vs_fixed_top2": {
+    "wall_clock_speedup": 1.0106786625287776,
+    "p95_ratio": 1.0561157807940658,
+    "learned_faster_queries": 476
+  },
+  "router": {
+    "router_version": 2,
+    "calibration": {
+      "fixed-top2": {
+        "queries": 32,
+        "missed_oracle": 13,
+        "total_added_execution_ms": 1904.4840000000002,
+        "median_best_over_oracle": 1.0
+      },
+      "learned-top2": {
+        "queries": 32,
+        "missed_oracle": 14,
+        "total_added_execution_ms": 961.1380000000006,
+        "median_best_over_oracle": 1.0
+      }
+    },
+    "held_out_test_pilot": {
+      "fixed-top2": {
+        "queries": 30,
+        "missed_oracle": 10,
+        "total_added_execution_ms": 2494.8519999999994,
+        "median_best_over_oracle": 1.0
+      },
+      "learned-top2": {
+        "queries": 30,
+        "missed_oracle": 13,
+        "total_added_execution_ms": 389.5690000000001,
+        "median_best_over_oracle": 1.0
+      }
+    },
+    "oracle_comparison_exclusions": {
+      "calibration": {
+        "33c": "hint_mismatch"
+      },
+      "held_out_test_pilot": {
+        "07_0000": "fewer_than_two_hints",
+        "29_0000": "timeout",
+        "32_0000": "hint_mismatch"
+      }
+    },
+    "covered_templates": 33,
+    "train_count": 80,
+    "calibration_count": 33,
+    "pilot_count": 33
+  },
+  "interleaved_four_arm_pilot": {
+    "query_count": 24,
+    "repeats": 3,
+    "timeout_ms_per_statement": 120000,
+    "timeout_handling": "Observed capped durations are included in wall-clock aggregates.",
+    "arms": {
+      "postgres": {
+        "sum_of_query_medians_seconds": 25.762695807003183,
+        "p95_query_median_seconds": 2.1834567970072385,
+        "observed_total_seconds_all_runs": 80.55796210098197,
+        "sql_execution_seconds_sum_of_query_medians": 25.558543999999998,
+        "fallback_count": 0,
+        "top2_hint_mismatches": 0,
+        "candidate_explain_calls": null,
+        "timeout_count": 0,
+        "timeouts_by_stage": {},
+        "stage_seconds_all_runs": {
+          "candidate_planning_ms": 0.0,
+          "ranking_ms": 0.0,
+          "routing_ms": 0.0,
+          "planning_ms": 0.5712160000000001,
+          "execution_ms": 79.92306699999999
+        }
+      },
+      "athena": {
+        "sum_of_query_medians_seconds": 31.809066119923955,
+        "p95_query_median_seconds": 4.083447293000063,
+        "observed_total_seconds_all_runs": 97.93961176284938,
+        "sql_execution_seconds_sum_of_query_medians": 19.848121,
+        "fallback_count": 0,
+        "top2_hint_mismatches": 0,
+        "candidate_explain_calls": 2682,
+        "timeout_count": 0,
+        "timeouts_by_stage": {},
+        "stage_seconds_all_runs": {
+          "candidate_planning_ms": 31.883750696928473,
+          "ranking_ms": 4.314972009044141,
+          "routing_ms": 0.0,
+          "planning_ms": 0.40870999999999996,
+          "execution_ms": 61.140522
+        },
+        "baseline_over_arm_wall_clock": 0.8099167611483707,
+        "slower_queries_vs_postgres": 20,
+        "over_one_second_slower_vs_postgres": 3
+      },
+      "fixed-top2": {
+        "sum_of_query_medians_seconds": 24.62251294386806,
+        "p95_query_median_seconds": 2.057795836008154,
+        "observed_total_seconds_all_runs": 74.23472673178185,
+        "sql_execution_seconds_sum_of_query_medians": 23.183266,
+        "fallback_count": 3,
+        "top2_hint_mismatches": 0,
+        "candidate_explain_calls": 264,
+        "timeout_count": 0,
+        "timeouts_by_stage": {},
+        "stage_seconds_all_runs": {
+          "candidate_planning_ms": 1.4941006688168272,
+          "ranking_ms": 2.3831438250199426,
+          "routing_ms": 0.008691791794262826,
+          "planning_ms": 0.436855,
+          "execution_ms": 69.845874
+        },
+        "baseline_over_arm_wall_clock": 1.046306518986685,
+        "slower_queries_vs_postgres": 19,
+        "over_one_second_slower_vs_postgres": 0
+      },
+      "learned-top2": {
+        "sum_of_query_medians_seconds": 21.313041858025827,
+        "p95_query_median_seconds": 1.5383689919835888,
+        "observed_total_seconds_all_runs": 64.08367695708876,
+        "sql_execution_seconds_sum_of_query_medians": 19.792104,
+        "fallback_count": 3,
+        "top2_hint_mismatches": 0,
+        "candidate_explain_calls": 264,
+        "timeout_count": 0,
+        "timeouts_by_stage": {},
+        "stage_seconds_all_runs": {
+          "candidate_planning_ms": 1.5359945879026782,
+          "ranking_ms": 2.383277560118586,
+          "routing_ms": 0.042420847836183384,
+          "planning_ms": 0.41517899999999996,
+          "execution_ms": 59.672943
+        },
+        "baseline_over_arm_wall_clock": 1.208776108948604,
+        "slower_queries_vs_postgres": 17,
+        "over_one_second_slower_vs_postgres": 0
+      }
+    },
+    "wall_clock_speedup": 0.8099167611483707,
+    "athena_slower_query_count": 20,
+    "athena_over_one_second_slower_query_count": 3,
+    "rough_983_query_extrapolation_hours": 3.6045151149803942
+  }
+}

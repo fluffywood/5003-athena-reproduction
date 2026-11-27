@@ -1,0 +1,132 @@
+[
+  {
+    "stage": "preflight",
+    "status": "completed",
+    "started_utc": "2026-11-24T05:08:42+00:00",
+    "command": [
+      "/opt/conda/bin/python",
+      "-u",
+      "/repro/reproduce.py",
+      "--environment"
+    ],
+    "log": "preflight.log",
+    "finished_utc": "2026-11-24T05:08:44+00:00",
+    "wall_seconds": 2.017,
+    "exit_code": 0
+  },
+  {
+    "stage": "training-candidates",
+    "status": "completed",
+    "started_utc": "2026-11-24T05:08:44+00:00",
+    "command": [
+      "/opt/conda/bin/python",
+      "-u",
+      "/repro/reproduce.py",
+      "--upstream",
+      "/repro/run/instrumented/generate_dataset.py",
+      "--database",
+      "imdb",
+      "--workload",
+      "JOB",
+      "--query_begin",
+      "0"
+    ],
+    "log": "training-candidates.log",
+    "finished_utc": "2026-11-24T09:11:50+00:00",
+    "wall_seconds": 14585.422,
+    "exit_code": 0
+  },
+  {
+    "stage": "test-candidates",
+    "status": "completed",
+    "started_utc": "2026-11-24T09:11:51+00:00",
+    "command": [
+      "/opt/conda/bin/python",
+      "-u",
+      "/repro/reproduce.py",
+      "--upstream",
+      "/repro/run/instrumented/generate_dataset.py",
+      "--database",
+      "imdb",
+      "--workload",
+      "JOB-sample",
+      "--query_begin",
+      "0",
+      "--generate_candidate_plans"
+    ],
+    "log": "test-candidates.log",
+    "finished_utc": "2026-11-24T09:48:27+00:00",
+    "wall_seconds": 2196.129,
+    "exit_code": 0
+  },
+  {
+    "stage": "training",
+    "status": "completed",
+    "started_utc": "2026-11-24T09:48:36+00:00",
+    "command": [
+      "/opt/conda/bin/python",
+      "-u",
+      "/repro/reproduce.py",
+      "--upstream",
+      "/repro/upstream/src/Athena/train.py",
+      "--dataset",
+      "imdb/JOB/Athena",
+      "--test",
+      "imdb/JOB-sample/Athena",
+      "--valset=empty.json",
+      "--seed",
+      "3407",
+      "--epoch",
+      "200",
+      "--batch_size",
+      "256",
+      "--lr=1e-5",
+      "--alpha",
+      "1",
+      "--gamma",
+      "0.9",
+      "--cuda",
+      "0",
+      "--logdir",
+      "models/athena/JOB/athena/3407-batch256"
+    ],
+    "log": "training.log",
+    "finished_utc": "2026-11-24T23:33:34+00:00",
+    "wall_seconds": 49497.371,
+    "exit_code": 0
+  },
+  {
+    "stage": "author-ranking",
+    "status": "completed",
+    "started_utc": "2026-11-24T23:33:34+00:00",
+    "command": [
+      "/opt/conda/bin/python",
+      "-u",
+      "/repro/reproduce.py",
+      "--upstream",
+      "/repro/upstream/src/Athena/test.py",
+      "--dataset",
+      "imdb/JOB-sample/Athena",
+      "--model",
+      "models/athena/JOB/athena/3407-batch256/models/199.pt"
+    ],
+    "log": "author-ranking.log",
+    "finished_utc": "2026-11-24T23:34:47+00:00",
+    "wall_seconds": 72.855,
+    "exit_code": 0
+  },
+  {
+    "stage": "execution-and-summary",
+    "status": "completed",
+    "started_utc": "2026-11-24T23:34:47+00:00",
+    "command": [
+      "/opt/conda/bin/python",
+      "-u",
+      "/repro/evaluate.py"
+    ],
+    "log": "execution-and-summary.log",
+    "finished_utc": "2026-11-25T00:03:43+00:00",
+    "wall_seconds": 1736.292,
+    "exit_code": 0
+  }
+]

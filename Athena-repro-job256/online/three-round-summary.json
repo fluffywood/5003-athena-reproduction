@@ -1,0 +1,154 @@
+{
+  "protocol": {
+    "query_count": 983,
+    "source": "JOB-sample, pinned upstream workload",
+    "checkpoint_sha256": "d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705",
+    "python_hash_seed": "3407",
+    "timeout_ms": 1800000
+  },
+  "round_count": 3,
+  "rounds": [
+    {
+      "directory": "online",
+      "started_utc": "2026-11-25T02:48:38+00:00",
+      "finished_utc": "2026-11-25T03:51:52+00:00",
+      "completed_pairs": 983,
+      "plan_changes_vs_round_1": {
+        "postgres": 0,
+        "athena": 0
+      },
+      "metrics": {
+        "postgres_online_s": 900.1660731926677,
+        "athena_online_s": 2863.8106799135567,
+        "online_slowdown": 3.1814248117087156,
+        "postgres_sql_execution_s": 892.097345,
+        "athena_sql_execution_s": 755.153877,
+        "sql_execution_speedup": 1.1813451167648579,
+        "candidate_generation_s": 2032.2126813691575,
+        "candidate_plans_db_s": 1941.888786,
+        "ranking_wall_s": 57.19931914220797,
+        "template_28_candidate_generation_s": 1737.3993079149514,
+        "template_28_share_of_candidate_generation": 0.8549298623333152,
+        "postgres_online_p95_s": 1.9685667302866932,
+        "athena_online_p95_s": 4.10111468131654
+      }
+    },
+    {
+      "directory": "online-repeat-2",
+      "started_utc": "2026-11-25T07:18:30+00:00",
+      "finished_utc": "2026-11-25T08:20:47+00:00",
+      "completed_pairs": 983,
+      "plan_changes_vs_round_1": {
+        "postgres": 0,
+        "athena": 0
+      },
+      "metrics": {
+        "postgres_online_s": 907.1242977041402,
+        "athena_online_s": 2799.318382928206,
+        "online_slowdown": 3.085925919979279,
+        "postgres_sql_execution_s": 898.9889479999999,
+        "athena_sql_execution_s": 763.37826,
+        "sql_execution_speedup": 1.177645467661078,
+        "candidate_generation_s": 1955.4969983919873,
+        "candidate_plans_db_s": 1867.641526,
+        "ranking_wall_s": 61.72985673509538,
+        "template_28_candidate_generation_s": 1662.1918685640558,
+        "template_28_share_of_candidate_generation": 0.850009930943838,
+        "postgres_online_p95_s": 2.007210168795427,
+        "athena_online_p95_s": 4.02142680803081
+      }
+    },
+    {
+      "directory": "online-repeat-3",
+      "started_utc": "2026-11-25T08:20:51+00:00",
+      "finished_utc": "2026-11-25T09:23:04+00:00",
+      "completed_pairs": 983,
+      "plan_changes_vs_round_1": {
+        "postgres": 0,
+        "athena": 0
+      },
+      "metrics": {
+        "postgres_online_s": 893.6622354898718,
+        "athena_online_s": 2812.037311879976,
+        "online_slowdown": 3.1466444482109326,
+        "postgres_sql_execution_s": 885.8356409999999,
+        "athena_sql_execution_s": 742.4154719999999,
+        "sql_execution_speedup": 1.1931804689005727,
+        "candidate_generation_s": 1996.4557906637783,
+        "candidate_plans_db_s": 1905.980971,
+        "ranking_wall_s": 54.16032231179997,
+        "template_28_candidate_generation_s": 1712.168395221699,
+        "template_28_share_of_candidate_generation": 0.8576039615945816,
+        "postgres_online_p95_s": 1.9389860387775115,
+        "athena_online_p95_s": 3.9277059745159932
+      }
+    }
+  ],
+  "across_rounds": {
+    "postgres_online_s": {
+      "min": 893.6622354898718,
+      "median": 900.1660731926677,
+      "max": 907.1242977041402
+    },
+    "athena_online_s": {
+      "min": 2799.318382928206,
+      "median": 2812.037311879976,
+      "max": 2863.8106799135567
+    },
+    "online_slowdown": {
+      "min": 3.085925919979279,
+      "median": 3.1466444482109326,
+      "max": 3.1814248117087156
+    },
+    "postgres_sql_execution_s": {
+      "min": 885.8356409999999,
+      "median": 892.097345,
+      "max": 898.9889479999999
+    },
+    "athena_sql_execution_s": {
+      "min": 742.4154719999999,
+      "median": 755.153877,
+      "max": 763.37826
+    },
+    "sql_execution_speedup": {
+      "min": 1.177645467661078,
+      "median": 1.1813451167648579,
+      "max": 1.1931804689005727
+    },
+    "candidate_generation_s": {
+      "min": 1955.4969983919873,
+      "median": 1996.4557906637783,
+      "max": 2032.2126813691575
+    },
+    "candidate_plans_db_s": {
+      "min": 1867.641526,
+      "median": 1905.980971,
+      "max": 1941.888786
+    },
+    "ranking_wall_s": {
+      "min": 54.16032231179997,
+      "median": 57.19931914220797,
+      "max": 61.72985673509538
+    },
+    "template_28_candidate_generation_s": {
+      "min": 1662.1918685640558,
+      "median": 1712.168395221699,
+      "max": 1737.3993079149514
+    },
+    "template_28_share_of_candidate_generation": {
+      "min": 0.850009930943838,
+      "median": 0.8549298623333152,
+      "max": 0.8576039615945816
+    },
+    "postgres_online_p95_s": {
+      "min": 1.9389860387775115,
+      "median": 1.9685667302866932,
+      "max": 2.007210168795427
+    },
+    "athena_online_p95_s": {
+      "min": 3.9277059745159932,
+      "median": 4.02142680803081,
+      "max": 4.10111468131654
+    }
+  }
+}

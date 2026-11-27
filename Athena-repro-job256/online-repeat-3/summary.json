@@ -1,0 +1,47 @@
+{
+  "query_count": 983,
+  "completed_pairs": 983,
+  "finished_utc": "2026-11-25T09:23:04+00:00",
+  "timeout_ms_per_statement": 1800000,
+  "repetitions": 1,
+  "postgres_online_seconds": 893.6622354898718,
+  "athena_online_seconds": 2812.037311879976,
+  "postgres_execution_seconds_completed_pairs": 885.835641000001,
+  "athena_execution_seconds_completed_pairs": 742.4154720000005,
+  "athena_final_db_planning_seconds": 17.79227199999998,
+  "postgres_db_planning_seconds": 6.988545999999999,
+  "athena_stage_seconds": {
+    "enumeration_wall_ms": 46.05684154102346,
+    "materialization_wall_ms": 1950.3989491227549,
+    "ranking_wall_ms": 54.16032231179997,
+    "final_request_stage_wall_ms": 761.4211989043979
+  },
+  "candidate_calls": {
+    "enumeration": {
+      "count": 983,
+      "wall_seconds": 45.52782051678514,
+      "db_planning_seconds": 44.349132000000026
+    },
+    "default": {
+      "count": 983,
+      "wall_seconds": 6.968849758384749,
+      "db_planning_seconds": 6.574209
+    },
+    "hinted": {
+      "count": 33656,
+      "wall_seconds": 1943.1348208051058,
+      "db_planning_seconds": 1905.9809710000043
+    }
+  },
+  "timeouts": {
+    "postgres": [],
+    "athena": []
+  },
+  "plan_mismatches": [],
+  "offline_hint_mismatches": [],
+  "athena_template_28_online_seconds": 1740.7458402838674,
+  "online_speedup": 0.3177988541312837,
+  "sql_execution_speedup": 1.1931804689005734,
+  "postgres_online_p95_seconds_completed_pairs": 1.9389860387775115,
+  "athena_online_p95_seconds_completed_pairs": 3.9277059745159932
+}

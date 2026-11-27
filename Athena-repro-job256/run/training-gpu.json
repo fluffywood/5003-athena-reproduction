@@ -1,0 +1,7 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Ti",
+  "torch": "2.5.0+cu124",
+  "cuda": "12.4",
+  "peak_allocated_mib": 2570.880859375,
+  "peak_reserved_mib": 3996.0
+}
