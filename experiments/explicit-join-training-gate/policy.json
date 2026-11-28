@@ -1,0 +1,5967 @@
+{
+  "rule": {
+    "validation": "Leave-one-original-JOB-query-out within each template",
+    "minimum_validation_total_reduction": 0.05,
+    "maximum_single_validation_slowdown": 0.2,
+    "training_measurements_per_query_and_candidate": 1,
+    "selection": "Archive shortlist from each fit split only, then lowest measured training regret and wall total",
+    "deployment": "Refit the same selector on all original variants after cross-validation"
+  },
+  "count": 113,
+  "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f",
+  "training_archive_sha256": "f9b040f5959745da4d20c8b5884b31165189ef621ebef6079c3422ab931cdc27",
+  "script_sha256": "0bc080d21bc1bc03e2dccb1391762aa50a1f9a370cba5d79a054c9d998905a14",
+  "shared_harness_sha256": "e2d8d05e1d9609e195ea711de095d9839f9fa2b3ecde1185da88ca8d053acdb8",
+  "families": {
+    "0": {
+      "family": 0,
+      "canonical_relations": {
+        "ct": "company_type",
+        "it": "info_type",
+        "mc": "movie_companies",
+        "mi_idx": "movie_info_idx",
+        "t": "title"
+      },
+      "final_tree": "(((mc (mi_idx it)) ct) t)",
+      "final_shortlist": [
+        "(((mc (mi_idx it)) ct) t)",
+        "(((mi_idx it) t) (mc ct))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": 0.01570100828419152,
+      "holdout_worst_ratio": 1.0094796499437173,
+      "folds": [
+        {
+          "held_out": "1a",
+          "fit_queries": [
+            "1b",
+            "1c",
+            "1d"
+          ],
+          "fold_candidates": [
+            "(((mc (mi_idx it)) ct) t)",
+            "(((mi_idx it) t) (mc ct))"
+          ],
+          "selected_tree": "(((mc (mi_idx it)) ct) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 83.44687499993597
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 82.9078330007178
+          },
+          "ratio": 0.9935402973542319
+        },
+        {
+          "held_out": "1b",
+          "fit_queries": [
+            "1a",
+            "1c",
+            "1d"
+          ],
+          "fold_candidates": [
+            "(((mc (mi_idx it)) ct) t)",
+            "(((mi_idx it) t) (mc ct))"
+          ],
+          "selected_tree": "(((mc (mi_idx it)) ct) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 54.197583000132
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 53.385125000204425
+          },
+          "ratio": 0.9850093315060637
+        },
+        {
+          "held_out": "1c",
+          "fit_queries": [
+            "1a",
+            "1b",
+            "1d"
+          ],
+          "fold_candidates": [
+            "(((mc (mi_idx it)) ct) t)",
+            "(((mi_idx it) t) (mc ct))"
+          ],
+          "selected_tree": "(((mc (mi_idx it)) ct) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 62.98133400014194
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 63.578374999451626
+          },
+          "ratio": 1.0094796499437173
+        },
+        {
+          "held_out": "1d",
+          "fit_queries": [
+            "1a",
+            "1b",
+            "1c"
+          ],
+          "fold_candidates": [
+            "(((mc (mi_idx it)) ct) t)",
+            "(((mi_idx it) t) (mc ct))"
+          ],
+          "selected_tree": "(((mc (mi_idx it)) ct) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 54.413624999142485
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 51.16370799987635
+          },
+          "ratio": 0.9402738376772849
+        }
+      ],
+      "training_measurements": {
+        "1a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 83.44687499993597
+          },
+          "candidates": {
+            "(((mi_idx it) t) (mc ct))": {
+              "status": "ok",
+              "wall_ms": 116.60458300048049
+            },
+            "(((mc (mi_idx it)) ct) t)": {
+              "status": "ok",
+              "wall_ms": 82.9078330007178
+            }
+          }
+        },
+        "1b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 54.197583000132
+          },
+          "candidates": {
+            "(((mi_idx it) t) (mc ct))": {
+              "status": "ok",
+              "wall_ms": 61.66662500072562
+            },
+            "(((mc (mi_idx it)) ct) t)": {
+              "status": "ok",
+              "wall_ms": 53.385125000204425
+            }
+          }
+        },
+        "1c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 62.98133400014194
+          },
+          "candidates": {
+            "(((mi_idx it) t) (mc ct))": {
+              "status": "ok",
+              "wall_ms": 64.24074999995355
+            },
+            "(((mc (mi_idx it)) ct) t)": {
+              "status": "ok",
+              "wall_ms": 63.578374999451626
+            }
+          }
+        },
+        "1d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 54.413624999142485
+          },
+          "candidates": {
+            "(((mi_idx it) t) (mc ct))": {
+              "status": "ok",
+              "wall_ms": 56.087165999997524
+            },
+            "(((mc (mi_idx it)) ct) t)": {
+              "status": "ok",
+              "wall_ms": 51.16370799987635
+            }
+          }
+        }
+      }
+    },
+    "1": {
+      "family": 1,
+      "canonical_relations": {
+        "cn": "company_name",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "((mc cn) ((mk k) t))",
+      "final_shortlist": [
+        "((mc cn) ((mk k) t))",
+        "(((mc (mk k)) cn) t)"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.1738212175214856,
+      "holdout_worst_ratio": 0.8958398893042199,
+      "folds": [
+        {
+          "held_out": "2a",
+          "fit_queries": [
+            "2b",
+            "2c",
+            "2d"
+          ],
+          "fold_candidates": [
+            "((mc cn) ((mk k) t))",
+            "(((mc (mk k)) cn) t)"
+          ],
+          "selected_tree": "((mc cn) ((mk k) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 166.33883300073649
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 136.06095799968898
+          },
+          "ratio": 0.8179747058769287
+        },
+        {
+          "held_out": "2b",
+          "fit_queries": [
+            "2a",
+            "2c",
+            "2d"
+          ],
+          "fold_candidates": [
+            "((mc cn) ((mk k) t))",
+            "(((mc (mk k)) cn) t)"
+          ],
+          "selected_tree": "((mc cn) ((mk k) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 128.40875000074448
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 104.8847920001208
+          },
+          "ratio": 0.8168040885026348
+        },
+        {
+          "held_out": "2c",
+          "fit_queries": [
+            "2a",
+            "2b",
+            "2d"
+          ],
+          "fold_candidates": [
+            "((mc cn) ((mk k) t))",
+            "(((mc (mk k)) cn) t)"
+          ],
+          "selected_tree": "((mc cn) ((mk k) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 125.5370419994506
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 96.22470900012559
+          },
+          "ratio": 0.7665045110792614
+        },
+        {
+          "held_out": "2d",
+          "fit_queries": [
+            "2a",
+            "2b",
+            "2c"
+          ],
+          "fold_candidates": [
+            "((mc cn) ((mk k) t))",
+            "((mk k) ((mc cn) t))"
+          ],
+          "selected_tree": "((mc cn) ((mk k) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 144.41029200042976
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 129.36850000005506
+          },
+          "ratio": 0.8958398893042199
+        }
+      ],
+      "training_measurements": {
+        "2a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 166.33883300073649
+          },
+          "candidates": {
+            "((mc cn) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 136.06095799968898
+            },
+            "((mk k) ((mc cn) t))": {
+              "status": "ok",
+              "wall_ms": 142.9495840002346
+            },
+            "(((mc (mk k)) cn) t)": {
+              "status": "ok",
+              "wall_ms": 123.82733300000837
+            }
+          }
+        },
+        "2b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 128.40875000074448
+          },
+          "candidates": {
+            "((mc cn) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 104.8847920001208
+            },
+            "((mk k) ((mc cn) t))": {
+              "status": "ok",
+              "wall_ms": 111.35408300015115
+            },
+            "(((mc (mk k)) cn) t)": {
+              "status": "ok",
+              "wall_ms": 129.25879199974588
+            }
+          }
+        },
+        "2c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 125.5370419994506
+          },
+          "candidates": {
+            "((mk k) ((mc cn) t))": {
+              "status": "ok",
+              "wall_ms": 85.01720799995383
+            },
+            "(((mc (mk k)) cn) t)": {
+              "status": "ok",
+              "wall_ms": 131.04370899964124
+            },
+            "((mc cn) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 96.22470900012559
+            }
+          }
+        },
+        "2d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 144.41029200042976
+          },
+          "candidates": {
+            "((mc cn) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 129.36850000005506
+            },
+            "((mk k) ((mc cn) t))": {
+              "status": "ok",
+              "wall_ms": 308.7147919995914
+            },
+            "(((mc (mk k)) cn) t)": {
+              "status": "ok",
+              "wall_ms": 136.34429099965928
+            }
+          }
+        }
+      }
+    },
+    "2": {
+      "family": 2,
+      "canonical_relations": {
+        "k": "keyword",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "(((mk k) t) mi)",
+      "final_shortlist": [
+        "((mi (mk k)) t)",
+        "(((mk k) t) mi)"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.1361540257045757,
+      "holdout_worst_ratio": 1.3266410058495524,
+      "folds": [
+        {
+          "held_out": "3a",
+          "fit_queries": [
+            "3b",
+            "3c"
+          ],
+          "fold_candidates": [
+            "((mi (mk k)) t)",
+            "(((mk k) t) mi)"
+          ],
+          "selected_tree": "((mi (mk k)) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 338.4514590006802
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 449.0035839999109
+          },
+          "ratio": 1.3266410058495524
+        },
+        {
+          "held_out": "3b",
+          "fit_queries": [
+            "3a",
+            "3c"
+          ],
+          "fold_candidates": [
+            "((mi (mk k)) t)",
+            "(((mk k) t) mi)"
+          ],
+          "selected_tree": "(((mk k) t) mi)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 183.9792500004478
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 179.35379100072169
+          },
+          "ratio": 0.9748588006543409
+        },
+        {
+          "held_out": "3c",
+          "fit_queries": [
+            "3a",
+            "3b"
+          ],
+          "fold_candidates": [
+            "((mi (mk k)) t)",
+            "(((mk k) t) mi)"
+          ],
+          "selected_tree": "(((mk k) t) mi)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 274.8379170006956
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 277.462583999295
+          },
+          "ratio": 1.0095498722565008
+        }
+      ],
+      "training_measurements": {
+        "3a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 338.4514590006802
+          },
+          "candidates": {
+            "((mi (mk k)) t)": {
+              "status": "ok",
+              "wall_ms": 449.0035839999109
+            },
+            "(((mk k) t) mi)": {
+              "status": "ok",
+              "wall_ms": 343.8969579992772
+            }
+          }
+        },
+        "3b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 183.9792500004478
+          },
+          "candidates": {
+            "(((mk k) t) mi)": {
+              "status": "ok",
+              "wall_ms": 179.35379100072169
+            },
+            "((mi (mk k)) t)": {
+              "status": "ok",
+              "wall_ms": 172.10495800009085
+            }
+          }
+        },
+        "3c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 274.8379170006956
+          },
+          "candidates": {
+            "((mi (mk k)) t)": {
+              "status": "ok",
+              "wall_ms": 283.23987499970826
+            },
+            "(((mk k) t) mi)": {
+              "status": "ok",
+              "wall_ms": 277.462583999295
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "family": 3,
+      "canonical_relations": {
+        "it": "info_type",
+        "k": "keyword",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "(((mk k) t) (mi_idx it))",
+      "final_shortlist": [
+        "(((mk k) t) (mi_idx it))",
+        "((mk k) ((mi_idx it) t))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": -0.10350399105787345,
+      "holdout_worst_ratio": 1.1711242355027833,
+      "folds": [
+        {
+          "held_out": "4a",
+          "fit_queries": [
+            "4b",
+            "4c"
+          ],
+          "fold_candidates": [
+            "(((mk k) t) (mi_idx it))",
+            "((mk k) ((mi_idx it) t))"
+          ],
+          "selected_tree": "(((mk k) t) (mi_idx it))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 80.89566600028775
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 94.7388750000755
+          },
+          "ratio": 1.1711242355027833
+        },
+        {
+          "held_out": "4b",
+          "fit_queries": [
+            "4a",
+            "4c"
+          ],
+          "fold_candidates": [
+            "(((mk k) (mi_idx it)) t)",
+            "(((mk k) t) (mi_idx it))"
+          ],
+          "selected_tree": "(((mk k) (mi_idx it)) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 56.38229199939815
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 61.921542000163754
+          },
+          "ratio": 1.0982444984823378
+        },
+        {
+          "held_out": "4c",
+          "fit_queries": [
+            "4a",
+            "4b"
+          ],
+          "fold_candidates": [
+            "(((mk k) t) (mi_idx it))",
+            "((mk k) ((mi_idx it) t))"
+          ],
+          "selected_tree": "(((mk k) t) (mi_idx it))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 94.02029200009565
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 98.57812499922147
+          },
+          "ratio": 1.0484771202276333
+        }
+      ],
+      "training_measurements": {
+        "4a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 80.89566600028775
+          },
+          "candidates": {
+            "((mk k) ((mi_idx it) t))": {
+              "status": "ok",
+              "wall_ms": 169.0142499992362
+            },
+            "(((mk k) (mi_idx it)) t)": {
+              "status": "ok",
+              "wall_ms": 80.92624999972031
+            },
+            "(((mk k) t) (mi_idx it))": {
+              "status": "ok",
+              "wall_ms": 94.7388750000755
+            }
+          }
+        },
+        "4b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 56.38229199939815
+          },
+          "candidates": {
+            "(((mk k) (mi_idx it)) t)": {
+              "status": "ok",
+              "wall_ms": 61.921542000163754
+            },
+            "(((mk k) t) (mi_idx it))": {
+              "status": "ok",
+              "wall_ms": 71.67191699954856
+            },
+            "((mk k) ((mi_idx it) t))": {
+              "status": "ok",
+              "wall_ms": 73.49958299982973
+            }
+          }
+        },
+        "4c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 94.02029200009565
+          },
+          "candidates": {
+            "(((mk k) (mi_idx it)) t)": {
+              "status": "ok",
+              "wall_ms": 88.97029200034012
+            },
+            "(((mk k) t) (mi_idx it))": {
+              "status": "ok",
+              "wall_ms": 98.57812499922147
+            },
+            "((mk k) ((mi_idx it) t))": {
+              "status": "ok",
+              "wall_ms": 195.06408300003386
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "family": 4,
+      "canonical_relations": {
+        "ct": "company_type",
+        "it": "info_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "t": "title"
+      },
+      "final_tree": "(t ((mi (mc ct)) it))",
+      "final_shortlist": [
+        "(t ((mi (mc ct)) it))",
+        "((mi it) ((mc ct) t))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": -0.014826042060936517,
+      "holdout_worst_ratio": 1.107538534642418,
+      "folds": [
+        {
+          "held_out": "5a",
+          "fit_queries": [
+            "5b",
+            "5c"
+          ],
+          "fold_candidates": [
+            "(t ((mi (mc ct)) it))",
+            "((mi it) ((mc ct) t))"
+          ],
+          "selected_tree": "(t ((mi (mc ct)) it))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 33.222583999304334
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 36.79529199962417
+          },
+          "ratio": 1.107538534642418
+        },
+        {
+          "held_out": "5b",
+          "fit_queries": [
+            "5a",
+            "5c"
+          ],
+          "fold_candidates": [
+            "(((mi (mc ct)) t) it)",
+            "(t ((mi (mc ct)) it))"
+          ],
+          "selected_tree": "(t ((mi (mc ct)) it))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 32.34816700023657
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 30.64479200020287
+          },
+          "ratio": 0.9473424568377786
+        },
+        {
+          "held_out": "5c",
+          "fit_queries": [
+            "5a",
+            "5b"
+          ],
+          "fold_candidates": [
+            "(t ((mi (mc ct)) it))",
+            "((mi it) ((mc ct) t))"
+          ],
+          "selected_tree": "((mi it) ((mc ct) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 270.7434169997214
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 273.86029199988116
+          },
+          "ratio": 1.0115122836030506
+        }
+      ],
+      "training_measurements": {
+        "5a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 33.222583999304334
+          },
+          "candidates": {
+            "((mi it) ((mc ct) t))": {
+              "status": "ok",
+              "wall_ms": 34.11995900023612
+            },
+            "(t ((mi (mc ct)) it))": {
+              "status": "ok",
+              "wall_ms": 36.79529199962417
+            },
+            "(((mi (mc ct)) t) it)": {
+              "status": "ok",
+              "wall_ms": 33.44912500051578
+            }
+          }
+        },
+        "5b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 32.34816700023657
+          },
+          "candidates": {
+            "(t ((mi (mc ct)) it))": {
+              "status": "ok",
+              "wall_ms": 30.64479200020287
+            },
+            "(((mi (mc ct)) t) it)": {
+              "status": "ok",
+              "wall_ms": 32.348415999877034
+            },
+            "((mi it) ((mc ct) t))": {
+              "status": "ok",
+              "wall_ms": 31.61345800072013
+            }
+          }
+        },
+        "5c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 270.7434169997214
+          },
+          "candidates": {
+            "(((mi (mc ct)) t) it)": {
+              "status": "ok",
+              "wall_ms": 265.5879169997206
+            },
+            "((mi it) ((mc ct) t))": {
+              "status": "ok",
+              "wall_ms": 273.86029199988116
+            },
+            "(t ((mi (mc ct)) it))": {
+              "status": "ok",
+              "wall_ms": 259.74916700033646
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "family": 5,
+      "canonical_relations": {
+        "ci": "cast_info",
+        "k": "keyword",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "((ci ((mk k) t)) n)",
+      "final_shortlist": [
+        "((ci ((mk k) t)) n)",
+        "((ci n) ((mk k) t))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.28058399137753476,
+      "holdout_worst_ratio": 1.8255238822248936,
+      "folds": [
+        {
+          "held_out": "6a",
+          "fit_queries": [
+            "6b",
+            "6c",
+            "6d",
+            "6e",
+            "6f"
+          ],
+          "fold_candidates": [
+            "((ci ((mk k) t)) n)",
+            "((ci n) ((mk k) t))"
+          ],
+          "selected_tree": "((ci ((mk k) t)) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 336.7042499994568
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 576.4571669997167
+          },
+          "ratio": 1.7120578875991221
+        },
+        {
+          "held_out": "6b",
+          "fit_queries": [
+            "6a",
+            "6c",
+            "6d",
+            "6e",
+            "6f"
+          ],
+          "fold_candidates": [
+            "((ci ((mk k) t)) n)",
+            "(t ((ci (mk k)) n))"
+          ],
+          "selected_tree": "((ci ((mk k) t)) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 379.8059579994515
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 373.92275000001973
+          },
+          "ratio": 0.9845099639025666
+        },
+        {
+          "held_out": "6c",
+          "fit_queries": [
+            "6a",
+            "6b",
+            "6d",
+            "6e",
+            "6f"
+          ],
+          "fold_candidates": [
+            "((ci ((mk k) t)) n)",
+            "((ci n) ((mk k) t))"
+          ],
+          "selected_tree": "((ci ((mk k) t)) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 377.40266699984204
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 347.16445799949724
+          },
+          "ratio": 0.9198781258205644
+        },
+        {
+          "held_out": "6d",
+          "fit_queries": [
+            "6a",
+            "6b",
+            "6c",
+            "6e",
+            "6f"
+          ],
+          "fold_candidates": [
+            "((ci ((mk k) t)) n)",
+            "((ci n) ((mk k) t))"
+          ],
+          "selected_tree": "((ci ((mk k) t)) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 701.5550839996649
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 696.4885839997805
+          },
+          "ratio": 0.9927781864668422
+        },
+        {
+          "held_out": "6e",
+          "fit_queries": [
+            "6a",
+            "6b",
+            "6c",
+            "6d",
+            "6f"
+          ],
+          "fold_candidates": [
+            "((ci ((mk k) t)) n)",
+            "((ci n) ((mk k) t))"
+          ],
+          "selected_tree": "((ci ((mk k) t)) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 360.1434579995839
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 371.9618340001034
+          },
+          "ratio": 1.0328157453314983
+        },
+        {
+          "held_out": "6f",
+          "fit_queries": [
+            "6a",
+            "6b",
+            "6c",
+            "6d",
+            "6e"
+          ],
+          "fold_candidates": [
+            "((ci ((mk k) t)) n)",
+            "((ci n) ((mk k) t))"
+          ],
+          "selected_tree": "((ci n) ((mk k) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 723.8352080003096
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1321.3784589997886
+          },
+          "ratio": 1.8255238822248936
+        }
+      ],
+      "training_measurements": {
+        "6a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 336.7042499994568
+          },
+          "candidates": {
+            "((ci ((mk k) t)) n)": {
+              "status": "ok",
+              "wall_ms": 576.4571669997167
+            },
+            "((ci n) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 420.62129199985065
+            },
+            "(t ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 348.66087599948514
+            }
+          }
+        },
+        "6b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 379.8059579994515
+          },
+          "candidates": {
+            "((ci ((mk k) t)) n)": {
+              "status": "ok",
+              "wall_ms": 373.92275000001973
+            },
+            "(t ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 822.9907509994518
+            },
+            "((ci n) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 412.718374999713
+            }
+          }
+        },
+        "6c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 377.40266699984204
+          },
+          "candidates": {
+            "(t ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 364.8399590001645
+            },
+            "((ci n) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 463.6212499999601
+            },
+            "((ci ((mk k) t)) n)": {
+              "status": "ok",
+              "wall_ms": 347.16445799949724
+            }
+          }
+        },
+        "6d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 701.5550839996649
+          },
+          "candidates": {
+            "(t ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 847.2897920000833
+            },
+            "((ci n) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 432.84645799940336
+            },
+            "((ci ((mk k) t)) n)": {
+              "status": "ok",
+              "wall_ms": 696.4885839997805
+            }
+          }
+        },
+        "6e": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 360.1434579995839
+          },
+          "candidates": {
+            "((ci ((mk k) t)) n)": {
+              "status": "ok",
+              "wall_ms": 371.9618340001034
+            },
+            "((ci n) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 404.28733399949124
+            },
+            "(t ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 365.98866600070323
+            }
+          }
+        },
+        "6f": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 723.8352080003096
+          },
+          "candidates": {
+            "((ci ((mk k) t)) n)": {
+              "status": "ok",
+              "wall_ms": 712.1674999998504
+            },
+            "(t ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 1298.530084000049
+            },
+            "((ci n) ((mk k) t))": {
+              "status": "ok",
+              "wall_ms": 1321.3784589997886
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "family": 6,
+      "canonical_relations": {
+        "an": "aka_name",
+        "ci": "cast_info",
+        "it": "info_type",
+        "lt": "link_type",
+        "ml": "movie_link",
+        "n": "name",
+        "pi": "person_info",
+        "t": "title"
+      },
+      "final_tree": "(((pi it) n) (an (ci ((ml lt) t))))",
+      "final_shortlist": [
+        "((an (pi it)) ((ci ((ml lt) t)) n))",
+        "(((pi it) n) (an (ci ((ml lt) t))))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": 0.221910303681348,
+      "holdout_worst_ratio": 3.23622088952503,
+      "folds": [
+        {
+          "held_out": "7a",
+          "fit_queries": [
+            "7b",
+            "7c"
+          ],
+          "fold_candidates": [
+            "((an (pi it)) ((ci ((ml lt) t)) n))",
+            "(((pi it) n) (an (ci ((ml lt) t))))"
+          ],
+          "selected_tree": "(((pi it) n) (an (ci ((ml lt) t))))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 3340.9505849995185
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 442.594041999655
+          },
+          "ratio": 0.13247548287210564
+        },
+        {
+          "held_out": "7b",
+          "fit_queries": [
+            "7a",
+            "7c"
+          ],
+          "fold_candidates": [
+            "(((pi it) n) (an (ci ((ml lt) t))))",
+            "((an (pi it)) ((ci ((ml lt) t)) n))"
+          ],
+          "selected_tree": "(((pi it) n) (an (ci ((ml lt) t))))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 705.4665840005327
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 413.5884999996051
+          },
+          "ratio": 0.5862623537095738
+        },
+        {
+          "held_out": "7c",
+          "fit_queries": [
+            "7a",
+            "7b"
+          ],
+          "fold_candidates": [
+            "(((ml lt) t) ((ci (an (pi it))) n))",
+            "((((ci (an (pi it))) n) t) (ml lt))"
+          ],
+          "selected_tree": "((((ci (an (pi it))) n) t) (ml lt))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 932.5348339998527
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 3017.8887100000793
+          },
+          "ratio": 3.23622088952503
+        }
+      ],
+      "training_measurements": {
+        "7a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 3340.9505849995185
+          },
+          "candidates": {
+            "((an (pi it)) ((ci ((ml lt) t)) n))": {
+              "status": "ok",
+              "wall_ms": 453.4669169997869
+            },
+            "(((pi it) n) (an (ci ((ml lt) t))))": {
+              "status": "ok",
+              "wall_ms": 442.594041999655
+            },
+            "((((ci (an (pi it))) n) t) (ml lt))": {
+              "status": "ok",
+              "wall_ms": 523.4958750006626
+            },
+            "(((ml lt) t) ((ci (an (pi it))) n))": {
+              "status": "ok",
+              "wall_ms": 370.23687599958066
+            }
+          }
+        },
+        "7b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 705.4665840005327
+          },
+          "candidates": {
+            "(((pi it) n) (an (ci ((ml lt) t))))": {
+              "status": "ok",
+              "wall_ms": 413.5884999996051
+            },
+            "((an (pi it)) ((ci ((ml lt) t)) n))": {
+              "status": "ok",
+              "wall_ms": 422.9657509995377
+            },
+            "((((ci (an (pi it))) n) t) (ml lt))": {
+              "status": "ok",
+              "wall_ms": 390.82287499968515
+            },
+            "(((ml lt) t) ((ci (an (pi it))) n))": {
+              "status": "ok",
+              "wall_ms": 1044.8135420001563
+            }
+          }
+        },
+        "7c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 932.5348339998527
+          },
+          "candidates": {
+            "((((ci (an (pi it))) n) t) (ml lt))": {
+              "status": "ok",
+              "wall_ms": 3017.8887100000793
+            },
+            "((an (pi it)) ((ci ((ml lt) t)) n))": {
+              "status": "ok",
+              "wall_ms": 801.9746259997191
+            },
+            "(((ml lt) t) ((ci (an (pi it))) n))": {
+              "status": "ok",
+              "wall_ms": 2796.4290840000103
+            },
+            "(((pi it) n) (an (ci ((ml lt) t))))": {
+              "status": "ok",
+              "wall_ms": 663.75245800009
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "family": 7,
+      "canonical_relations": {
+        "an1": "aka_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "mc": "movie_companies",
+        "n1": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "final_tree": "(((mc cn) t) (an1 ((ci rt) n1)))",
+      "final_shortlist": [
+        "(((mc cn) t) (an1 ((ci rt) n1)))",
+        "((((mc cn) t) (ci rt)) (an1 n1))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": -0.038858279725404676,
+      "holdout_worst_ratio": 1.1869904486854204,
+      "folds": [
+        {
+          "held_out": "8a",
+          "fit_queries": [
+            "8b",
+            "8c",
+            "8d"
+          ],
+          "fold_candidates": [
+            "((((mc cn) t) (ci rt)) (an1 n1))",
+            "(((((mc cn) t) (ci rt)) n1) an1)"
+          ],
+          "selected_tree": "(((((mc cn) t) (ci rt)) n1) an1)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 433.1712510002035
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 401.78341700084275
+          },
+          "ratio": 0.927539434053194
+        },
+        {
+          "held_out": "8b",
+          "fit_queries": [
+            "8a",
+            "8c",
+            "8d"
+          ],
+          "fold_candidates": [
+            "((an1 (((ci rt) n1) t)) (mc cn))",
+            "(((mc cn) t) (an1 ((ci rt) n1)))"
+          ],
+          "selected_tree": "(((mc cn) t) (an1 ((ci rt) n1)))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 435.7324590000644
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 377.0300420001149
+          },
+          "ratio": 0.8652787604240867
+        },
+        {
+          "held_out": "8c",
+          "fit_queries": [
+            "8a",
+            "8b",
+            "8d"
+          ],
+          "fold_candidates": [
+            "(((mc cn) t) (an1 ((ci rt) n1)))",
+            "((an1 (((ci rt) n1) t)) (mc cn))"
+          ],
+          "selected_tree": "((an1 (((ci rt) n1) t)) (mc cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1105.7619170005637
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1312.5288339997496
+          },
+          "ratio": 1.1869904486854204
+        },
+        {
+          "held_out": "8d",
+          "fit_queries": [
+            "8a",
+            "8b",
+            "8c"
+          ],
+          "fold_candidates": [
+            "(((mc cn) t) (an1 ((ci rt) n1)))",
+            "((((mc cn) t) (ci rt)) (an1 n1))"
+          ],
+          "selected_tree": "(((mc cn) t) (an1 ((ci rt) n1)))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 909.379749999971
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 904.7721260003527
+          },
+          "ratio": 0.9949332234420016
+        }
+      ],
+      "training_measurements": {
+        "8a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 433.1712510002035
+          },
+          "candidates": {
+            "((((mc cn) t) (ci rt)) (an1 n1))": {
+              "status": "ok",
+              "wall_ms": 465.2405420001742
+            },
+            "(((((mc cn) t) (ci rt)) n1) an1)": {
+              "status": "ok",
+              "wall_ms": 401.78341700084275
+            },
+            "((an1 (((ci rt) n1) t)) (mc cn))": {
+              "status": "ok",
+              "wall_ms": 391.3880829995833
+            },
+            "(((mc cn) t) (an1 ((ci rt) n1)))": {
+              "status": "ok",
+              "wall_ms": 373.87904200022604
+            }
+          }
+        },
+        "8b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 435.7324590000644
+          },
+          "candidates": {
+            "(((((mc cn) t) (ci rt)) n1) an1)": {
+              "status": "ok",
+              "wall_ms": 366.14916599955905
+            },
+            "((((mc cn) t) (ci rt)) (an1 n1))": {
+              "status": "ok",
+              "wall_ms": 467.30733399999735
+            },
+            "(((mc cn) t) (an1 ((ci rt) n1)))": {
+              "status": "ok",
+              "wall_ms": 377.0300420001149
+            },
+            "((an1 (((ci rt) n1) t)) (mc cn))": {
+              "status": "ok",
+              "wall_ms": 398.31120899998496
+            }
+          }
+        },
+        "8c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1105.7619170005637
+          },
+          "candidates": {
+            "((((mc cn) t) (ci rt)) (an1 n1))": {
+              "status": "ok",
+              "wall_ms": 1008.3584590001919
+            },
+            "(((mc cn) t) (an1 ((ci rt) n1)))": {
+              "status": "ok",
+              "wall_ms": 1123.3226680005828
+            },
+            "((an1 (((ci rt) n1) t)) (mc cn))": {
+              "status": "ok",
+              "wall_ms": 1312.5288339997496
+            },
+            "(((((mc cn) t) (ci rt)) n1) an1)": {
+              "status": "ok",
+              "wall_ms": 1150.8975840006315
+            }
+          }
+        },
+        "8d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 909.379749999971
+          },
+          "candidates": {
+            "(((((mc cn) t) (ci rt)) n1) an1)": {
+              "status": "ok",
+              "wall_ms": 887.2411259999353
+            },
+            "(((mc cn) t) (an1 ((ci rt) n1)))": {
+              "status": "ok",
+              "wall_ms": 904.7721260003527
+            },
+            "((an1 (((ci rt) n1) t)) (mc cn))": {
+              "status": "ok",
+              "wall_ms": 847.4717089993646
+            },
+            "((((mc cn) t) (ci rt)) (an1 n1))": {
+              "status": "ok",
+              "wall_ms": 847.466582999914
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "family": 8,
+      "canonical_relations": {
+        "an": "aka_name",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "mc": "movie_companies",
+        "n": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "final_tree": "((an n) ((((ci rt) (mc cn)) chn) t))",
+      "final_shortlist": [
+        "((((((ci rt) (mc cn)) chn) t) an) n)",
+        "((an n) ((((ci rt) (mc cn)) chn) t))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.14924662694691193,
+      "holdout_worst_ratio": 1.232036699434038,
+      "folds": [
+        {
+          "held_out": "9a",
+          "fit_queries": [
+            "9b",
+            "9c",
+            "9d"
+          ],
+          "fold_candidates": [
+            "((((((ci rt) (mc cn)) chn) t) an) n)",
+            "((an n) ((((ci rt) (mc cn)) chn) t))"
+          ],
+          "selected_tree": "((an n) ((((ci rt) (mc cn)) chn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 529.6064170006503
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 652.4945420005679
+          },
+          "ratio": 1.232036699434038
+        },
+        {
+          "held_out": "9b",
+          "fit_queries": [
+            "9a",
+            "9c",
+            "9d"
+          ],
+          "fold_candidates": [
+            "((((((ci rt) (mc cn)) chn) t) an) n)",
+            "((an n) ((((ci rt) (mc cn)) chn) t))"
+          ],
+          "selected_tree": "((an n) ((((ci rt) (mc cn)) chn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 411.375083999701
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 472.17558300053497
+          },
+          "ratio": 1.1477982050096114
+        },
+        {
+          "held_out": "9c",
+          "fit_queries": [
+            "9a",
+            "9b",
+            "9d"
+          ],
+          "fold_candidates": [
+            "(rt (((an ((ci (mc cn)) n)) chn) t))",
+            "(((mc cn) t) ((an ((ci rt) n)) chn))"
+          ],
+          "selected_tree": "(rt (((an ((ci (mc cn)) n)) chn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 618.0376259999321
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 641.197375000047
+          },
+          "ratio": 1.0374730405169823
+        },
+        {
+          "held_out": "9d",
+          "fit_queries": [
+            "9a",
+            "9b",
+            "9c"
+          ],
+          "fold_candidates": [
+            "(rt (((an ((ci (mc cn)) n)) chn) t))",
+            "(((mc cn) t) ((an ((ci rt) n)) chn))"
+          ],
+          "selected_tree": "(rt (((an ((ci (mc cn)) n)) chn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 722.1496669999397
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 855.7580420001614
+          },
+          "ratio": 1.1850147983246704
+        }
+      ],
+      "training_measurements": {
+        "9a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 529.6064170006503
+          },
+          "candidates": {
+            "((((((ci rt) (mc cn)) chn) t) an) n)": {
+              "status": "ok",
+              "wall_ms": 766.1931670008926
+            },
+            "((an n) ((((ci rt) (mc cn)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 652.4945420005679
+            },
+            "(rt (((an ((ci (mc cn)) n)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 584.9622920004549
+            },
+            "(((mc cn) t) ((an ((ci rt) n)) chn))": {
+              "status": "ok",
+              "wall_ms": 681.5784999998868
+            }
+          }
+        },
+        "9b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 411.375083999701
+          },
+          "candidates": {
+            "(((mc cn) t) ((an ((ci rt) n)) chn))": {
+              "status": "ok",
+              "wall_ms": 473.1617500001448
+            },
+            "((((((ci rt) (mc cn)) chn) t) an) n)": {
+              "status": "ok",
+              "wall_ms": 465.04825000010896
+            },
+            "(rt (((an ((ci (mc cn)) n)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 431.7404590001388
+            },
+            "((an n) ((((ci rt) (mc cn)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 472.17558300053497
+            }
+          }
+        },
+        "9c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 618.0376259999321
+          },
+          "candidates": {
+            "(rt (((an ((ci (mc cn)) n)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 641.197375000047
+            },
+            "((((((ci rt) (mc cn)) chn) t) an) n)": {
+              "status": "ok",
+              "wall_ms": 706.8709989998752
+            },
+            "(((mc cn) t) ((an ((ci rt) n)) chn))": {
+              "status": "ok",
+              "wall_ms": 853.148374999364
+            },
+            "((an n) ((((ci rt) (mc cn)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 661.1827079996146
+            }
+          }
+        },
+        "9d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 722.1496669999397
+          },
+          "candidates": {
+            "((an n) ((((ci rt) (mc cn)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 699.0246249997654
+            },
+            "((((((ci rt) (mc cn)) chn) t) an) n)": {
+              "status": "ok",
+              "wall_ms": 701.7298339997069
+            },
+            "(rt (((an ((ci (mc cn)) n)) chn) t))": {
+              "status": "ok",
+              "wall_ms": 855.7580420001614
+            },
+            "(((mc cn) t) ((an ((ci rt) n)) chn))": {
+              "status": "ok",
+              "wall_ms": 1677.6441669999258
+            }
+          }
+        }
+      }
+    },
+    "9": {
+      "family": 9,
+      "canonical_relations": {
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "ct": "company_type",
+        "mc": "movie_companies",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "final_tree": "(((((ci (mc cn)) rt) chn) ct) t)",
+      "final_shortlist": [
+        "(rt ((((ci (mc cn)) t) chn) ct))",
+        "(((((ci (mc cn)) rt) chn) ct) t)"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.08633607239844532,
+      "holdout_worst_ratio": 1.047427628288784,
+      "folds": [
+        {
+          "held_out": "10a",
+          "fit_queries": [
+            "10b",
+            "10c"
+          ],
+          "fold_candidates": [
+            "(t ((((ci chn) (mc cn)) ct) rt))",
+            "(chn ((ci (((mc cn) t) ct)) rt))"
+          ],
+          "selected_tree": "(chn ((ci (((mc cn) t) ct)) rt))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 516.126250000525
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 410.7537919999231
+          },
+          "ratio": 0.7958397620727589
+        },
+        {
+          "held_out": "10b",
+          "fit_queries": [
+            "10a",
+            "10c"
+          ],
+          "fold_candidates": [
+            "(ct ((((ci (mc cn)) rt) chn) t))",
+            "(rt ((((ci (mc cn)) t) chn) ct))"
+          ],
+          "selected_tree": "(ct ((((ci (mc cn)) rt) chn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 432.5300829996195
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 453.0439589998423
+          },
+          "ratio": 1.047427628288784
+        },
+        {
+          "held_out": "10c",
+          "fit_queries": [
+            "10a",
+            "10b"
+          ],
+          "fold_candidates": [
+            "(rt ((((ci (mc cn)) t) chn) ct))",
+            "(((((ci (mc cn)) rt) chn) ct) t)"
+          ],
+          "selected_tree": "(((((ci (mc cn)) rt) chn) ct) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 675.7723339997028
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 620.3841249998732
+          },
+          "ratio": 0.918037175816295
+        }
+      ],
+      "training_measurements": {
+        "10a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 516.126250000525
+          },
+          "candidates": {
+            "(ct ((((ci (mc cn)) rt) chn) t))": {
+              "status": "ok",
+              "wall_ms": 390.3280829999858
+            },
+            "(((((ci (mc cn)) rt) chn) ct) t)": {
+              "status": "ok",
+              "wall_ms": 409.0980840001066
+            },
+            "(chn ((ci (((mc cn) t) ct)) rt))": {
+              "status": "ok",
+              "wall_ms": 410.7537919999231
+            },
+            "(t ((((ci chn) (mc cn)) ct) rt))": {
+              "status": "ok",
+              "wall_ms": 452.55337500020687
+            },
+            "(rt ((((ci (mc cn)) t) chn) ct))": {
+              "status": "ok",
+              "wall_ms": 417.1883330000128
+            }
+          }
+        },
+        "10b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 432.5300829996195
+          },
+          "candidates": {
+            "(rt ((((ci (mc cn)) t) chn) ct))": {
+              "status": "ok",
+              "wall_ms": 427.52604199995403
+            },
+            "(((((ci (mc cn)) rt) chn) ct) t)": {
+              "status": "ok",
+              "wall_ms": 415.3372090004268
+            },
+            "(t ((((ci chn) (mc cn)) ct) rt))": {
+              "status": "ok",
+              "wall_ms": 588.2921669999632
+            },
+            "(chn ((ci (((mc cn) t) ct)) rt))": {
+              "status": "ok",
+              "wall_ms": 431.08316600046237
+            },
+            "(ct ((((ci (mc cn)) rt) chn) t))": {
+              "status": "ok",
+              "wall_ms": 453.0439589998423
+            }
+          }
+        },
+        "10c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 675.7723339997028
+          },
+          "candidates": {
+            "(t ((((ci chn) (mc cn)) ct) rt))": {
+              "status": "ok",
+              "wall_ms": 667.7117919998636
+            },
+            "(rt ((((ci (mc cn)) t) chn) ct))": {
+              "status": "ok",
+              "wall_ms": 646.758249999948
+            },
+            "(ct ((((ci (mc cn)) rt) chn) t))": {
+              "status": "ok",
+              "wall_ms": 631.9106669998291
+            },
+            "(chn ((ci (((mc cn) t) ct)) rt))": {
+              "status": "ok",
+              "wall_ms": 653.0554580003809
+            },
+            "(((((ci (mc cn)) rt) chn) ct) t)": {
+              "status": "ok",
+              "wall_ms": 620.3841249998732
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "family": 10,
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "k": "keyword",
+        "lt": "link_type",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t": "title"
+      },
+      "final_tree": "(((ml lt) t) (((mc (mk k)) ct) cn))",
+      "final_shortlist": [
+        "(((((mc (mk k)) ct) cn) t) (ml lt))",
+        "(((ml lt) t) (((mc (mk k)) ct) cn))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": 0.8898865889211391,
+      "holdout_worst_ratio": 1.7432692529364902,
+      "folds": [
+        {
+          "held_out": "11a",
+          "fit_queries": [
+            "11b",
+            "11c",
+            "11d"
+          ],
+          "fold_candidates": [
+            "(cn ((mc ((((mk k) ml) lt) t)) ct))",
+            "(((((mc (mk k)) ct) cn) t) (ml lt))"
+          ],
+          "selected_tree": "(cn ((mc ((((mk k) ml) lt) t)) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1213.6391260000892
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 71.74720799957868
+          },
+          "ratio": 0.05911741510513349
+        },
+        {
+          "held_out": "11b",
+          "fit_queries": [
+            "11a",
+            "11c",
+            "11d"
+          ],
+          "fold_candidates": [
+            "(cn ((mc ((((mk k) ml) lt) t)) ct))",
+            "(lt (((((mc (mk k)) ct) cn) t) ml))"
+          ],
+          "selected_tree": "(cn ((mc ((((mk k) ml) lt) t)) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 87.53995799997938
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 76.16962500014779
+          },
+          "ratio": 0.870112651872254
+        },
+        {
+          "held_out": "11c",
+          "fit_queries": [
+            "11a",
+            "11b",
+            "11d"
+          ],
+          "fold_candidates": [
+            "(((ml lt) t) (((mc (mk k)) ct) cn))",
+            "(((((mc ct) (ml lt)) cn) t) (mk k))"
+          ],
+          "selected_tree": "(((((mc ct) (ml lt)) cn) t) (mk k))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 2527.486959000271
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 128.49016700056382
+          },
+          "ratio": 0.050837123627093674
+        },
+        {
+          "held_out": "11d",
+          "fit_queries": [
+            "11a",
+            "11b",
+            "11c"
+          ],
+          "fold_candidates": [
+            "(((((mc (mk k)) ct) cn) t) (ml lt))",
+            "(((((mc ct) (ml lt)) cn) t) (mk k))"
+          ],
+          "selected_tree": "(((((mc ct) (ml lt)) cn) t) (mk k))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 88.89566699963325
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 154.96908299974166
+          },
+          "ratio": 1.7432692529364902
+        }
+      ],
+      "training_measurements": {
+        "11a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1213.6391260000892
+          },
+          "candidates": {
+            "(lt (((((mc (mk k)) ct) cn) t) ml))": {
+              "status": "ok",
+              "wall_ms": 1129.2399179992572
+            },
+            "(cn ((mc ((((mk k) ml) lt) t)) ct))": {
+              "status": "ok",
+              "wall_ms": 71.74720799957868
+            },
+            "(((((mc (mk k)) ct) cn) t) (ml lt))": {
+              "status": "ok",
+              "wall_ms": 1223.8701669994043
+            },
+            "(((ml lt) t) (((mc (mk k)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 108.17691700049181
+            },
+            "(((((mc ct) (ml lt)) cn) t) (mk k))": {
+              "status": "ok",
+              "wall_ms": 101.082915999541
+            }
+          }
+        },
+        "11b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 87.53995799997938
+          },
+          "candidates": {
+            "(((ml lt) t) (((mc (mk k)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 194.64679100019566
+            },
+            "(((((mc ct) (ml lt)) cn) t) (mk k))": {
+              "status": "ok",
+              "wall_ms": 92.16112500052986
+            },
+            "(cn ((mc ((((mk k) ml) lt) t)) ct))": {
+              "status": "ok",
+              "wall_ms": 76.16962500014779
+            },
+            "(lt (((((mc (mk k)) ct) cn) t) ml))": {
+              "status": "ok",
+              "wall_ms": 103.19754200008902
+            },
+            "(((((mc (mk k)) ct) cn) t) (ml lt))": {
+              "status": "ok",
+              "wall_ms": 91.57866700024897
+            }
+          }
+        },
+        "11c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 2527.486959000271
+          },
+          "candidates": {
+            "(((((mc (mk k)) ct) cn) t) (ml lt))": {
+              "status": "ok",
+              "wall_ms": 6156.416460999935
+            },
+            "(((ml lt) t) (((mc (mk k)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 148.74445900022693
+            },
+            "(((((mc ct) (ml lt)) cn) t) (mk k))": {
+              "status": "ok",
+              "wall_ms": 128.49016700056382
+            },
+            "(lt (((((mc (mk k)) ct) cn) t) ml))": {
+              "status": "ok",
+              "wall_ms": 2573.353417999897
+            },
+            "(cn ((mc ((((mk k) ml) lt) t)) ct))": {
+              "status": "ok",
+              "wall_ms": 91.89958300066792
+            }
+          }
+        },
+        "11d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 88.89566699963325
+          },
+          "candidates": {
+            "(lt (((((mc (mk k)) ct) cn) t) ml))": {
+              "status": "ok",
+              "wall_ms": 162.89941700051713
+            },
+            "(((((mc (mk k)) ct) cn) t) (ml lt))": {
+              "status": "ok",
+              "wall_ms": 154.5607079997353
+            },
+            "(((((mc ct) (ml lt)) cn) t) (mk k))": {
+              "status": "ok",
+              "wall_ms": 154.96908299974166
+            },
+            "(cn ((mc ((((mk k) ml) lt) t)) ct))": {
+              "status": "ok",
+              "wall_ms": 82.54179100003967
+            },
+            "(((ml lt) t) (((mc (mk k)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 150.22962500006543
+            }
+          }
+        }
+      }
+    },
+    "11": {
+      "family": 11,
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "it2": "info_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "t": "title"
+      },
+      "final_tree": "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+      "final_shortlist": [
+        "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+        "(((mi it1) t) (((mc (mi_idx it2)) ct) cn))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": -0.08404107511398196,
+      "holdout_worst_ratio": 1.1722201139052775,
+      "folds": [
+        {
+          "held_out": "12a",
+          "fit_queries": [
+            "12b",
+            "12c"
+          ],
+          "fold_candidates": [
+            "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+            "(((mc (((mi it1) (mi_idx it2)) t)) ct) cn)"
+          ],
+          "selected_tree": "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 267.8667509999286
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 294.21850000017
+          },
+          "ratio": 1.0983763341358048
+        },
+        {
+          "held_out": "12b",
+          "fit_queries": [
+            "12a",
+            "12c"
+          ],
+          "fold_candidates": [
+            "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+            "(((mi it1) t) (((mc (mi_idx it2)) ct) cn))"
+          ],
+          "selected_tree": "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 206.1467920002542
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 241.64941599974554
+          },
+          "ratio": 1.1722201139052775
+        },
+        {
+          "held_out": "12c",
+          "fit_queries": [
+            "12a",
+            "12b"
+          ],
+          "fold_candidates": [
+            "((((mc ((mi it1) (mi_idx it2))) ct) cn) t)",
+            "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))"
+          ],
+          "selected_tree": "((((mc ((mi it1) (mi_idx it2))) ct) cn) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 356.4122090001547
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 364.3477090008673
+          },
+          "ratio": 1.0222649499661478
+        }
+      ],
+      "training_measurements": {
+        "12a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 267.8667509999286
+          },
+          "candidates": {
+            "(((mc (((mi it1) (mi_idx it2)) t)) ct) cn)": {
+              "status": "ok",
+              "wall_ms": 285.9212910007045
+            },
+            "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))": {
+              "status": "ok",
+              "wall_ms": 294.21850000017
+            },
+            "(((mi it1) t) (((mc (mi_idx it2)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 351.85412499959057
+            },
+            "((((mc ((mi it1) (mi_idx it2))) ct) cn) t)": {
+              "status": "ok",
+              "wall_ms": 250.11450000056357
+            }
+          }
+        },
+        "12b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 206.1467920002542
+          },
+          "candidates": {
+            "((((mc ((mi it1) (mi_idx it2))) ct) cn) t)": {
+              "status": "ok",
+              "wall_ms": 240.4157920000216
+            },
+            "(((mc (((mi it1) (mi_idx it2)) t)) ct) cn)": {
+              "status": "ok",
+              "wall_ms": 203.54562500051543
+            },
+            "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))": {
+              "status": "ok",
+              "wall_ms": 241.64941599974554
+            },
+            "(((mi it1) t) (((mc (mi_idx it2)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 254.7346250003102
+            }
+          }
+        },
+        "12c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 356.4122090001547
+          },
+          "candidates": {
+            "(((mi it1) t) (((mc (mi_idx it2)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 433.7417919996369
+            },
+            "(((mc (((mi it1) (mi_idx it2)) t)) ct) cn)": {
+              "status": "ok",
+              "wall_ms": 438.2656660000066
+            },
+            "((((mc ((mi it1) (mi_idx it2))) ct) cn) t)": {
+              "status": "ok",
+              "wall_ms": 364.3477090008673
+            },
+            "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))": {
+              "status": "ok",
+              "wall_ms": 426.42287600028794
+            }
+          }
+        }
+      }
+    },
+    "12": {
+      "family": 12,
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "it": "info_type",
+        "it2": "info_type",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "miidx": "movie_info_idx",
+        "t": "title"
+      },
+      "final_tree": "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+      "final_shortlist": [
+        "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+        "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.41806716487509044,
+      "holdout_worst_ratio": 0.8092422488335598,
+      "folds": [
+        {
+          "held_out": "13a",
+          "fit_queries": [
+            "13b",
+            "13c",
+            "13d"
+          ],
+          "fold_candidates": [
+            "((mi (((((mc (miidx it)) ct) t) kt) cn)) it2)",
+            "((((((mc (miidx it)) ct) t) kt) cn) (mi it2))"
+          ],
+          "selected_tree": "((((((mc (miidx it)) ct) t) kt) cn) (mi it2))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1234.88829300004
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 624.4077080000352
+          },
+          "ratio": 0.5056390213912368
+        },
+        {
+          "held_out": "13b",
+          "fit_queries": [
+            "13a",
+            "13c",
+            "13d"
+          ],
+          "fold_candidates": [
+            "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+            "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))"
+          ],
+          "selected_tree": "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 606.1257920000571
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 482.19895900001575
+          },
+          "ratio": 0.7955427163211202
+        },
+        {
+          "held_out": "13c",
+          "fit_queries": [
+            "13a",
+            "13b",
+            "13d"
+          ],
+          "fold_candidates": [
+            "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+            "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))"
+          ],
+          "selected_tree": "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 596.4167920001273
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 482.64566600028047
+          },
+          "ratio": 0.8092422488335598
+        },
+        {
+          "held_out": "13d",
+          "fit_queries": [
+            "13a",
+            "13b",
+            "13c"
+          ],
+          "fold_candidates": [
+            "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+            "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))"
+          ],
+          "selected_tree": "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1193.9413749996675
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 523.9624169998933
+          },
+          "ratio": 0.438851042414071
+        }
+      ],
+      "training_measurements": {
+        "13a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1234.88829300004
+          },
+          "candidates": {
+            "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))": {
+              "status": "ok",
+              "wall_ms": 607.5013340005171
+            },
+            "((mi (((((mc (miidx it)) ct) t) kt) cn)) it2)": {
+              "status": "ok",
+              "wall_ms": 572.2104169999511
+            },
+            "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))": {
+              "status": "ok",
+              "wall_ms": 336.8945000001986
+            },
+            "((((((mc (miidx it)) ct) t) kt) cn) (mi it2))": {
+              "status": "ok",
+              "wall_ms": 624.4077080000352
+            }
+          }
+        },
+        "13b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 606.1257920000571
+          },
+          "candidates": {
+            "((((((mc (miidx it)) ct) t) kt) cn) (mi it2))": {
+              "status": "ok",
+              "wall_ms": 458.11404200048855
+            },
+            "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))": {
+              "status": "ok",
+              "wall_ms": 482.19895900001575
+            },
+            "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))": {
+              "status": "ok",
+              "wall_ms": 624.7952920002717
+            },
+            "((mi (((((mc (miidx it)) ct) t) kt) cn)) it2)": {
+              "status": "ok",
+              "wall_ms": 444.887333999759
+            }
+          }
+        },
+        "13c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 596.4167920001273
+          },
+          "candidates": {
+            "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))": {
+              "status": "ok",
+              "wall_ms": 482.64566600028047
+            },
+            "((((((mc (miidx it)) ct) t) kt) cn) (mi it2))": {
+              "status": "ok",
+              "wall_ms": 459.5154589997037
+            },
+            "((mi (((((mc (miidx it)) ct) t) kt) cn)) it2)": {
+              "status": "ok",
+              "wall_ms": 442.34208299985767
+            },
+            "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))": {
+              "status": "ok",
+              "wall_ms": 626.1500000000524
+            }
+          }
+        },
+        "13d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1193.9413749996675
+          },
+          "candidates": {
+            "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))": {
+              "status": "ok",
+              "wall_ms": 523.9624169998933
+            },
+            "((((((mc (miidx it)) ct) t) kt) cn) (mi it2))": {
+              "status": "ok",
+              "wall_ms": 572.6495419994535
+            },
+            "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))": {
+              "status": "ok",
+              "wall_ms": 674.1275839995069
+            },
+            "((mi (((((mc (miidx it)) ct) t) kt) cn)) it2)": {
+              "status": "ok",
+              "wall_ms": 661.0728759997073
+            }
+          }
+        }
+      }
+    },
+    "13": {
+      "family": 13,
+      "canonical_relations": {
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+      "final_shortlist": [
+        "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+        "((t kt) ((mk k) ((mi it1) (mi_idx it2))))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.2497919882008015,
+      "holdout_worst_ratio": 0.8308675823083199,
+      "folds": [
+        {
+          "held_out": "14a",
+          "fit_queries": [
+            "14b",
+            "14c"
+          ],
+          "fold_candidates": [
+            "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+            "((t kt) ((mk k) ((mi it1) (mi_idx it2))))"
+          ],
+          "selected_tree": "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 656.6799170004742
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 506.1223749999044
+          },
+          "ratio": 0.7707291815953904
+        },
+        {
+          "held_out": "14b",
+          "fit_queries": [
+            "14a",
+            "14c"
+          ],
+          "fold_candidates": [
+            "(((mi it1) (mi_idx (((mk k) t) kt))) it2)",
+            "(((mi it1) (mi_idx it2)) (((mk k) t) kt))"
+          ],
+          "selected_tree": "(((mi it1) (mi_idx (((mk k) t) kt))) it2)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 567.5784590002877
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 471.58254199985095
+          },
+          "ratio": 0.8308675823083199
+        },
+        {
+          "held_out": "14c",
+          "fit_queries": [
+            "14a",
+            "14b"
+          ],
+          "fold_candidates": [
+            "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+            "((t kt) ((mk k) ((mi it1) (mi_idx it2))))"
+          ],
+          "selected_tree": "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 728.5551249997297
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 487.31141700045555
+          },
+          "ratio": 0.6688737753380519
+        }
+      ],
+      "training_measurements": {
+        "14a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 656.6799170004742
+          },
+          "candidates": {
+            "(((mi it1) (mi_idx it2)) (((mk k) t) kt))": {
+              "status": "ok",
+              "wall_ms": 506.1223749999044
+            },
+            "(((mi it1) (mi_idx (((mk k) t) kt))) it2)": {
+              "status": "ok",
+              "wall_ms": 470.65533400018467
+            },
+            "((t kt) ((mk k) ((mi it1) (mi_idx it2))))": {
+              "status": "ok",
+              "wall_ms": 550.6740000000718
+            }
+          }
+        },
+        "14b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 567.5784590002877
+          },
+          "candidates": {
+            "(((mi it1) (mi_idx it2)) (((mk k) t) kt))": {
+              "status": "ok",
+              "wall_ms": 472.8056660005677
+            },
+            "(((mi it1) (mi_idx (((mk k) t) kt))) it2)": {
+              "status": "ok",
+              "wall_ms": 471.58254199985095
+            },
+            "((t kt) ((mk k) ((mi it1) (mi_idx it2))))": {
+              "status": "ok",
+              "wall_ms": 542.940209000335
+            }
+          }
+        },
+        "14c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 728.5551249997297
+          },
+          "candidates": {
+            "((t kt) ((mk k) ((mi it1) (mi_idx it2))))": {
+              "status": "ok",
+              "wall_ms": 1219.7622920002686
+            },
+            "(((mi it1) (mi_idx it2)) (((mk k) t) kt))": {
+              "status": "ok",
+              "wall_ms": 487.31141700045555
+            },
+            "(((mi it1) (mi_idx (((mk k) t) kt))) it2)": {
+              "status": "ok",
+              "wall_ms": 492.5517089995992
+            }
+          }
+        }
+      }
+    },
+    "14": {
+      "family": 14,
+      "canonical_relations": {
+        "at": "aka_title",
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+      "final_shortlist": [
+        "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+        "((((mc (at (mi it1))) cn) ct) ((mk t) k))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.33334518055565543,
+      "holdout_worst_ratio": 0.7551650413616234,
+      "folds": [
+        {
+          "held_out": "15a",
+          "fit_queries": [
+            "15b",
+            "15c",
+            "15d"
+          ],
+          "fold_candidates": [
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+            "((((mc (at (mi it1))) cn) ct) ((mk t) k))"
+          ],
+          "selected_tree": "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 440.4648330000782
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 252.16112500038435
+          },
+          "ratio": 0.5724886667634135
+        },
+        {
+          "held_out": "15b",
+          "fit_queries": [
+            "15a",
+            "15c",
+            "15d"
+          ],
+          "fold_candidates": [
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+            "((((mc cn) t) ct) ((mk (at (mi it1))) k))"
+          ],
+          "selected_tree": "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 355.8054170007381
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 261.4732499996535
+          },
+          "ratio": 0.7348770915399275
+        },
+        {
+          "held_out": "15c",
+          "fit_queries": [
+            "15a",
+            "15b",
+            "15d"
+          ],
+          "fold_candidates": [
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+            "((((mc (at (mi it1))) cn) ct) ((mk t) k))"
+          ],
+          "selected_tree": "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 338.53383299992856
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 255.64891599969997
+          },
+          "ratio": 0.7551650413616234
+        },
+        {
+          "held_out": "15d",
+          "fit_queries": [
+            "15a",
+            "15b",
+            "15c"
+          ],
+          "fold_candidates": [
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+            "(((mc cn) ct) ((mk ((at (mi it1)) t)) k))"
+          ],
+          "selected_tree": "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 385.7211249996908
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 244.3821670003672
+          },
+          "ratio": 0.6335721617543325
+        }
+      ],
+      "training_measurements": {
+        "15a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 440.4648330000782
+          },
+          "candidates": {
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))": {
+              "status": "ok",
+              "wall_ms": 252.16112500038435
+            },
+            "((((mc (at (mi it1))) cn) ct) ((mk t) k))": {
+              "status": "ok",
+              "wall_ms": 418.3231260003595
+            },
+            "((((mc cn) t) ct) ((mk (at (mi it1))) k))": {
+              "status": "ok",
+              "wall_ms": 279.2545410002276
+            },
+            "(((mc cn) ct) ((mk ((at (mi it1)) t)) k))": {
+              "status": "ok",
+              "wall_ms": 254.91183299982367
+            }
+          }
+        },
+        "15b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 355.8054170007381
+          },
+          "candidates": {
+            "((((mc (at (mi it1))) cn) ct) ((mk t) k))": {
+              "status": "ok",
+              "wall_ms": 356.8431250005233
+            },
+            "(((mc cn) ct) ((mk ((at (mi it1)) t)) k))": {
+              "status": "ok",
+              "wall_ms": 268.3778330001587
+            },
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))": {
+              "status": "ok",
+              "wall_ms": 261.4732499996535
+            },
+            "((((mc cn) t) ct) ((mk (at (mi it1))) k))": {
+              "status": "ok",
+              "wall_ms": 258.9455839997754
+            }
+          }
+        },
+        "15c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 338.53383299992856
+          },
+          "candidates": {
+            "(((mc cn) ct) ((mk ((at (mi it1)) t)) k))": {
+              "status": "ok",
+              "wall_ms": 298.94079199948465
+            },
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))": {
+              "status": "ok",
+              "wall_ms": 255.64891599969997
+            },
+            "((((mc (at (mi it1))) cn) ct) ((mk t) k))": {
+              "status": "ok",
+              "wall_ms": 437.9190830004518
+            },
+            "((((mc cn) t) ct) ((mk (at (mi it1))) k))": {
+              "status": "ok",
+              "wall_ms": 423.03712499960966
+            }
+          }
+        },
+        "15d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 385.7211249996908
+          },
+          "candidates": {
+            "(((mc cn) ct) ((mk ((at (mi it1)) t)) k))": {
+              "status": "ok",
+              "wall_ms": 312.3533750003844
+            },
+            "(t ((mk (((mc (at (mi it1))) cn) ct)) k))": {
+              "status": "ok",
+              "wall_ms": 244.3821670003672
+            },
+            "((((mc cn) t) ct) ((mk (at (mi it1))) k))": {
+              "status": "ok",
+              "wall_ms": 448.0748340010905
+            },
+            "((((mc (at (mi it1))) cn) ct) ((mk t) k))": {
+              "status": "ok",
+              "wall_ms": 447.3768749994633
+            }
+          }
+        }
+      }
+    },
+    "15": {
+      "family": 15,
+      "canonical_relations": {
+        "an": "aka_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "(an ((ci ((mc ((mk k) t)) cn)) n))",
+      "final_shortlist": [
+        "(n (an (ci ((mc ((mk k) t)) cn))))",
+        "(an ((ci ((mc ((mk k) t)) cn)) n))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": -0.01800273615529857,
+      "holdout_worst_ratio": 1.0360939656500887,
+      "folds": [
+        {
+          "held_out": "16a",
+          "fit_queries": [
+            "16b",
+            "16c",
+            "16d"
+          ],
+          "fold_candidates": [
+            "(an ((ci ((mc ((mk k) t)) cn)) n))",
+            "(n (an (ci ((mc ((mk k) t)) cn))))"
+          ],
+          "selected_tree": "(an ((ci ((mc ((mk k) t)) cn)) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 488.2591669993417
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 500.28525100060506
+          },
+          "ratio": 1.0246305339747561
+        },
+        {
+          "held_out": "16b",
+          "fit_queries": [
+            "16a",
+            "16c",
+            "16d"
+          ],
+          "fold_candidates": [
+            "(n (an (ci ((mc ((mk k) t)) cn))))",
+            "(an ((ci ((mc ((mk k) t)) cn)) n))"
+          ],
+          "selected_tree": "(an ((ci ((mc ((mk k) t)) cn)) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1464.3566679987998
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1492.6225840008556
+          },
+          "ratio": 1.019302617060285
+        },
+        {
+          "held_out": "16c",
+          "fit_queries": [
+            "16a",
+            "16b",
+            "16d"
+          ],
+          "fold_candidates": [
+            "(n (an (ci ((mc ((mk k) t)) cn))))",
+            "(an ((ci ((mc ((mk k) t)) cn)) n))"
+          ],
+          "selected_tree": "(an ((ci ((mc ((mk k) t)) cn)) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 740.9779589997925
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 767.7227919994039
+          },
+          "ratio": 1.0360939656500887
+        },
+        {
+          "held_out": "16d",
+          "fit_queries": [
+            "16a",
+            "16b",
+            "16c"
+          ],
+          "fold_candidates": [
+            "(n (an (ci ((mc ((mk k) t)) cn))))",
+            "(an ((ci ((mc ((mk k) t)) cn)) n))"
+          ],
+          "selected_tree": "(an ((ci ((mc ((mk k) t)) cn)) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 740.4027090015006
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 735.1872090002871
+          },
+          "ratio": 0.9929558604556605
+        }
+      ],
+      "training_measurements": {
+        "16a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 488.2591669993417
+          },
+          "candidates": {
+            "(n (an (ci ((mc ((mk k) t)) cn))))": {
+              "status": "ok",
+              "wall_ms": 491.9162080004753
+            },
+            "(an ((ci ((mc ((mk k) t)) cn)) n))": {
+              "status": "ok",
+              "wall_ms": 500.28525100060506
+            }
+          }
+        },
+        "16b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1464.3566679987998
+          },
+          "candidates": {
+            "(an ((ci ((mc ((mk k) t)) cn)) n))": {
+              "status": "ok",
+              "wall_ms": 1492.6225840008556
+            },
+            "(n (an (ci ((mc ((mk k) t)) cn))))": {
+              "status": "ok",
+              "wall_ms": 1707.4210840000887
+            }
+          }
+        },
+        "16c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 740.9779589997925
+          },
+          "candidates": {
+            "(an ((ci ((mc ((mk k) t)) cn)) n))": {
+              "status": "ok",
+              "wall_ms": 767.7227919994039
+            },
+            "(n (an (ci ((mc ((mk k) t)) cn))))": {
+              "status": "ok",
+              "wall_ms": 781.108333998418
+            }
+          }
+        },
+        "16d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 740.4027090015006
+          },
+          "candidates": {
+            "(n (an (ci ((mc ((mk k) t)) cn))))": {
+              "status": "ok",
+              "wall_ms": 751.6411260003224
+            },
+            "(an ((ci ((mc ((mk k) t)) cn)) n))": {
+              "status": "ok",
+              "wall_ms": 735.1872090002871
+            }
+          }
+        }
+      }
+    },
+    "16": {
+      "family": 16,
+      "canonical_relations": {
+        "ci": "cast_info",
+        "cn": "company_name",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "((ci n) ((mc ((mk k) t)) cn))",
+      "final_shortlist": [
+        "((ci n) ((mc ((mk k) t)) cn))",
+        "((ci ((mc ((mk k) t)) cn)) n)"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.31820572509993383,
+      "holdout_worst_ratio": 1.154819866589773,
+      "folds": [
+        {
+          "held_out": "17a",
+          "fit_queries": [
+            "17b",
+            "17c",
+            "17d",
+            "17e",
+            "17f"
+          ],
+          "fold_candidates": [
+            "((ci n) ((mc ((mk k) t)) cn))",
+            "((ci ((mc ((mk k) t)) cn)) n)"
+          ],
+          "selected_tree": "((ci n) ((mc ((mk k) t)) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1336.15037600066
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 703.0950829994254
+          },
+          "ratio": 0.5262095461918862
+        },
+        {
+          "held_out": "17b",
+          "fit_queries": [
+            "17a",
+            "17c",
+            "17d",
+            "17e",
+            "17f"
+          ],
+          "fold_candidates": [
+            "((ci n) ((mc ((mk k) t)) cn))",
+            "((ci ((mc ((mk k) t)) cn)) n)"
+          ],
+          "selected_tree": "((ci n) ((mc ((mk k) t)) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1307.5258750013745
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 606.8577509995521
+          },
+          "ratio": 0.46412676230894023
+        },
+        {
+          "held_out": "17c",
+          "fit_queries": [
+            "17a",
+            "17b",
+            "17d",
+            "17e",
+            "17f"
+          ],
+          "fold_candidates": [
+            "((ci n) ((mc ((mk k) t)) cn))",
+            "((ci ((mc ((mk k) t)) cn)) n)"
+          ],
+          "selected_tree": "((ci n) ((mc ((mk k) t)) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 898.175001000709
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 571.234375000131
+          },
+          "ratio": 0.6359945159503276
+        },
+        {
+          "held_out": "17d",
+          "fit_queries": [
+            "17a",
+            "17b",
+            "17c",
+            "17e",
+            "17f"
+          ],
+          "fold_candidates": [
+            "((ci n) ((mc ((mk k) t)) cn))",
+            "((ci ((mc ((mk k) t)) cn)) n)"
+          ],
+          "selected_tree": "((ci n) ((mc ((mk k) t)) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 920.4215839999961
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 586.6442089991324
+          },
+          "ratio": 0.6373646807038967
+        },
+        {
+          "held_out": "17e",
+          "fit_queries": [
+            "17a",
+            "17b",
+            "17c",
+            "17d",
+            "17f"
+          ],
+          "fold_candidates": [
+            "((ci n) ((mc ((mk k) t)) cn))",
+            "((ci ((mc ((mk k) t)) cn)) n)"
+          ],
+          "selected_tree": "((ci n) ((mc ((mk k) t)) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1363.2132919992728
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1574.2657920000056
+          },
+          "ratio": 1.154819866589773
+        },
+        {
+          "held_out": "17f",
+          "fit_queries": [
+            "17a",
+            "17b",
+            "17c",
+            "17d",
+            "17e"
+          ],
+          "fold_candidates": [
+            "((ci n) ((mc ((mk k) t)) cn))",
+            "((ci ((mc ((mk k) t)) cn)) n)"
+          ],
+          "selected_tree": "((ci n) ((mc ((mk k) t)) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1301.5153340002144
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 817.0515839992731
+          },
+          "ratio": 0.6277694642967139
+        }
+      ],
+      "training_measurements": {
+        "17a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1336.15037600066
+          },
+          "candidates": {
+            "((ci ((mc ((mk k) t)) cn)) n)": {
+              "status": "ok",
+              "wall_ms": 1308.2410420011001
+            },
+            "((ci n) ((mc ((mk k) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 703.0950829994254
+            }
+          }
+        },
+        "17b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1307.5258750013745
+          },
+          "candidates": {
+            "((ci ((mc ((mk k) t)) cn)) n)": {
+              "status": "ok",
+              "wall_ms": 2754.3156259998796
+            },
+            "((ci n) ((mc ((mk k) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 606.8577509995521
+            }
+          }
+        },
+        "17c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 898.175001000709
+          },
+          "candidates": {
+            "((ci n) ((mc ((mk k) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 571.234375000131
+            },
+            "((ci ((mc ((mk k) t)) cn)) n)": {
+              "status": "ok",
+              "wall_ms": 2756.1768349987688
+            }
+          }
+        },
+        "17d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 920.4215839999961
+          },
+          "candidates": {
+            "((ci n) ((mc ((mk k) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 586.6442089991324
+            },
+            "((ci ((mc ((mk k) t)) cn)) n)": {
+              "status": "ok",
+              "wall_ms": 2800.8640839998407
+            }
+          }
+        },
+        "17e": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1363.2132919992728
+          },
+          "candidates": {
+            "((ci ((mc ((mk k) t)) cn)) n)": {
+              "status": "ok",
+              "wall_ms": 1332.8831669987267
+            },
+            "((ci n) ((mc ((mk k) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 1574.2657920000056
+            }
+          }
+        },
+        "17f": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1301.5153340002144
+          },
+          "candidates": {
+            "((ci ((mc ((mk k) t)) cn)) n)": {
+              "status": "ok",
+              "wall_ms": 2823.55012699918
+            },
+            "((ci n) ((mc ((mk k) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 817.0515839992731
+            }
+          }
+        }
+      }
+    },
+    "17": {
+      "family": 17,
+      "canonical_relations": {
+        "ci": "cast_info",
+        "it1": "info_type",
+        "it2": "info_type",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "(((ci ((mi it1) (mi_idx it2))) n) t)",
+      "final_shortlist": [
+        "(((ci ((mi it1) (mi_idx it2))) n) t)",
+        "(((mi it1) t) ((ci (mi_idx it2)) n))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": -0.010732872906245028,
+      "holdout_worst_ratio": 1.0489873235380238,
+      "folds": [
+        {
+          "held_out": "18a",
+          "fit_queries": [
+            "18b",
+            "18c"
+          ],
+          "fold_candidates": [
+            "(((ci ((mi it1) (mi_idx it2))) n) t)",
+            "(((mi it1) t) ((ci (mi_idx it2)) n))"
+          ],
+          "selected_tree": "(((ci ((mi it1) (mi_idx it2))) n) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 682.4945839998691
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 715.9281669992197
+          },
+          "ratio": 1.0489873235380238
+        },
+        {
+          "held_out": "18b",
+          "fit_queries": [
+            "18a",
+            "18c"
+          ],
+          "fold_candidates": [
+            "(((ci ((mi it1) (mi_idx it2))) n) t)",
+            "(((mi it1) t) ((ci (mi_idx it2)) n))"
+          ],
+          "selected_tree": "(((ci ((mi it1) (mi_idx it2))) n) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 706.947251001111
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 689.0017090008769
+          },
+          "ratio": 0.9746154441157789
+        },
+        {
+          "held_out": "18c",
+          "fit_queries": [
+            "18a",
+            "18b"
+          ],
+          "fold_candidates": [
+            "(((ci ((mi it1) (mi_idx it2))) n) t)",
+            "(((mi it1) (mi_idx it2)) ((ci n) t))"
+          ],
+          "selected_tree": "(((ci ((mi it1) (mi_idx it2))) n) t)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 850.0446669986559
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 858.5927500007529
+          },
+          "ratio": 1.010056039798801
+        }
+      ],
+      "training_measurements": {
+        "18a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 682.4945839998691
+          },
+          "candidates": {
+            "(((mi it1) t) ((ci (mi_idx it2)) n))": {
+              "status": "ok",
+              "wall_ms": 984.6417089993338
+            },
+            "(((ci ((mi it1) (mi_idx it2))) n) t)": {
+              "status": "ok",
+              "wall_ms": 715.9281669992197
+            },
+            "(((mi it1) (mi_idx it2)) ((ci n) t))": {
+              "status": "ok",
+              "wall_ms": 700.4667510009313
+            }
+          }
+        },
+        "18b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 706.947251001111
+          },
+          "candidates": {
+            "(((mi it1) t) ((ci (mi_idx it2)) n))": {
+              "status": "ok",
+              "wall_ms": 703.3002919997671
+            },
+            "(((mi it1) (mi_idx it2)) ((ci n) t))": {
+              "status": "ok",
+              "wall_ms": 792.1437509994576
+            },
+            "(((ci ((mi it1) (mi_idx it2))) n) t)": {
+              "status": "ok",
+              "wall_ms": 689.0017090008769
+            }
+          }
+        },
+        "18c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 850.0446669986559
+          },
+          "candidates": {
+            "(((mi it1) (mi_idx it2)) ((ci n) t))": {
+              "status": "ok",
+              "wall_ms": 1083.8449170005333
+            },
+            "(((mi it1) t) ((ci (mi_idx it2)) n))": {
+              "status": "ok",
+              "wall_ms": 964.8146250001446
+            },
+            "(((ci ((mi it1) (mi_idx it2))) n) t)": {
+              "status": "ok",
+              "wall_ms": 858.5927500007529
+            }
+          }
+        }
+      }
+    },
+    "18": {
+      "family": 18,
+      "canonical_relations": {
+        "an": "aka_name",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it": "info_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "n": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "final_tree": "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))",
+      "final_shortlist": [
+        "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))",
+        "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.44688868357691436,
+      "holdout_worst_ratio": 1.8558042920703246,
+      "folds": [
+        {
+          "held_out": "19a",
+          "fit_queries": [
+            "19b",
+            "19c",
+            "19d"
+          ],
+          "fold_candidates": [
+            "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))",
+            "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))"
+          ],
+          "selected_tree": "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 906.1818760001188
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1029.9118339989946
+          },
+          "ratio": 1.1365398727074736
+        },
+        {
+          "held_out": "19b",
+          "fit_queries": [
+            "19a",
+            "19c",
+            "19d"
+          ],
+          "fold_candidates": [
+            "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))",
+            "(((mc (an ((((ci rt) (mi it)) chn) t))) cn) n)"
+          ],
+          "selected_tree": "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 752.8937499992026
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 766.9764579986804
+          },
+          "ratio": 1.0187047747434386
+        },
+        {
+          "held_out": "19c",
+          "fit_queries": [
+            "19a",
+            "19b",
+            "19d"
+          ],
+          "fold_candidates": [
+            "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))",
+            "((mi (an ((mc ((((ci rt) chn) n) t)) cn))) it)"
+          ],
+          "selected_tree": "((mi (an ((mc ((((ci rt) chn) n) t)) cn))) it)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 880.7922510004573
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1041.6075840003032
+          },
+          "ratio": 1.1825803222237503
+        },
+        {
+          "held_out": "19d",
+          "fit_queries": [
+            "19a",
+            "19b",
+            "19c"
+          ],
+          "fold_candidates": [
+            "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))",
+            "((((((((ci rt) mc) t) (mi it)) chn) cn) n) an)"
+          ],
+          "selected_tree": "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 2045.4347930008225
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 3795.9266680009023
+          },
+          "ratio": 1.8558042920703246
+        }
+      ],
+      "training_measurements": {
+        "19a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 906.1818760001188
+          },
+          "candidates": {
+            "((mi (an ((mc ((((ci rt) chn) n) t)) cn))) it)": {
+              "status": "ok",
+              "wall_ms": 795.7018340002833
+            },
+            "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))": {
+              "status": "ok",
+              "wall_ms": 823.2242920003046
+            },
+            "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 1032.8762509998342
+            },
+            "(((mc (an ((((ci rt) (mi it)) chn) t))) cn) n)": {
+              "status": "ok",
+              "wall_ms": 961.0576670002047
+            },
+            "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))": {
+              "status": "ok",
+              "wall_ms": 1029.9118339989946
+            },
+            "((((((((ci rt) mc) t) (mi it)) chn) cn) n) an)": {
+              "status": "ok",
+              "wall_ms": 865.9049170000799
+            }
+          }
+        },
+        "19b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 752.8937499992026
+          },
+          "candidates": {
+            "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))": {
+              "status": "ok",
+              "wall_ms": 684.924167000645
+            },
+            "((mi (an ((mc ((((ci rt) chn) n) t)) cn))) it)": {
+              "status": "ok",
+              "wall_ms": 721.0585829998308
+            },
+            "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))": {
+              "status": "ok",
+              "wall_ms": 754.4525419998536
+            },
+            "(((mc (an ((((ci rt) (mi it)) chn) t))) cn) n)": {
+              "status": "ok",
+              "wall_ms": 707.1261670007516
+            },
+            "((((((((ci rt) mc) t) (mi it)) chn) cn) n) an)": {
+              "status": "ok",
+              "wall_ms": 653.2028749988967
+            },
+            "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 766.9764579986804
+            }
+          }
+        },
+        "19c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 880.7922510004573
+          },
+          "candidates": {
+            "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))": {
+              "status": "ok",
+              "wall_ms": 995.5512929991528
+            },
+            "(((mc (an ((((ci rt) (mi it)) chn) t))) cn) n)": {
+              "status": "ok",
+              "wall_ms": 1210.3831250005896
+            },
+            "((mi (an ((mc ((((ci rt) chn) n) t)) cn))) it)": {
+              "status": "ok",
+              "wall_ms": 1041.6075840003032
+            },
+            "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))": {
+              "status": "ok",
+              "wall_ms": 812.3065839990886
+            },
+            "((((((((ci rt) mc) t) (mi it)) chn) cn) n) an)": {
+              "status": "ok",
+              "wall_ms": 1179.625083999781
+            },
+            "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 1040.0139180001133
+            }
+          }
+        },
+        "19d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 2045.4347930008225
+          },
+          "candidates": {
+            "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))": {
+              "status": "ok",
+              "wall_ms": 3795.9266680009023
+            },
+            "((((((((ci rt) mc) t) (mi it)) chn) cn) n) an)": {
+              "status": "ok",
+              "wall_ms": 2517.099168000641
+            },
+            "(((mc (an ((((ci rt) (mi it)) chn) t))) cn) n)": {
+              "status": "ok",
+              "wall_ms": 2874.075667999932
+            },
+            "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))": {
+              "status": "ok",
+              "wall_ms": 2015.549583999018
+            },
+            "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))": {
+              "status": "ok",
+              "wall_ms": 1264.4611670002632
+            },
+            "((mi (an ((mc ((((ci rt) chn) n) t)) cn))) it)": {
+              "status": "ok",
+              "wall_ms": 1229.628541999773
+            }
+          }
+        }
+      }
+    },
+    "19": {
+      "family": 19,
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))",
+      "final_shortlist": [
+        "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+        "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.07372906566381987,
+      "holdout_worst_ratio": 1.2335078154045824,
+      "folds": [
+        {
+          "held_out": "20a",
+          "fit_queries": [
+            "20b",
+            "20c"
+          ],
+          "fold_candidates": [
+            "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+            "((((cc (mk k)) cct1) cct2) ((((ci chn) n) t) kt))"
+          ],
+          "selected_tree": "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 740.0857499997073
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 778.4197090004454
+          },
+          "ratio": 1.0517966451870655
+        },
+        {
+          "held_out": "20b",
+          "fit_queries": [
+            "20a",
+            "20c"
+          ],
+          "fold_candidates": [
+            "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+            "((((ci (((mk k) t) kt)) chn) n) ((cc cct1) cct2))"
+          ],
+          "selected_tree": "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 656.801875000383
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 614.8546670010546
+          },
+          "ratio": 0.9361341530894626
+        },
+        {
+          "held_out": "20c",
+          "fit_queries": [
+            "20a",
+            "20b"
+          ],
+          "fold_candidates": [
+            "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+            "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))"
+          ],
+          "selected_tree": "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 667.2005420005007
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 822.997082999791
+          },
+          "ratio": 1.2335078154045824
+        }
+      ],
+      "training_measurements": {
+        "20a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 740.0857499997073
+          },
+          "candidates": {
+            "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))": {
+              "status": "ok",
+              "wall_ms": 553.6749170005351
+            },
+            "((((ci (((mk k) t) kt)) chn) n) ((cc cct1) cct2))": {
+              "status": "ok",
+              "wall_ms": 1398.535833999631
+            },
+            "((((cc (mk k)) cct1) cct2) ((((ci chn) n) t) kt))": {
+              "status": "ok",
+              "wall_ms": 494.8587079998106
+            },
+            "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)": {
+              "status": "ok",
+              "wall_ms": 778.4197090004454
+            }
+          }
+        },
+        "20b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 656.801875000383
+          },
+          "candidates": {
+            "((((ci (((mk k) t) kt)) chn) n) ((cc cct1) cct2))": {
+              "status": "ok",
+              "wall_ms": 1115.474959000494
+            },
+            "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))": {
+              "status": "ok",
+              "wall_ms": 476.7092500005674
+            },
+            "((((cc (mk k)) cct1) cct2) ((((ci chn) n) t) kt))": {
+              "status": "ok",
+              "wall_ms": 562.5120010008686
+            },
+            "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)": {
+              "status": "ok",
+              "wall_ms": 614.8546670010546
+            }
+          }
+        },
+        "20c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 667.2005420005007
+          },
+          "candidates": {
+            "((((cc (mk k)) cct1) cct2) ((((ci chn) n) t) kt))": {
+              "status": "ok",
+              "wall_ms": 899.3375840000226
+            },
+            "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)": {
+              "status": "ok",
+              "wall_ms": 644.4262919994799
+            },
+            "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))": {
+              "status": "ok",
+              "wall_ms": 822.997082999791
+            },
+            "((((ci (((mk k) t) kt)) chn) n) ((cc cct1) cct2))": {
+              "status": "ok",
+              "wall_ms": 632.6832499999
+            }
+          }
+        }
+      }
+    },
+    "20": {
+      "family": 20,
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "k": "keyword",
+        "lt": "link_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t": "title"
+      },
+      "final_tree": "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))",
+      "final_shortlist": [
+        "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))",
+        "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.6122996503243319,
+      "holdout_worst_ratio": 0.5991061873439949,
+      "folds": [
+        {
+          "held_out": "21a",
+          "fit_queries": [
+            "21b",
+            "21c"
+          ],
+          "fold_candidates": [
+            "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))",
+            "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))"
+          ],
+          "selected_tree": "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1339.7211680003238
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 418.49337500025285
+          },
+          "ratio": 0.31237348860054115
+        },
+        {
+          "held_out": "21b",
+          "fit_queries": [
+            "21a",
+            "21c"
+          ],
+          "fold_candidates": [
+            "(((mi (ml lt)) t) (((mc (mk k)) ct) cn))",
+            "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))"
+          ],
+          "selected_tree": "(((mi (ml lt)) t) (((mc (mk k)) ct) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 531.142625000939
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 318.2108330001938
+          },
+          "ratio": 0.5991061873439949
+        },
+        {
+          "held_out": "21c",
+          "fit_queries": [
+            "21a",
+            "21b"
+          ],
+          "fold_candidates": [
+            "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))",
+            "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))"
+          ],
+          "selected_tree": "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1003.2511669996893
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 377.5911669999914
+          },
+          "ratio": 0.37636753329598505
+        }
+      ],
+      "training_measurements": {
+        "21a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1339.7211680003238
+          },
+          "candidates": {
+            "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))": {
+              "status": "ok",
+              "wall_ms": 418.49337500025285
+            },
+            "(((mi (ml lt)) t) (((mc (mk k)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 416.41708400129573
+            },
+            "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))": {
+              "status": "ok",
+              "wall_ms": 443.15108400041936
+            }
+          }
+        },
+        "21b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 531.142625000939
+          },
+          "candidates": {
+            "(((mi (ml lt)) t) (((mc (mk k)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 318.2108330001938
+            },
+            "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))": {
+              "status": "ok",
+              "wall_ms": 316.7985010004486
+            },
+            "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))": {
+              "status": "ok",
+              "wall_ms": 307.55812499955937
+            }
+          }
+        },
+        "21c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1003.2511669996893
+          },
+          "candidates": {
+            "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))": {
+              "status": "ok",
+              "wall_ms": 395.23458299845515
+            },
+            "(((mi (ml lt)) t) (((mc (mk k)) ct) cn))": {
+              "status": "ok",
+              "wall_ms": 361.5630840013182
+            },
+            "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))": {
+              "status": "ok",
+              "wall_ms": 377.5911669999914
+            }
+          }
+        }
+      }
+    },
+    "21": {
+      "family": 21,
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+      "final_shortlist": [
+        "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+        "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.21858471878142194,
+      "holdout_worst_ratio": 1.1011161530778422,
+      "folds": [
+        {
+          "held_out": "22a",
+          "fit_queries": [
+            "22b",
+            "22c",
+            "22d"
+          ],
+          "fold_candidates": [
+            "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+            "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))"
+          ],
+          "selected_tree": "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 564.5694159993582
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 525.7317510004214
+          },
+          "ratio": 0.931208344096732
+        },
+        {
+          "held_out": "22b",
+          "fit_queries": [
+            "22a",
+            "22c",
+            "22d"
+          ],
+          "fold_candidates": [
+            "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+            "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))"
+          ],
+          "selected_tree": "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 486.1377090001042
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 535.2940840002702
+          },
+          "ratio": 1.1011161530778422
+        },
+        {
+          "held_out": "22c",
+          "fit_queries": [
+            "22a",
+            "22b",
+            "22d"
+          ],
+          "fold_candidates": [
+            "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+            "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))"
+          ],
+          "selected_tree": "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1411.7949589999625
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 768.9442090013472
+          },
+          "ratio": 0.5446571430925243
+        },
+        {
+          "held_out": "22d",
+          "fit_queries": [
+            "22a",
+            "22b",
+            "22c"
+          ],
+          "fold_candidates": [
+            "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)",
+            "((((mi it1) (mi_idx it2)) ((((mc (mk k)) t) cn) ct)) kt)"
+          ],
+          "selected_tree": "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 887.680834001003
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 787.9140830009419
+          },
+          "ratio": 0.8876096597125039
+        }
+      ],
+      "training_measurements": {
+        "22a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 564.5694159993582
+          },
+          "candidates": {
+            "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)": {
+              "status": "ok",
+              "wall_ms": 409.66683400074544
+            },
+            "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 525.7317510004214
+            },
+            "((((mi it1) (mi_idx it2)) ((((mc (mk k)) t) cn) ct)) kt)": {
+              "status": "ok",
+              "wall_ms": 444.0712919986254
+            },
+            "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))": {
+              "status": "ok",
+              "wall_ms": 590.3126670000347
+            }
+          }
+        },
+        "22b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 486.1377090001042
+          },
+          "candidates": {
+            "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))": {
+              "status": "ok",
+              "wall_ms": 589.1214169987506
+            },
+            "((((mi it1) (mi_idx it2)) ((((mc (mk k)) t) cn) ct)) kt)": {
+              "status": "ok",
+              "wall_ms": 430.20016699847474
+            },
+            "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 535.2940840002702
+            },
+            "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)": {
+              "status": "ok",
+              "wall_ms": 410.8745000012277
+            }
+          }
+        },
+        "22c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1411.7949589999625
+          },
+          "candidates": {
+            "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)": {
+              "status": "ok",
+              "wall_ms": 599.3142919996899
+            },
+            "((((mi it1) (mi_idx it2)) ((((mc (mk k)) t) cn) ct)) kt)": {
+              "status": "ok",
+              "wall_ms": 611.9019590005337
+            },
+            "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 768.9442090013472
+            },
+            "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))": {
+              "status": "ok",
+              "wall_ms": 771.4139589988918
+            }
+          }
+        },
+        "22d": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 887.680834001003
+          },
+          "candidates": {
+            "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 767.5227920008183
+            },
+            "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))": {
+              "status": "ok",
+              "wall_ms": 850.5087499997899
+            },
+            "((((mi it1) (mi_idx it2)) ((((mc (mk k)) t) cn) ct)) kt)": {
+              "status": "ok",
+              "wall_ms": 709.2225420001341
+            },
+            "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)": {
+              "status": "ok",
+              "wall_ms": 787.9140830009419
+            }
+          }
+        }
+      }
+    },
+    "22": {
+      "family": 22,
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+      "final_shortlist": [
+        "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+        "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.6587657428887999,
+      "holdout_worst_ratio": 41.214132312491806,
+      "folds": [
+        {
+          "held_out": "23a",
+          "fit_queries": [
+            "23b",
+            "23c"
+          ],
+          "fold_candidates": [
+            "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+            "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)"
+          ],
+          "selected_tree": "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 7293.529212000067
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 7192.005210999923
+          },
+          "ratio": 0.9860802640190834
+        },
+        {
+          "held_out": "23b",
+          "fit_queries": [
+            "23a",
+            "23c"
+          ],
+          "fold_candidates": [
+            "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)"
+          ],
+          "selected_tree": "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 7246.386754000923
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 7014.0212119986245
+          },
+          "ratio": 0.9679335992004562
+        },
+        {
+          "held_out": "23c",
+          "fit_queries": [
+            "23a",
+            "23b"
+          ],
+          "fold_candidates": [
+            "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+            "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)"
+          ],
+          "selected_tree": "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 250.59274999875925
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 10327.962755000044
+          },
+          "ratio": 41.214132312491806
+        }
+      ],
+      "training_measurements": {
+        "23a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 7293.529212000067
+          },
+          "candidates": {
+            "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)": {
+              "status": "ok",
+              "wall_ms": 7254.648670001188
+            },
+            "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)": {
+              "status": "ok",
+              "wall_ms": 7192.005210999923
+            }
+          }
+        },
+        "23b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 7246.386754000923
+          },
+          "candidates": {
+            "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)": {
+              "status": "ok",
+              "wall_ms": 7014.0212119986245
+            },
+            "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)": {
+              "status": "ok",
+              "wall_ms": 7226.377169999978
+            }
+          }
+        },
+        "23c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 250.59274999875925
+          },
+          "candidates": {
+            "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)": {
+              "status": "ok",
+              "wall_ms": 10327.962755000044
+            },
+            "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)": {
+              "status": "ok",
+              "wall_ms": 10504.530629999863
+            }
+          }
+        }
+      }
+    },
+    "23": {
+      "family": 23,
+      "canonical_relations": {
+        "an": "aka_name",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "n": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "final_tree": "(((mc ((mk k) t)) cn) ((an (((ci rt) (mi it)) n)) chn))",
+      "final_shortlist": [
+        "(((mc ((mk k) t)) cn) ((an (((ci rt) (mi it)) n)) chn))",
+        "((mc (an ((mk ((((ci ((mi it) t)) chn) rt) n)) k))) cn)"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.236681887368132,
+      "holdout_worst_ratio": 1.8050713938632665,
+      "folds": [
+        {
+          "held_out": "24a",
+          "fit_queries": [
+            "24b"
+          ],
+          "fold_candidates": [
+            "((mi it) (((mc ((an (((ci (mk k)) rt) t)) chn)) cn) n))",
+            "(((mi it) (mc cn)) (((an (((ci (mk k)) rt) t)) chn) n))"
+          ],
+          "selected_tree": "((mi it) (((mc ((an (((ci (mk k)) rt) t)) chn)) cn) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1015.0750829998287
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 727.94308399898
+          },
+          "ratio": 0.7171322557221147
+        },
+        {
+          "held_out": "24b",
+          "fit_queries": [
+            "24a"
+          ],
+          "fold_candidates": [
+            "(((mi it) ((mc ((mk k) t)) cn)) (an (((ci rt) n) chn)))",
+            "(((mi it) ((mk k) t)) (an ((mc (((ci rt) n) chn)) cn)))"
+          ],
+          "selected_tree": "(((mi it) ((mc ((mk k) t)) cn)) (an (((ci rt) n) chn)))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 927.8529589992104
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1674.840834000861
+          },
+          "ratio": 1.8050713938632665
+        }
+      ],
+      "training_measurements": {
+        "24a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1015.0750829998287
+          },
+          "candidates": {
+            "((mi it) (((mc ((an (((ci (mk k)) rt) t)) chn)) cn) n))": {
+              "status": "ok",
+              "wall_ms": 727.94308399898
+            },
+            "(((mi it) ((mk k) t)) (an ((mc (((ci rt) n) chn)) cn)))": {
+              "status": "ok",
+              "wall_ms": 1221.627457998693
+            },
+            "(((mi it) ((mc ((mk k) t)) cn)) (an (((ci rt) n) chn)))": {
+              "status": "ok",
+              "wall_ms": 1202.3385009997583
+            },
+            "(((mc ((mk k) t)) cn) ((an (((ci rt) (mi it)) n)) chn))": {
+              "status": "ok",
+              "wall_ms": 852.0529170000373
+            },
+            "(((mi it) (mc cn)) (((an (((ci (mk k)) rt) t)) chn) n))": {
+              "status": "ok",
+              "wall_ms": 839.3155840003601
+            },
+            "((mc (an ((mk ((((ci ((mi it) t)) chn) rt) n)) k))) cn)": {
+              "status": "ok",
+              "wall_ms": 927.2595839993301
+            }
+          }
+        },
+        "24b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 927.8529589992104
+          },
+          "candidates": {
+            "(((mi it) ((mc ((mk k) t)) cn)) (an (((ci rt) n) chn)))": {
+              "status": "ok",
+              "wall_ms": 1674.840834000861
+            },
+            "((mi it) (((mc ((an (((ci (mk k)) rt) t)) chn)) cn) n))": {
+              "status": "ok",
+              "wall_ms": 726.2866670007497
+            },
+            "(((mc ((mk k) t)) cn) ((an (((ci rt) (mi it)) n)) chn))": {
+              "status": "ok",
+              "wall_ms": 894.8033340002439
+            },
+            "(((mi it) ((mk k) t)) (an ((mc (((ci rt) n) chn)) cn)))": {
+              "status": "ok",
+              "wall_ms": 880.8379170004628
+            },
+            "(((mi it) (mc cn)) (((an (((ci (mk k)) rt) t)) chn) n))": {
+              "status": "ok",
+              "wall_ms": 771.0172509996482
+            },
+            "((mc (an ((mk ((((ci ((mi it) t)) chn) rt) n)) k))) cn)": {
+              "status": "ok",
+              "wall_ms": 899.8313749998488
+            }
+          }
+        }
+      }
+    },
+    "24": {
+      "family": 24,
+      "canonical_relations": {
+        "ci": "cast_info",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))",
+      "final_shortlist": [
+        "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))",
+        "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.1732154148610897,
+      "holdout_worst_ratio": 0.9673683937253142,
+      "folds": [
+        {
+          "held_out": "25a",
+          "fit_queries": [
+            "25b",
+            "25c"
+          ],
+          "fold_candidates": [
+            "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))",
+            "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))"
+          ],
+          "selected_tree": "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 829.5267920002516
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 731.0225830005948
+          },
+          "ratio": 0.8812525286107613
+        },
+        {
+          "held_out": "25b",
+          "fit_queries": [
+            "25a",
+            "25c"
+          ],
+          "fold_candidates": [
+            "((mi it1) (((ci ((mi_idx it2) (mk k))) n) t))",
+            "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))"
+          ],
+          "selected_tree": "((mi it1) (((ci ((mi_idx it2) (mk k))) n) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 750.9028759995999
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 726.3997089994518
+          },
+          "ratio": 0.9673683937253142
+        },
+        {
+          "held_out": "25c",
+          "fit_queries": [
+            "25a",
+            "25b"
+          ],
+          "fold_candidates": [
+            "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))",
+            "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))"
+          ],
+          "selected_tree": "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1326.2477509997552
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 945.7737920001819
+          },
+          "ratio": 0.7131199968386271
+        }
+      ],
+      "training_measurements": {
+        "25a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 829.5267920002516
+          },
+          "candidates": {
+            "((mi it1) (((ci ((mi_idx it2) (mk k))) n) t))": {
+              "status": "ok",
+              "wall_ms": 705.7309589999932
+            },
+            "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))": {
+              "status": "ok",
+              "wall_ms": 750.6122919985501
+            },
+            "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 731.0225830005948
+            }
+          }
+        },
+        "25b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 750.9028759995999
+          },
+          "candidates": {
+            "((mi it1) (((ci ((mi_idx it2) (mk k))) n) t))": {
+              "status": "ok",
+              "wall_ms": 726.3997089994518
+            },
+            "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 735.081042001184
+            },
+            "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))": {
+              "status": "ok",
+              "wall_ms": 766.3232089998928
+            }
+          }
+        },
+        "25c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1326.2477509997552
+          },
+          "candidates": {
+            "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))": {
+              "status": "ok",
+              "wall_ms": 965.7554590012296
+            },
+            "((mi it1) (((ci ((mi_idx it2) (mk k))) n) t))": {
+              "status": "ok",
+              "wall_ms": 920.648124998479
+            },
+            "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))": {
+              "status": "ok",
+              "wall_ms": 945.7737920001819
+            }
+          }
+        }
+      }
+    },
+    "25": {
+      "family": 25,
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))",
+      "final_shortlist": [
+        "(((((ci (mk k)) chn) ((cc cct1) cct2)) n) (((mi_idx it2) t) kt))",
+        "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": 0.7599609348332144,
+      "holdout_worst_ratio": 1.541125218434647,
+      "folds": [
+        {
+          "held_out": "26a",
+          "fit_queries": [
+            "26b",
+            "26c"
+          ],
+          "fold_candidates": [
+            "((((mi_idx it2) t) kt) ((((ci (mk k)) chn) ((cc cct1) cct2)) n))",
+            "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))"
+          ],
+          "selected_tree": "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 564.4817920001515
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 869.9371249986143
+          },
+          "ratio": 1.541125218434647
+        },
+        {
+          "held_out": "26b",
+          "fit_queries": [
+            "26a",
+            "26c"
+          ],
+          "fold_candidates": [
+            "(((((ci (mk k)) chn) ((cc cct1) cct2)) n) (((mi_idx it2) t) kt))",
+            "(((mk ((((mi_idx it2) ((cc cct1) cct2)) t) kt)) k) ((ci chn) n))"
+          ],
+          "selected_tree": "(((mk ((((mi_idx it2) ((cc cct1) cct2)) t) kt)) k) ((ci chn) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 824.0646670001297
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 815.3970420007681
+          },
+          "ratio": 0.9894818630788835
+        },
+        {
+          "held_out": "26c",
+          "fit_queries": [
+            "26a",
+            "26b"
+          ],
+          "fold_candidates": [
+            "(((cc cct1) cct2) (((mi_idx it2) ((ci (((mk k) t) kt)) chn)) n))",
+            "(((((ci (mi_idx ((cc cct1) cct2))) chn) it2) n) (((mk k) t) kt))"
+          ],
+          "selected_tree": "(((((ci (mi_idx ((cc cct1) cct2))) chn) it2) n) (((mk k) t) kt))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 11104.001713998514
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1313.365417998284
+          },
+          "ratio": 0.11827856765751035
+        }
+      ],
+      "training_measurements": {
+        "26a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 564.4817920001515
+          },
+          "candidates": {
+            "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))": {
+              "status": "ok",
+              "wall_ms": 869.9371249986143
+            },
+            "(((((ci (mi_idx ((cc cct1) cct2))) chn) it2) n) (((mk k) t) kt))": {
+              "status": "ok",
+              "wall_ms": 897.3348750005243
+            },
+            "(((mk ((((mi_idx it2) ((cc cct1) cct2)) t) kt)) k) ((ci chn) n))": {
+              "status": "ok",
+              "wall_ms": 936.1692500006029
+            },
+            "(((cc cct1) cct2) (((mi_idx it2) ((ci (((mk k) t) kt)) chn)) n))": {
+              "status": "ok",
+              "wall_ms": 11844.008962998487
+            },
+            "((((mi_idx it2) t) kt) ((((ci (mk k)) chn) ((cc cct1) cct2)) n))": {
+              "status": "ok",
+              "wall_ms": 1132.0701670010749
+            },
+            "(((((ci (mk k)) chn) ((cc cct1) cct2)) n) (((mi_idx it2) t) kt))": {
+              "status": "ok",
+              "wall_ms": 1154.1583760008507
+            }
+          }
+        },
+        "26b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 824.0646670001297
+          },
+          "candidates": {
+            "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))": {
+              "status": "ok",
+              "wall_ms": 827.3141249992477
+            },
+            "(((mk ((((mi_idx it2) ((cc cct1) cct2)) t) kt)) k) ((ci chn) n))": {
+              "status": "ok",
+              "wall_ms": 815.3970420007681
+            },
+            "(((((ci (mi_idx ((cc cct1) cct2))) chn) it2) n) (((mk k) t) kt))": {
+              "status": "ok",
+              "wall_ms": 882.8121670012479
+            },
+            "((((mi_idx it2) t) kt) ((((ci (mk k)) chn) ((cc cct1) cct2)) n))": {
+              "status": "ok",
+              "wall_ms": 893.1789590005792
+            },
+            "(((cc cct1) cct2) (((mi_idx it2) ((ci (((mk k) t) kt)) chn)) n))": {
+              "status": "ok",
+              "wall_ms": 1968.588001000171
+            },
+            "(((((ci (mk k)) chn) ((cc cct1) cct2)) n) (((mi_idx it2) t) kt))": {
+              "status": "ok",
+              "wall_ms": 846.648875000028
+            }
+          }
+        },
+        "26c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 11104.001713998514
+          },
+          "candidates": {
+            "(((((ci (mk k)) chn) ((cc cct1) cct2)) n) (((mi_idx it2) t) kt))": {
+              "status": "ok",
+              "wall_ms": 1341.5464169993356
+            },
+            "(((cc cct1) cct2) (((mi_idx it2) ((ci (((mk k) t) kt)) chn)) n))": {
+              "status": "timeout",
+              "wall_ms": 35019.305556999825
+            },
+            "(((((ci (mi_idx ((cc cct1) cct2))) chn) it2) n) (((mk k) t) kt))": {
+              "status": "ok",
+              "wall_ms": 1313.365417998284
+            },
+            "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))": {
+              "status": "ok",
+              "wall_ms": 844.2998339996848
+            },
+            "((((mi_idx it2) t) kt) ((((ci (mk k)) chn) ((cc cct1) cct2)) n))": {
+              "status": "ok",
+              "wall_ms": 1274.4569170008617
+            },
+            "(((mk ((((mi_idx it2) ((cc cct1) cct2)) t) kt)) k) ((ci chn) n))": {
+              "status": "ok",
+              "wall_ms": 880.9181259985053
+            }
+          }
+        }
+      }
+    },
+    "26": {
+      "family": 26,
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "cn": "company_name",
+        "ct": "company_type",
+        "k": "keyword",
+        "lt": "link_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t": "title"
+      },
+      "final_tree": "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))",
+      "final_shortlist": [
+        "(((mi ((mc cn) ct)) t) ((((ml lt) (cc (mk k))) cct1) cct2))",
+        "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.23297867665336047,
+      "holdout_worst_ratio": 1.0495573077157125,
+      "folds": [
+        {
+          "held_out": "27a",
+          "fit_queries": [
+            "27b",
+            "27c"
+          ],
+          "fold_candidates": [
+            "((mi ((mc cn) ct)) (((((ml lt) (cc (mk k))) cct1) cct2) t))",
+            "(ct ((mi (mk ((((mc ((cc cct1) cct2)) (ml lt)) cn) t))) k))"
+          ],
+          "selected_tree": "((mi ((mc cn) ct)) (((((ml lt) (cc (mk k))) cct1) cct2) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 741.755541999737
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 372.3325009996188
+          },
+          "ratio": 0.5019611986933437
+        },
+        {
+          "held_out": "27b",
+          "fit_queries": [
+            "27a",
+            "27c"
+          ],
+          "fold_candidates": [
+            "(((mi ((mc cn) ct)) t) ((((ml lt) (cc (mk k))) cct1) cct2))",
+            "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))"
+          ],
+          "selected_tree": "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 363.63204199915344
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 381.6526669997984
+          },
+          "ratio": 1.0495573077157125
+        },
+        {
+          "held_out": "27c",
+          "fit_queries": [
+            "27a",
+            "27b"
+          ],
+          "fold_candidates": [
+            "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))",
+            "((mi (mk k)) (((((mc ((cc cct2) cct1)) ct) (ml lt)) cn) t))"
+          ],
+          "selected_tree": "((mi (mk k)) (((((mc ((cc cct2) cct1)) ct) (ml lt)) cn) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 412.37291699872003
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 410.16949999902863
+          },
+          "ratio": 0.9946567368785321
+        }
+      ],
+      "training_measurements": {
+        "27a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 741.755541999737
+          },
+          "candidates": {
+            "((mi (mk k)) (((((mc ((cc cct2) cct1)) ct) (ml lt)) cn) t))": {
+              "status": "ok",
+              "wall_ms": 368.4417090007628
+            },
+            "((mi ((mc cn) ct)) (((((ml lt) (cc (mk k))) cct1) cct2) t))": {
+              "status": "ok",
+              "wall_ms": 372.3325009996188
+            },
+            "(ct ((mi (mk ((((mc ((cc cct1) cct2)) (ml lt)) cn) t))) k))": {
+              "status": "ok",
+              "wall_ms": 370.89341600039916
+            },
+            "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 369.1047920001438
+            },
+            "(((mi ((mc cn) ct)) t) ((((ml lt) (cc (mk k))) cct1) cct2))": {
+              "status": "ok",
+              "wall_ms": 385.2173750001384
+            }
+          }
+        },
+        "27b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 363.63204199915344
+          },
+          "candidates": {
+            "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 381.6526669997984
+            },
+            "((mi (mk k)) (((((mc ((cc cct2) cct1)) ct) (ml lt)) cn) t))": {
+              "status": "ok",
+              "wall_ms": 373.7732080007845
+            },
+            "(((mi ((mc cn) ct)) t) ((((ml lt) (cc (mk k))) cct1) cct2))": {
+              "status": "ok",
+              "wall_ms": 25957.51255399955
+            },
+            "(ct ((mi (mk ((((mc ((cc cct1) cct2)) (ml lt)) cn) t))) k))": {
+              "status": "ok",
+              "wall_ms": 370.2410839996446
+            },
+            "((mi ((mc cn) ct)) (((((ml lt) (cc (mk k))) cct1) cct2) t))": {
+              "status": "ok",
+              "wall_ms": 388.8174580006307
+            }
+          }
+        },
+        "27c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 412.37291699872003
+          },
+          "candidates": {
+            "(ct ((mi (mk ((((mc ((cc cct1) cct2)) (ml lt)) cn) t))) k))": {
+              "status": "ok",
+              "wall_ms": 445.2887080005894
+            },
+            "((mi (mk k)) (((((mc ((cc cct2) cct1)) ct) (ml lt)) cn) t))": {
+              "status": "ok",
+              "wall_ms": 410.16949999902863
+            },
+            "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 438.4778750008991
+            },
+            "((mi ((mc cn) ct)) (((((ml lt) (cc (mk k))) cct1) cct2) t))": {
+              "status": "ok",
+              "wall_ms": 417.6997089998622
+            },
+            "(((mi ((mc cn) ct)) t) ((((ml lt) (cc (mk k))) cct1) cct2))": {
+              "status": "ok",
+              "wall_ms": 471.77887500038196
+            }
+          }
+        }
+      }
+    },
+    "27": {
+      "family": 27,
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "final_tree": "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))",
+      "final_shortlist": [
+        "(((((cc cct1) cct2) t) kt) ((mk k) ((((mi (mc (mi_idx it2))) ct) it1) cn)))",
+        "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -6.6559742555717065,
+      "holdout_worst_ratio": 16.23859622087411,
+      "folds": [
+        {
+          "held_out": "28a",
+          "fit_queries": [
+            "28b",
+            "28c"
+          ],
+          "fold_candidates": [
+            "((((mi it1) (mi_idx it2)) ((cc cct1) cct2)) (((((mc (mk k)) t) kt) cn) ct))",
+            "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) ((mi_idx it2) ((cc cct1) cct2)))"
+          ],
+          "selected_tree": "((((mi it1) (mi_idx it2)) ((cc cct1) cct2)) (((((mc (mk k)) t) kt) cn) ct))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 968.9815419988008
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 15734.900005998497
+          },
+          "ratio": 16.23859622087411
+        },
+        {
+          "held_out": "28b",
+          "fit_queries": [
+            "28a",
+            "28c"
+          ],
+          "fold_candidates": [
+            "(((((cc cct1) cct2) t) kt) ((mk k) ((((mi (mc (mi_idx it2))) ct) it1) cn)))",
+            "(cct2 (((((mi it1) (mk (((mc ((mi_idx it2) (cc cct1))) t) kt))) cn) ct) k))"
+          ],
+          "selected_tree": "(cct2 (((((mi it1) (mk (((mc ((mi_idx it2) (cc cct1))) t) kt))) cn) ct) k))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 422.8736660006689
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 454.36179200078186
+          },
+          "ratio": 1.0744622532254424
+        },
+        {
+          "held_out": "28c",
+          "fit_queries": [
+            "28a",
+            "28b"
+          ],
+          "fold_candidates": [
+            "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))",
+            "(((((mi it1) (mi_idx it2)) t) kt) ((((mc ((mk k) (cc cct1))) cct2) cn) ct))"
+          ],
+          "selected_tree": "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 798.193333999734
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 577.6934579989756
+          },
+          "ratio": 0.7237512935671399
+        }
+      ],
+      "training_measurements": {
+        "28a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 968.9815419988008
+          },
+          "candidates": {
+            "(cct2 (((((mi it1) (mk (((mc ((mi_idx it2) (cc cct1))) t) kt))) cn) ct) k))": {
+              "status": "ok",
+              "wall_ms": 1737.7373340004851
+            },
+            "(((((cc cct1) cct2) t) kt) ((mk k) ((((mi (mc (mi_idx it2))) ct) it1) cn)))": {
+              "status": "ok",
+              "wall_ms": 676.7270419986744
+            },
+            "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) ((mi_idx it2) ((cc cct1) cct2)))": {
+              "status": "ok",
+              "wall_ms": 838.7172919992736
+            },
+            "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))": {
+              "status": "ok",
+              "wall_ms": 608.3883749997767
+            },
+            "((((mi it1) (mi_idx it2)) ((cc cct1) cct2)) (((((mc (mk k)) t) kt) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 15734.900005998497
+            },
+            "(((((mi it1) (mi_idx it2)) t) kt) ((((mc ((mk k) (cc cct1))) cct2) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 627.4260419995699
+            }
+          }
+        },
+        "28b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 422.8736660006689
+          },
+          "candidates": {
+            "(cct2 (((((mi it1) (mk (((mc ((mi_idx it2) (cc cct1))) t) kt))) cn) ct) k))": {
+              "status": "ok",
+              "wall_ms": 454.36179200078186
+            },
+            "((((mi it1) (mi_idx it2)) ((cc cct1) cct2)) (((((mc (mk k)) t) kt) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 451.40162499956205
+            },
+            "(((((mi it1) (mi_idx it2)) t) kt) ((((mc ((mk k) (cc cct1))) cct2) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 441.746124999554
+            },
+            "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))": {
+              "status": "ok",
+              "wall_ms": 441.68100000024424
+            },
+            "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) ((mi_idx it2) ((cc cct1) cct2)))": {
+              "status": "ok",
+              "wall_ms": 997.1712079986901
+            },
+            "(((((cc cct1) cct2) t) kt) ((mk k) ((((mi (mc (mi_idx it2))) ct) it1) cn)))": {
+              "status": "ok",
+              "wall_ms": 439.87083400134
+            }
+          }
+        },
+        "28c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 798.193333999734
+          },
+          "candidates": {
+            "((((mi it1) (mi_idx it2)) ((cc cct1) cct2)) (((((mc (mk k)) t) kt) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 619.5513340007892
+            },
+            "(((((cc cct1) cct2) t) kt) ((mk k) ((((mi (mc (mi_idx it2))) ct) it1) cn)))": {
+              "status": "timeout",
+              "wall_ms": 35008.78818300043
+            },
+            "(((((mi it1) (mi_idx it2)) t) kt) ((((mc ((mk k) (cc cct1))) cct2) cn) ct))": {
+              "status": "ok",
+              "wall_ms": 761.3177919993177
+            },
+            "(cct2 (((((mi it1) (mk (((mc ((mi_idx it2) (cc cct1))) t) kt))) cn) ct) k))": {
+              "status": "ok",
+              "wall_ms": 3238.0139180004335
+            },
+            "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))": {
+              "status": "ok",
+              "wall_ms": 577.6934579989756
+            },
+            "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) ((mi_idx it2) ((cc cct1) cct2)))": {
+              "status": "ok",
+              "wall_ms": 800.4311670010793
+            }
+          }
+        }
+      }
+    },
+    "28": {
+      "family": 28,
+      "canonical_relations": {
+        "an": "aka_name",
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it": "info_type",
+        "it3": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "n": "name",
+        "pi": "person_info",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "final_tree": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+      "final_shortlist": [
+        "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+        "((((((((mi it) (mc (mk k))) ((((ci (cc cct1)) an) rt) cct2)) (pi it3)) chn) cn) n) t)"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.13879762727213985,
+      "holdout_worst_ratio": 0.9916228445573192,
+      "folds": [
+        {
+          "held_out": "29a",
+          "fit_queries": [
+            "29b",
+            "29c"
+          ],
+          "fold_candidates": [
+            "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+            "((((((((mi it) (mc (mk k))) ((((ci (cc cct1)) an) rt) cct2)) (pi it3)) chn) cn) n) t)"
+          ],
+          "selected_tree": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1107.1677090003504
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1097.8927930009377
+          },
+          "ratio": 0.9916228445573192
+        },
+        {
+          "held_out": "29b",
+          "fit_queries": [
+            "29a",
+            "29c"
+          ],
+          "fold_candidates": [
+            "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+            "((((((((mi it) (mc (mk k))) ((((ci (cc cct1)) an) rt) cct2)) (pi it3)) chn) cn) n) t)"
+          ],
+          "selected_tree": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 911.745792000147
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 868.6235839995788
+          },
+          "ratio": 0.9527036939693808
+        },
+        {
+          "held_out": "29c",
+          "fit_queries": [
+            "29a",
+            "29b"
+          ],
+          "fold_candidates": [
+            "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+            "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))"
+          ],
+          "selected_tree": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1600.9565420008585
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1150.9242929987522
+          },
+          "ratio": 0.7188978981030548
+        }
+      ],
+      "training_measurements": {
+        "29a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1107.1677090003504
+          },
+          "candidates": {
+            "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))": {
+              "status": "ok",
+              "wall_ms": 1021.0295010001573
+            },
+            "((((((((mi it) (mc (mk k))) ((((ci (cc cct1)) an) rt) cct2)) (pi it3)) chn) cn) n) t)": {
+              "status": "ok",
+              "wall_ms": 1323.8360840005043
+            },
+            "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))": {
+              "status": "ok",
+              "wall_ms": 1097.8927930009377
+            }
+          }
+        },
+        "29b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 911.745792000147
+          },
+          "candidates": {
+            "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))": {
+              "status": "ok",
+              "wall_ms": 904.7040000004927
+            },
+            "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))": {
+              "status": "ok",
+              "wall_ms": 868.6235839995788
+            },
+            "((((((((mi it) (mc (mk k))) ((((ci (cc cct1)) an) rt) cct2)) (pi it3)) chn) cn) n) t)": {
+              "status": "ok",
+              "wall_ms": 1149.0581670004758
+            }
+          }
+        },
+        "29c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1600.9565420008585
+          },
+          "candidates": {
+            "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))": {
+              "status": "ok",
+              "wall_ms": 1150.9242929987522
+            },
+            "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))": {
+              "status": "ok",
+              "wall_ms": 1335.8318750015314
+            },
+            "((((((((mi it) (mc (mk k))) ((((ci (cc cct1)) an) rt) cct2)) (pi it3)) chn) cn) n) t)": {
+              "status": "ok",
+              "wall_ms": 1178.8369170008082
+            }
+          }
+        }
+      }
+    },
+    "29": {
+      "family": 29,
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "ci": "cast_info",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))",
+      "final_shortlist": [
+        "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)",
+        "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": 0.03681599548512848,
+      "holdout_worst_ratio": 1.0792082047867444,
+      "folds": [
+        {
+          "held_out": "30a",
+          "fit_queries": [
+            "30b",
+            "30c"
+          ],
+          "fold_candidates": [
+            "(((((ci (mk k)) n) ((mi (mi_idx ((cc cct1) cct2))) it1)) t) it2)",
+            "((((((ci (mi_idx it2)) ((cc cct1) cct2)) n) (mk k)) t) (mi it1))"
+          ],
+          "selected_tree": "((((((ci (mi_idx it2)) ((cc cct1) cct2)) n) (mk k)) t) (mi it1))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 862.58162500053
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 930.9051669988548
+          },
+          "ratio": 1.0792082047867444
+        },
+        {
+          "held_out": "30b",
+          "fit_queries": [
+            "30a",
+            "30c"
+          ],
+          "fold_candidates": [
+            "(((((ci (mk k)) n) ((mi (mi_idx ((cc cct1) cct2))) it1)) t) it2)",
+            "((((((ci (mi_idx it2)) ((cc cct1) cct2)) n) (mk k)) t) (mi it1))"
+          ],
+          "selected_tree": "((((((ci (mi_idx it2)) ((cc cct1) cct2)) n) (mk k)) t) (mi it1))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 926.2436249991879
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 929.1029999985767
+          },
+          "ratio": 1.0030870657807673
+        },
+        {
+          "held_out": "30c",
+          "fit_queries": [
+            "30a",
+            "30b"
+          ],
+          "fold_candidates": [
+            "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)",
+            "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))"
+          ],
+          "selected_tree": "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1710.931834000803
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1510.9018759994797
+          },
+          "ratio": 0.8830871259589705
+        }
+      ],
+      "training_measurements": {
+        "30a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 862.58162500053
+          },
+          "candidates": {
+            "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))": {
+              "status": "ok",
+              "wall_ms": 922.5291259990627
+            },
+            "((((((ci (mi_idx it2)) ((cc cct1) cct2)) n) (mk k)) t) (mi it1))": {
+              "status": "ok",
+              "wall_ms": 930.9051669988548
+            },
+            "(((((ci (mk k)) n) ((mi (mi_idx ((cc cct1) cct2))) it1)) t) it2)": {
+              "status": "ok",
+              "wall_ms": 951.8777499997668
+            },
+            "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)": {
+              "status": "ok",
+              "wall_ms": 831.4094999986992
+            }
+          }
+        },
+        "30b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 926.2436249991879
+          },
+          "candidates": {
+            "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)": {
+              "status": "ok",
+              "wall_ms": 844.8274579986901
+            },
+            "((((((ci (mi_idx it2)) ((cc cct1) cct2)) n) (mk k)) t) (mi it1))": {
+              "status": "ok",
+              "wall_ms": 929.1029999985767
+            },
+            "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))": {
+              "status": "ok",
+              "wall_ms": 897.4581670008774
+            },
+            "(((((ci (mk k)) n) ((mi (mi_idx ((cc cct1) cct2))) it1)) t) it2)": {
+              "status": "ok",
+              "wall_ms": 921.8352919997415
+            }
+          }
+        },
+        "30c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1710.931834000803
+          },
+          "candidates": {
+            "(((((ci (mk k)) n) ((mi (mi_idx ((cc cct1) cct2))) it1)) t) it2)": {
+              "status": "ok",
+              "wall_ms": 1005.2373340004124
+            },
+            "((((((ci (mi_idx it2)) ((cc cct1) cct2)) n) (mk k)) t) (mi it1))": {
+              "status": "ok",
+              "wall_ms": 988.6919590007892
+            },
+            "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)": {
+              "status": "ok",
+              "wall_ms": 1510.9018759994797
+            },
+            "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))": {
+              "status": "ok",
+              "wall_ms": 1234.8972929994488
+            }
+          }
+        }
+      }
+    },
+    "30": {
+      "family": 30,
+      "canonical_relations": {
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "final_tree": "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))",
+      "final_shortlist": [
+        "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))",
+        "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))"
+      ],
+      "enabled": true,
+      "reasons": [],
+      "holdout_total_reduction": 0.05774830460646474,
+      "holdout_worst_ratio": 0.9835122261271723,
+      "folds": [
+        {
+          "held_out": "31a",
+          "fit_queries": [
+            "31b",
+            "31c"
+          ],
+          "fold_candidates": [
+            "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))",
+            "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))"
+          ],
+          "selected_tree": "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1070.210625000982
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 918.6979180012713
+          },
+          "ratio": 0.8584272072615877
+        },
+        {
+          "held_out": "31b",
+          "fit_queries": [
+            "31a",
+            "31c"
+          ],
+          "fold_candidates": [
+            "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))",
+            "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))"
+          ],
+          "selected_tree": "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 963.2010419991275
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 947.1451249992242
+          },
+          "ratio": 0.9833306689882944
+        },
+        {
+          "held_out": "31c",
+          "fit_queries": [
+            "31a",
+            "31b"
+          ],
+          "fold_candidates": [
+            "((((mi it1) ((ci (mk k)) n)) (mi_idx it2)) ((mc cn) t))",
+            "(((mc cn) t) ((((mi it1) (mk k)) (ci (mi_idx it2))) n))"
+          ],
+          "selected_tree": "(((mc cn) t) ((((mi it1) (mk k)) (ci (mi_idx it2))) n))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1215.266667000833
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 1195.2296250001382
+          },
+          "ratio": 0.9835122261271723
+        }
+      ],
+      "training_measurements": {
+        "31a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1070.210625000982
+          },
+          "candidates": {
+            "((((mi it1) ((ci (mk k)) n)) (mi_idx it2)) ((mc cn) t))": {
+              "status": "ok",
+              "wall_ms": 974.0656249996391
+            },
+            "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))": {
+              "status": "ok",
+              "wall_ms": 918.6979180012713
+            },
+            "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))": {
+              "status": "ok",
+              "wall_ms": 890.9610840000823
+            },
+            "(((mc cn) t) ((((mi it1) (mk k)) (ci (mi_idx it2))) n))": {
+              "status": "ok",
+              "wall_ms": 1046.1316260007152
+            }
+          }
+        },
+        "31b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 963.2010419991275
+          },
+          "candidates": {
+            "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))": {
+              "status": "ok",
+              "wall_ms": 947.1451249992242
+            },
+            "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))": {
+              "status": "ok",
+              "wall_ms": 895.6027510012063
+            },
+            "((((mi it1) ((ci (mk k)) n)) (mi_idx it2)) ((mc cn) t))": {
+              "status": "ok",
+              "wall_ms": 1289.8205010005768
+            },
+            "(((mc cn) t) ((((mi it1) (mk k)) (ci (mi_idx it2))) n))": {
+              "status": "ok",
+              "wall_ms": 971.8164589994558
+            }
+          }
+        },
+        "31c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 1215.266667000833
+          },
+          "candidates": {
+            "(((mc cn) t) ((((mi it1) (mk k)) (ci (mi_idx it2))) n))": {
+              "status": "ok",
+              "wall_ms": 1195.2296250001382
+            },
+            "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))": {
+              "status": "ok",
+              "wall_ms": 1048.6636669993459
+            },
+            "((((mi it1) ((ci (mk k)) n)) (mi_idx it2)) ((mc cn) t))": {
+              "status": "ok",
+              "wall_ms": 1177.4416669995844
+            },
+            "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))": {
+              "status": "ok",
+              "wall_ms": 1023.3223760005785
+            }
+          }
+        }
+      }
+    },
+    "31": {
+      "family": 31,
+      "canonical_relations": {
+        "k": "keyword",
+        "lt": "link_type",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t1": "title",
+        "t2": "title"
+      },
+      "final_tree": "(((((mk k) ml) t1) t2) lt)",
+      "final_shortlist": [
+        "(((((mk k) ml) t1) t2) lt)",
+        "(((((mk k) ml) lt) t1) t2)"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent"
+      ],
+      "holdout_total_reduction": -0.007763885597186215,
+      "holdout_worst_ratio": 1.014788290090888,
+      "folds": [
+        {
+          "held_out": "32a",
+          "fit_queries": [
+            "32b"
+          ],
+          "fold_candidates": [
+            "(((((mk k) ml) t1) t2) lt)",
+            "(((((mk k) ml) lt) t1) t2)"
+          ],
+          "selected_tree": "(((((mk k) ml) lt) t1) t2)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 64.93787500039616
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 64.94262500018522
+          },
+          "ratio": 1.000073146831322
+        },
+        {
+          "held_out": "32b",
+          "fit_queries": [
+            "32a"
+          ],
+          "fold_candidates": [
+            "(((((mk k) ml) lt) t2) t1)",
+            "(((((mk k) ml) t1) t2) lt)"
+          ],
+          "selected_tree": "(((((mk k) ml) t1) t2) lt)",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 71.09787499939557
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 72.14929099973233
+          },
+          "ratio": 1.014788290090888
+        }
+      ],
+      "training_measurements": {
+        "32a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 64.93787500039616
+          },
+          "candidates": {
+            "(((((mk k) ml) t1) t2) lt)": {
+              "status": "ok",
+              "wall_ms": 64.3862499982788
+            },
+            "(((((mk k) ml) lt) t2) t1)": {
+              "status": "ok",
+              "wall_ms": 66.26145900008851
+            },
+            "(((((mk k) ml) lt) t1) t2)": {
+              "status": "ok",
+              "wall_ms": 64.94262500018522
+            }
+          }
+        },
+        "32b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 71.09787499939557
+          },
+          "candidates": {
+            "(((((mk k) ml) lt) t2) t1)": {
+              "status": "ok",
+              "wall_ms": 76.06533400030457
+            },
+            "(((((mk k) ml) lt) t1) t2)": {
+              "status": "ok",
+              "wall_ms": 71.73462500031746
+            },
+            "(((((mk k) ml) t1) t2) lt)": {
+              "status": "ok",
+              "wall_ms": 72.14929099973233
+            }
+          }
+        }
+      }
+    },
+    "32": {
+      "family": 32,
+      "canonical_relations": {
+        "cn1": "company_name",
+        "cn2": "company_name",
+        "it1": "info_type",
+        "it2": "info_type",
+        "kt1": "kind_type",
+        "kt2": "kind_type",
+        "lt": "link_type",
+        "mc1": "movie_companies",
+        "mc2": "movie_companies",
+        "mi_idx1": "movie_info_idx",
+        "mi_idx2": "movie_info_idx",
+        "ml": "movie_link",
+        "t1": "title",
+        "t2": "title"
+      },
+      "final_tree": "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))",
+      "final_shortlist": [
+        "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))",
+        "((((mi_idx2 it2) t2) kt2) ((mc2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) cn2))"
+      ],
+      "enabled": false,
+      "reasons": [
+        "validation_total_gain_below_5_percent",
+        "validation_query_over_20_percent_slower"
+      ],
+      "holdout_total_reduction": -0.196271436380681,
+      "holdout_worst_ratio": 1.3980625390008499,
+      "folds": [
+        {
+          "held_out": "33a",
+          "fit_queries": [
+            "33b",
+            "33c"
+          ],
+          "fold_candidates": [
+            "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))",
+            "((((mi_idx2 it2) t2) kt2) ((mc2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) cn2))"
+          ],
+          "selected_tree": "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 107.36608399929537
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 150.1044999986334
+          },
+          "ratio": 1.3980625390008499
+        },
+        {
+          "held_out": "33b",
+          "fit_queries": [
+            "33a",
+            "33c"
+          ],
+          "fold_candidates": [
+            "(it2 ((mc2 ((mc1 ((((mi_idx2 (((mi_idx1 it1) (ml lt)) t1)) kt1) t2) kt2)) cn1)) cn2))",
+            "(((mc2 ((mc1 ((((mi_idx1 it1) ((mi_idx2 it2) (ml lt))) t1) kt1)) cn1)) cn2) (t2 kt2))"
+          ],
+          "selected_tree": "(it2 ((mc2 ((mc1 ((((mi_idx2 (((mi_idx1 it1) (ml lt)) t1)) kt1) t2) kt2)) cn1)) cn2))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 144.6742499992979
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 126.61470899911365
+          },
+          "ratio": 0.8751710065870609
+        },
+        {
+          "held_out": "33c",
+          "fit_queries": [
+            "33a",
+            "33b"
+          ],
+          "fold_candidates": [
+            "((kt2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) ((mc2 ((mi_idx2 it2) t2)) cn2))",
+            "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))"
+          ],
+          "selected_tree": "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))",
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 157.90300000116986
+          },
+          "explicit": {
+            "status": "ok",
+            "wall_ms": 213.68429200083483
+          },
+          "ratio": 1.3532630285634326
+        }
+      ],
+      "training_measurements": {
+        "33a": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 107.36608399929537
+          },
+          "candidates": {
+            "(((mc2 ((mc1 ((((mi_idx1 it1) ((mi_idx2 it2) (ml lt))) t1) kt1)) cn1)) cn2) (t2 kt2))": {
+              "status": "ok",
+              "wall_ms": 132.91816700075287
+            },
+            "((kt2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) ((mc2 ((mi_idx2 it2) t2)) cn2))": {
+              "status": "ok",
+              "wall_ms": 176.13479099964024
+            },
+            "((((mi_idx2 it2) t2) kt2) ((mc2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) cn2))": {
+              "status": "ok",
+              "wall_ms": 242.06966599922453
+            },
+            "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))": {
+              "status": "ok",
+              "wall_ms": 150.1044999986334
+            },
+            "(it2 ((mc2 ((mc1 ((((mi_idx2 (((mi_idx1 it1) (ml lt)) t1)) kt1) t2) kt2)) cn1)) cn2))": {
+              "status": "ok",
+              "wall_ms": 124.66679200042563
+            }
+          }
+        },
+        "33b": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 144.6742499992979
+          },
+          "candidates": {
+            "(it2 ((mc2 ((mc1 ((((mi_idx2 (((mi_idx1 it1) (ml lt)) t1)) kt1) t2) kt2)) cn1)) cn2))": {
+              "status": "ok",
+              "wall_ms": 126.61470899911365
+            },
+            "(((mc2 ((mc1 ((((mi_idx1 it1) ((mi_idx2 it2) (ml lt))) t1) kt1)) cn1)) cn2) (t2 kt2))": {
+              "status": "ok",
+              "wall_ms": 143.0311250005616
+            },
+            "((((mi_idx2 it2) t2) kt2) ((mc2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) cn2))": {
+              "status": "ok",
+              "wall_ms": 220.79500000108965
+            },
+            "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))": {
+              "status": "ok",
+              "wall_ms": 141.3283340007183
+            },
+            "((kt2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) ((mc2 ((mi_idx2 it2) t2)) cn2))": {
+              "status": "ok",
+              "wall_ms": 163.97729199889
+            }
+          }
+        },
+        "33c": {
+          "baseline": {
+            "status": "ok",
+            "wall_ms": 157.90300000116986
+          },
+          "candidates": {
+            "((kt2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) ((mc2 ((mi_idx2 it2) t2)) cn2))": {
+              "status": "ok",
+              "wall_ms": 194.45358300072257
+            },
+            "(it2 ((mc2 ((mc1 ((((mi_idx2 (((mi_idx1 it1) (ml lt)) t1)) kt1) t2) kt2)) cn1)) cn2))": {
+              "status": "ok",
+              "wall_ms": 165.370583999902
+            },
+            "((((mi_idx2 it2) t2) kt2) ((mc2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) cn2))": {
+              "status": "ok",
+              "wall_ms": 222.85083300084807
+            },
+            "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))": {
+              "status": "ok",
+              "wall_ms": 213.68429200083483
+            },
+            "(((mc2 ((mc1 ((((mi_idx1 it1) ((mi_idx2 it2) (ml lt))) t1) kt1)) cn1)) cn2) (t2 kt2))": {
+              "status": "ok",
+              "wall_ms": 153.14333400056057
+            }
+          }
+        }
+      }
+    }
+  }
+}

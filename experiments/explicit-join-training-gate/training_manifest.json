@@ -1,0 +1,15 @@
+{
+  "rule": {
+    "validation": "Leave-one-original-JOB-query-out within each template",
+    "minimum_validation_total_reduction": 0.05,
+    "maximum_single_validation_slowdown": 0.2,
+    "training_measurements_per_query_and_candidate": 1,
+    "selection": "Archive shortlist from each fit split only, then lowest measured training regret and wall total",
+    "deployment": "Refit the same selector on all original variants after cross-validation"
+  },
+  "count": 113,
+  "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f",
+  "training_archive_sha256": "f9b040f5959745da4d20c8b5884b31165189ef621ebef6079c3422ab931cdc27",
+  "script_sha256": "0bc080d21bc1bc03e2dccb1391762aa50a1f9a370cba5d79a054c9d998905a14",
+  "shared_harness_sha256": "e2d8d05e1d9609e195ea711de095d9839f9fa2b3ecde1185da88ca8d053acdb8"
+}

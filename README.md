@@ -6,9 +6,47 @@
 
 在线根据模板改写 `FROM`，在显式组设置 `join_collapse_limit=1`，保留树的连接分组。两组都用 `geqo_threshold=12`。PostgreSQL 仍自行选择扫描和物理连接算子。在线每条查询只提交一次 `SELECT`，在 Apple Silicon Mac 上用 CPU 完成，无需加载 Tree-Mamba。
 
+### 用训练集决定哪些模板开启显式 JOIN
+
+第二轮只用原始 JOB 的 113 条查询决定模板开关。每个模板轮流留一条查询做验证，从其余变体的归档计划筛候选，并用其余变体的本机实测选树。所有留出查询均通过结果和连接分组检查、合计耗时至少下降 5%，且没有一条慢超过 20%，该模板才开启显式 `JOIN`。留一验证检验的是选树流程。测试用的固定树再用该模板的全部原始变体选定，随后冻结开关和连接树。33 个模板中开启了 12 个，覆盖 360 条 JOB-sample 查询，其余 623 条走默认 PostgreSQL。[实验代码](experiments/explicit-join-training-gate/training_gate.py) · [训练清单](experiments/explicit-join-training-gate/training_manifest.json) · [留一验证记录](experiments/explicit-join-training-gate/training.jsonl) · [冻结策略](experiments/explicit-join-training-gate/policy.json)
+
+在同一台 Apple Silicon Mac 的 PostgreSQL 16.1 上交错执行三组，每组跑完 983 条。全开和按模板开启使用本轮选出的同一批树。每条 SQL 在每组执行一次，计时包含策略判断、需要时的改写、执行和读取完整结果。三组返回结果逐条一致，均无超时。[测试清单](experiments/explicit-join-training-gate/workload_manifest.json) · [983 条逐查询记录](experiments/explicit-join-training-gate/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-training-gate/results.json)
+
+| 本轮方案 | 显式 `JOIN` 条数 | 端到端总耗时 | 查询耗时 P95 | 比默认慢超过 20% | 耗时超过默认两倍 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 默认 PostgreSQL | 0 | 1,029.232 秒 | 2.261 秒 | — | — |
+| 全开显式 `JOIN` | 983 | 818.330 秒 | 1.753 秒 | 171 | 64 |
+| **只开训练验证通过的模板** | **360** | **765.830 秒** | **1.739 秒** | **57** | **12** |
+
+按模板开启相比本轮默认组，总耗时下降 **25.59%**，P95 下降 **23.09%**。相比本轮全开，总耗时再减少 **52.50 秒**。
+
+- **模板 `22` 未通过训练验证。** 留出的 `23c` 从 0.251 秒升到 10.328 秒。测试时，这个模板的 30 条查询在默认、全开和按模板开启三组分别用时 44.667、170.333 和 44.388 秒。`22_0021` 在全开组耗时 13.900 秒，按模板开启组用默认计划，耗时 0.246 秒。
+- **模板 `26` 通过训练验证。** 这 30 条查询在默认、全开和按模板开启三组分别用时 239.212、17.120 和 17.013 秒。它贡献了按模板开启方案约 84% 的节省时间。去掉模板 `26` 后，其余 953 条的总耗时仍比本轮默认组低 5.22%。
+
+本轮使用同一批此前已评估的 983 条 JOB-sample 查询。测试集中两条 SQL 与训练 SQL 的词法内容一致。排除 `01_0012` 和 `31_0003` 后，剩余 981 条的总耗时和 P95 分别比默认组下降 25.60% 和 23.84%，比默认慢超过 20% 的查询数仍从全开的 171 条降至 57 条。
+
+<details>
+<summary>在 Mac 上重跑三组对照</summary>
+
+按下文的 Mac CPU 配置启动 IMDb 数据库并构建 `replay` 镜像。使用位于 Docker Desktop 可共享路径下的仓库，从根目录执行。新目录保存本次训练、策略和基准结果。中断后用原运行目录重新执行 `docker compose` 命令可以续跑。
+
+```bash
+repo_root="$PWD"
+run_dir="$(mktemp -d "$repo_root/experiments/explicit-join-gated-rerun.XXXXXX")"
+cd "$repo_root/Athena"
+docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps --pull never \
+  -v "$repo_root/experiments/par2qo-template28:/prior:ro" \
+  -v "$repo_root/experiments/explicit-join-full-job:/full:ro" \
+  -v "$repo_root/experiments/explicit-join-training-gate:/gate:ro" \
+  -v "$run_dir:/experiment" replay \
+  sh -c 'python -u /gate/training_gate.py train && exec python -u /gate/training_gate.py benchmark'
+```
+
+</details>
+
 ### 完整 JOB-sample 结果
 
-在同一个 PostgreSQL 16.1 实例上，对 983 条查询做了一轮配对实测。每条在两组各执行一次，并在每个模板内平衡先后顺序。计时包含策略侧 SQL 改写、执行和读取完整结果。983 条均应用了改写，返回结果逐条一致，两组均无超时。[逐查询记录](experiments/explicit-join-full-job/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-full-job/results.json)
+第一轮全开实验在同一个 PostgreSQL 16.1 实例上，对 983 条查询做了两组配对实测。每条在两组各执行一次，并在每个模板内平衡先后顺序。计时包含策略侧 SQL 改写、执行和读取完整结果。983 条均应用了改写，返回结果逐条一致，两组均无超时。[逐查询记录](experiments/explicit-join-full-job/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-full-job/results.json)
 
 | 指标 | 默认 PostgreSQL | 显式 `JOIN` | 变化 |
 | --- | ---: | ---: | ---: |
