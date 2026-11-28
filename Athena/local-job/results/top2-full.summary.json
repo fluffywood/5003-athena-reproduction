@@ -1,0 +1,44 @@
+{
+  "query_count": 983,
+  "repeats": 3,
+  "timeout_ms_per_statement": 120000,
+  "timeout_handling": "Observed capped durations are included in wall-clock aggregates.",
+  "arms": {
+    "fixed-top2": {
+      "sum_of_query_medians_seconds": 884.0597455612733,
+      "p95_query_median_seconds": 1.7100202059955336,
+      "observed_total_seconds_all_runs": 2666.678234344959,
+      "sql_execution_seconds_sum_of_query_medians": 787.463937,
+      "fallback_count": 90,
+      "top2_hint_mismatches": 0,
+      "candidate_explain_calls": 10305,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 138.22659589568502,
+        "ranking_ms": 97.89103520350181,
+        "routing_ms": 0.35020603440352716,
+        "planning_ms": 55.336067,
+        "execution_ms": 2371.71676
+      }
+    },
+    "learned-top2": {
+      "sum_of_query_medians_seconds": 874.718917434453,
+      "p95_query_median_seconds": 1.805979325028602,
+      "observed_total_seconds_all_runs": 2638.949847080308,
+      "sql_execution_seconds_sum_of_query_medians": 777.6021010000001,
+      "fallback_count": 90,
+      "top2_hint_mismatches": 0,
+      "candidate_explain_calls": 10305,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 138.95675129021402,
+        "ranking_ms": 97.55879256557091,
+        "routing_ms": 1.7420429090270773,
+        "planning_ms": 54.970099999999995,
+        "execution_ms": 2343.9646009999997
+      }
+    }
+  }
+}

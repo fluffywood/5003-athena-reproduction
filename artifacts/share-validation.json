@@ -1,0 +1,138 @@
+{
+  "date_china": "2026-11-28",
+  "checks": {
+    "three_full_online_rounds_and_all_candidate_budgets": "passed: raw archive records reproduce the stored elapsed and execution sums; 983 queries per arm, successful and plan-matched",
+    "early_full_athena_top2_and_bce": "passed: all 983 x 3 measurements per arm reproduce the reported sums",
+    "immutable_author_snapshot": "passed: 1130 Git blob hashes",
+    "final_checkpoint_sha256": "passed: d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705",
+    "python_syntax": "passed: 44 files (including unchanged upstream sources); no source executed",
+    "excluded_files": "passed: no actual .env, download archives, partial downloads, logs or raw ZIP assets in the Git update",
+    "archive_restoration_preflight": "passed separately: SHA-256 + full ZIP CRC + safe paths + existing-file collision checks for all 10,218 archived files"
+  },
+  "measurements_recomputed": [
+    {
+      "directory": "online",
+      "arm": "athena",
+      "queries": 983,
+      "online_seconds": 2863.8106799135567,
+      "sql_execution_seconds": 755.153877
+    },
+    {
+      "directory": "online",
+      "arm": "postgres",
+      "queries": 983,
+      "online_seconds": 900.1660731926677,
+      "sql_execution_seconds": 892.097345
+    },
+    {
+      "directory": "online-repeat-2",
+      "arm": "athena",
+      "queries": 983,
+      "online_seconds": 2799.318382928206,
+      "sql_execution_seconds": 763.37826
+    },
+    {
+      "directory": "online-repeat-2",
+      "arm": "postgres",
+      "queries": 983,
+      "online_seconds": 907.1242977041402,
+      "sql_execution_seconds": 898.9889479999999
+    },
+    {
+      "directory": "online-repeat-3",
+      "arm": "athena",
+      "queries": 983,
+      "online_seconds": 2812.037311879976,
+      "sql_execution_seconds": 742.4154719999999
+    },
+    {
+      "directory": "online-repeat-3",
+      "arm": "postgres",
+      "queries": 983,
+      "online_seconds": 893.6622354898718,
+      "sql_execution_seconds": 885.8356409999999
+    },
+    {
+      "directory": "budget-online",
+      "arm": "k10",
+      "queries": 983,
+      "online_seconds": 1033.0022736827377,
+      "sql_execution_seconds": 744.6889229999999
+    },
+    {
+      "directory": "budget-online",
+      "arm": "k20",
+      "queries": 983,
+      "online_seconds": 1222.107289512991,
+      "sql_execution_seconds": 748.8496289999999
+    },
+    {
+      "directory": "budget-online",
+      "arm": "k5",
+      "queries": 983,
+      "online_seconds": 941.1911568039213,
+      "sql_execution_seconds": 744.666939
+    },
+    {
+      "directory": "budget-online",
+      "arm": "postgres",
+      "queries": 983,
+      "online_seconds": 890.4119218753767,
+      "sql_execution_seconds": 882.5759300000001
+    },
+    {
+      "directory": "budget-2-online",
+      "arm": "k2",
+      "queries": 983,
+      "online_seconds": 906.8145175372483,
+      "sql_execution_seconds": 763.436661
+    },
+    {
+      "directory": "budget-2-online",
+      "arm": "postgres",
+      "queries": 983,
+      "online_seconds": 908.5393027322134,
+      "sql_execution_seconds": 900.398873
+    },
+    {
+      "directory": "early/job-main",
+      "arm": "athena",
+      "queries": 983,
+      "repetitions": 3,
+      "sum_of_query_medians_seconds": 2887.7353847970226
+    },
+    {
+      "directory": "early/job-main",
+      "arm": "postgres",
+      "queries": 983,
+      "repetitions": 3,
+      "sum_of_query_medians_seconds": 910.7614596179337
+    },
+    {
+      "directory": "early/top2-full",
+      "arm": "fixed-top2",
+      "queries": 983,
+      "repetitions": 3,
+      "sum_of_query_medians_seconds": 884.0597455612733
+    },
+    {
+      "directory": "early/top2-full",
+      "arm": "learned-top2",
+      "queries": 983,
+      "repetitions": 3,
+      "sum_of_query_medians_seconds": 874.718917434453
+    },
+    {
+      "directory": "early/bce-full",
+      "arm": "bce",
+      "queries": 983,
+      "repetitions": 3,
+      "sum_of_query_medians_seconds": 2801.68114743472
+    }
+  ],
+  "limits": [
+    "No new SQL measurement or model training was performed for this sharing update.",
+    "Fresh-machine Docker installation of the local dual-database setup has not been tested.",
+    "Historical data and results from different protocols are kept separately."
+  ]
+}

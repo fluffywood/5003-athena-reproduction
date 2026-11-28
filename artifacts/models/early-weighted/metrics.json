@@ -1,0 +1,9 @@
+{
+  "status": "completed",
+  "gpu": "NVIDIA GeForce RTX 3060 Ti",
+  "torch_version": "2.5.0+cu124",
+  "cuda_version": "12.4",
+  "wall_seconds_including_setup_and_checkpoint": 33950.464,
+  "peak_torch_allocated_mib": 2413.5,
+  "peak_torch_reserved_mib": 3782.0
+}

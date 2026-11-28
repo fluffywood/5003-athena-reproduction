@@ -1,0 +1,38 @@
+{
+  "query_count": 24,
+  "repeats": 3,
+  "timeout_ms_per_statement": 120000,
+  "timeout_handling": "Observed capped durations are included in wall-clock aggregates.",
+  "arms": {
+    "postgres": {
+      "sum_of_query_medians_seconds": 25.682674605996,
+      "p95_query_median_seconds": 2.136398745002225,
+      "observed_total_seconds_all_runs": 78.31465602397657,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 0.0,
+        "ranking_ms": 0.0,
+        "planning_ms": 0.567232,
+        "execution_ms": 77.689781
+      }
+    },
+    "athena": {
+      "sum_of_query_medians_seconds": 31.964940338002634,
+      "p95_query_median_seconds": 4.0723355669979355,
+      "observed_total_seconds_all_runs": 97.78187549502763,
+      "timeout_count": 0,
+      "timeouts_by_stage": {},
+      "stage_seconds_all_runs": {
+        "candidate_planning_ms": 31.969360381976003,
+        "ranking_ms": 4.236574615031714,
+        "planning_ms": 0.409888,
+        "execution_ms": 60.974048
+      }
+    }
+  },
+  "wall_clock_speedup": 0.8034638680511552,
+  "athena_slower_query_count": 19,
+  "athena_over_one_second_slower_query_count": 3,
+  "rough_983_query_extrapolation_hours": 2.0035056768886705
+}

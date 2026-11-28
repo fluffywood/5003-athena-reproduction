@@ -1,0 +1,631 @@
+{
+  "library": {
+    "1": [
+      "(((mc (mi_idx it)) ct) t)",
+      "(ct ((mc (mi_idx it)) t))",
+      "((mc ct) ((mi_idx it) t))",
+      "(((mc (mi_idx it)) t) ct)",
+      "(ct (mc ((mi_idx it) t)))"
+    ],
+    "2": [
+      "(((mk k) t) (mc cn))",
+      "((mk k) ((mc cn) t))",
+      "((mc cn) ((mk k) t))",
+      "(((mc cn) t) (mk k))",
+      "((mk ((mc cn) t)) k)"
+    ],
+    "3": [
+      "((mi (mk k)) t)",
+      "((mi t) (mk k))",
+      "(mi ((mk k) t))",
+      "(t (mi (mk k)))",
+      "(((mk k) t) mi)"
+    ],
+    "4": [
+      "(((mk (mi_idx it)) k) t)",
+      "(((mk k) (mi_idx it)) t)",
+      "(((mk k) t) (mi_idx it))",
+      "(((mk (mi_idx it)) t) k)",
+      "((mi_idx ((mk k) t)) it)"
+    ],
+    "5": [
+      "(((mi t) it) (mc ct))",
+      "((mi it) ((mc ct) t))",
+      "(it ((mi (mc ct)) t))",
+      "(it (mi ((mc ct) t)))",
+      "((mi ((mc ct) t)) it)"
+    ],
+    "6": [
+      "((ci ((mk k) t)) n)",
+      "((ci n) ((mk k) t))",
+      "(((ci (mk k)) n) t)",
+      "(((ci n) t) (mk k))",
+      "(((ci t) n) (mk k))"
+    ],
+    "7": [
+      "((ml lt) (((ci (an (pi it))) n) t))",
+      "(it (((ci (an (pi n))) (ml lt)) t))",
+      "((((ci (an (pi n))) (ml lt)) t) it)",
+      "((((ci (an (pi n))) t) (ml lt)) it)",
+      "((ci ((ml lt) t)) ((an (pi it)) n))"
+    ],
+    "8": [
+      "((((((ci rt) mc) cn) n1) t) an1)",
+      "((((ci rt) ((mc cn) t)) n1) a1)",
+      "(t (((an (mc (ci rt))) n) cn))",
+      "(((((ci rt) mc) cn) t) (an1 n1))",
+      "((((ci rt) ((mc cn) t)) a1) n1)"
+    ],
+    "9": [
+      "(((((((ci rt) mc) cn) n) chn) t) an)",
+      "(((((((ci rt) mc) n) chn) cn) t) an)",
+      "(((((ci rt) (mc cn)) chn) t) (an n))",
+      "((((((ci rt) (mc cn)) chn) t) an) n)",
+      "((((((ci rt) mc) cn) t) chn) (an n))"
+    ],
+    "10": [
+      "(((((ci (mc cn)) rt) ct) t) chn)",
+      "((((ci rt) t) chn) ((mc cn) ct))",
+      "(((((ci (mc cn)) rt) chn) ct) t)",
+      "(((ci rt) chn) (((mc cn) t) ct))",
+      "(((((ci (mc cn)) rt) t) ct) chn)"
+    ],
+    "11": [
+      "((mk k) ((((mc ct) (ml lt)) cn) t))",
+      "(((((mc ct) (ml lt)) cn) t) (mk k))",
+      "(((mc ((((mk k) ml) lt) t)) ct) cn)",
+      "((mk ((((mc ct) (ml lt)) cn) t)) k)",
+      "(((((mk k) ml) lt) t) ((mc cn) ct))"
+    ],
+    "12": [
+      "(ct ((((mi it1) (mc (mi_idx it2))) t) cn))",
+      "(it1 (mi (((mc ((mi_idx it2) t)) ct) cn)))",
+      "((((mi it1) ((mc (mi_idx it2)) ct)) t) cn)",
+      "((mi (((mc ((mi_idx it2) t)) ct) cn)) it1)",
+      "((mi it1) ((((mc (mi_idx it2)) ct) t) cn))"
+    ],
+    "13": [
+      "(it2 (mi (((((mc (miidx it)) ct) t) kt) cn)))",
+      "((mi (((((mc (miidx it)) ct) t) kt) cn)) it2)",
+      "(((mi it2) (miidx it)) ((((mc cn) ct) t) kt))",
+      "(((mi it2) ((mc cn) ct)) (((miidx it) t) kt))",
+      "((mi it2) (((((mc (miidx it)) ct) t) kt) cn))"
+    ],
+    "14": [
+      "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+      "(((mi it1) (mi_idx (((mk k) t) kt))) it2)",
+      "(((mi it1) (((mk k) t) kt)) (mi_idx it2))",
+      "((mi it1) (((mk ((mi_idx it2) t)) k) kt))",
+      "(((mi it1) (mk k)) (((mi_idx it2) t) kt))"
+    ],
+    "15": [
+      "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+      "((mi it1) ((mk ((((mc at) cn) t) ct)) k))",
+      "((mi it1) ((mk (((at (mc cn)) ct) t)) k))",
+      "(((mi it1) t) ((mk (((mc at) cn) ct)) k))",
+      "(((mi it1) t) (at ((mk ((mc cn) ct)) k)))"
+    ],
+    "16": [
+      "(((ci ((mc ((mk k) t)) cn)) n) an)",
+      "((ci ((mc ((mk k) t)) cn)) (an n))",
+      "(n (an (ci ((mc ((mk k) t)) cn))))",
+      "(an ((ci ((mc ((mk k) t)) cn)) n))",
+      "((an ((ci ((mk k) t)) n)) (mc cn))"
+    ],
+    "17": [
+      "((ci n) ((mc ((mk k) t)) cn))",
+      "(((ci n) t) ((mc (mk k)) cn))",
+      "(((ci ((mk k) t)) n) (mc cn))",
+      "(((ci (mk k)) n) ((mc cn) t))",
+      "((((ci (mk k)) n) t) (mc cn))"
+    ],
+    "18": [
+      "(((ci ((mi it1) (mi_idx it2))) n) t)",
+      "((((ci (mi it1)) n) t) (mi_idx it2))",
+      "(it1 (((ci (mi (mi_idx it2))) n) t))",
+      "((((ci (mi (mi_idx it2))) n) t) it1)",
+      "((ci (((mi it1) (mi_idx it2)) t)) n)"
+    ],
+    "19": [
+      "((((((((ci rt) mc) cn) n) (mi it)) chn) t) an)",
+      "((((((((ci rt) mc) t) (mi it)) chn) cn) n) an)",
+      "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))",
+      "((mi it) ((((an (((ci rt) mc) t)) chn) cn) n))",
+      "((mi it) (((an ((((ci rt) mc) cn) n)) chn) t))"
+    ],
+    "20": [
+      "(((((ci chn) t) kt) n) (((cc (mk k)) cct1) cct2))",
+      "((((cc (mk k)) cct1) cct2) ((((ci chn) n) t) kt))",
+      "(((((ci chn) n) t) kt) (((cc (mk k)) cct1) cct2))",
+      "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+      "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))"
+    ],
+    "21": [
+      "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))",
+      "(((mi (ml lt)) t) (((mc (mk k)) ct) cn))",
+      "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))",
+      "(((mi (mk k)) t) (((mc ct) (ml lt)) cn))",
+      "((mi (mk k)) ((((mc ct) (ml lt)) cn) t))"
+    ],
+    "22": [
+      "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)",
+      "(((mi it1) (mi_idx it2)) (((((mc (mk k)) t) kt) cn) ct))",
+      "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) (mi_idx it2))",
+      "(((((((mi (mc (mi_idx it2))) ct) it1) t) kt) cn) (mk k))",
+      "((((mi it1) (mi_idx it2)) ((((mc (mk k)) t) cn) ct)) kt)"
+    ],
+    "23": [
+      "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)",
+      "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)"
+    ],
+    "24": [
+      "(((((((ci rt) (mi it)) n) chn) (mc ((mk k) t))) cn) an)",
+      "(((((ci rt) (mi it)) chn) ((mc ((mk k) t)) cn)) (an n))",
+      "((mi it) (((mc ((an (((ci (mk k)) rt) t)) n)) chn) cn))",
+      "(((mi it) ((mc ((an (((ci (mk k)) rt) t)) chn)) cn)) n)",
+      "(((mi it) t) (((mc (an (((ci (mk k)) rt) n))) chn) cn))"
+    ],
+    "25": [
+      "(((ci (mi it1)) n) (((mi_idx it2) (mk k)) t))",
+      "(((ci ((mi it1) t)) n) ((mi_idx it2) (mk k)))",
+      "((((ci ((mi_idx it2) (mi it1))) n) t) (mk k))",
+      "((((ci (mk k)) n) t) ((mi (mi_idx it2)) it1))",
+      "(((ci ((mi_idx it2) (mi it1))) n) ((mk k) t))"
+    ],
+    "26": [
+      "(((ci ((mk ((((mi_idx it2) ((cc cct1) cct2)) t) kt)) k)) chn) n)",
+      "(k ((((ci (mk ((((mi_idx it2) (cc cct1)) t) kt))) cct2) chn) n))",
+      "(((((ci (mk ((((mi_idx it2) (cc cct1)) t) kt))) cct2) chn) n) k)",
+      "((((ci ((mk ((((mi_idx it2) (cc cct1)) t) kt)) k)) chn) n) cct2)",
+      "(((cc cct1) cct2) (((mi_idx it2) ((ci (((mk k) t) kt)) chn)) n))"
+    ],
+    "27": [
+      "(((mi (ml lt)) t) (((mc ((mk k) ((cc cct2) cct1))) ct) cn))",
+      "(mi ((mk (((((mc ((cc cct2) cct1)) ct) (ml lt)) cn) t)) k))",
+      "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))",
+      "(((mi ((cc cct2) cct1)) (ml lt)) ((((mc (mk k)) ct) cn) t))",
+      "((mi ((cc cct2) cct1)) (((((mc (mk k)) ct) cn) t) (ml lt)))"
+    ],
+    "28": [
+      "(((((mi ((mc (cc cct1)) cct2)) it1) cn) ct) ((((mi_idx it2) (mk k)) t) kt))",
+      "(((((((mi ((mc (cc cct1)) cct2)) it1) t) kt) cn) ct) ((mi_idx it2) (mk k)))",
+      "(((((((mi ((mc (cc cct1)) cct2)) it1) cn) t) kt) ct) ((mi_idx it2) (mk k)))",
+      "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) (((mi_idx it2) (cc cct1)) cct2))",
+      "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))"
+    ],
+    "29": [
+      "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+      "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+      "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+      "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+      "(((((((ci rt) (mc ((cc cct1) cct2))) t) (an ((pi it3) n))) chn) cn) ((mi it) (mk k)))"
+    ],
+    "30": [
+      "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)",
+      "(((ci (mi it1)) n) ((mk (((mi_idx it2) ((cc cct2) cct1)) t)) k))",
+      "(it2 ((((ci (mk (mi_idx (((mi it1) (cc cct2)) t)))) cct1) k) n))",
+      "(((ci ((mi_idx it2) (mk k))) n) ((((mi it1) (cc cct2)) t) cct1))",
+      "(((((ci (mk (mi_idx (((mi it1) (cc cct2)) t)))) cct1) k) n) it2)"
+    ],
+    "31": [
+      "((((ci ((mi_idx it2) (mc cn))) n) t) ((mi it1) (mk k)))",
+      "(((ci (mc cn)) n) ((mk (((mi_idx it2) (mi it1)) t)) k))",
+      "((((ci ((mc cn) (mi it1))) n) t) ((mi_idx it2) (mk k)))",
+      "(((ci ((mi it1) t)) n) ((mk ((mc (mi_idx it2)) cn)) k))",
+      "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))"
+    ],
+    "32": [
+      "(t2 ((((mk k) ml) lt) t1))",
+      "(t1 ((((mk k) ml) lt) t2))",
+      "(lt ((((mk k) ml) t1) t2))",
+      "(((((mk k) ml) lt) t1) t2)",
+      "(((((mk k) ml) t1) t2) lt)"
+    ],
+    "33": [
+      "(((mc2 (mi_idx1 ((((mc1 ((((mi_idx2 it2) (ml lt)) t2) kt2)) cn1) t1) kt1))) cn2) it1)",
+      "(it1 ((((mc2 (mi_idx1 (((mc1 (((mi_idx2 it2) (ml lt)) t2)) kt2) cn1))) cn2) t1) kt1))",
+      "((kt1 (((mi_idx2 it2) t2) kt2)) ((mc2 (((mc1 ((mi_idx1 it1) (ml lt))) cn1) t1)) cn2))",
+      "(it1 ((mc2 (mi_idx1 ((((mc1 ((((mi_idx2 it2) (ml lt)) t2) kt2)) cn1) t1) kt1))) cn2))",
+      "(((((mc2 ((mc1 (((mi_idx1 it1) ((mi_idx2 it2) (ml lt))) t2)) cn1)) kt2) cn2) t1) kt1)"
+    ]
+  },
+  "center": [
+    8.552083333333334,
+    0.6931471805599467,
+    14.770504364511007,
+    5.642286345003,
+    6.047917094647013,
+    11.799854893354492,
+    7.656887357919447,
+    1.36237595705527,
+    8.944086858638553,
+    3.91972105287822,
+    5.940104166666667,
+    23.786951803854365,
+    1.8192857847203443,
+    12.757518488129337,
+    7.491699004405874
+  ],
+  "scale": [
+    2.926601383810613,
+    0.01,
+    1.2461855666103798,
+    0.8720055526072612,
+    0.6468864177145109,
+    4.773231268078219,
+    6.335116406546345,
+    2.6296884768719657,
+    2.4289436963014115,
+    1.1285572489235962,
+    2.1696428252478124,
+    6.502907901040068,
+    0.575482563063077,
+    0.8015884748572157,
+    2.5543884675089696
+  ],
+  "weights": [
+    0.0,
+    0.0,
+    0.0,
+    5.675440595047176e-16,
+    -2.54324057983201e-16,
+    0.01571137773282541,
+    0.00736683146537589,
+    -0.014015155029195443,
+    -0.03128330231262737,
+    -0.04939885550948435,
+    -0.05597830180107796,
+    0.14021950885561751,
+    0.03696604240216803,
+    0.0,
+    0.0
+  ],
+  "fixed": {
+    "1": {
+      "(((mc (mi_idx it)) ct) t)": -0.07345939538028533,
+      "(ct ((mc (mi_idx it)) t))": -0.04476560813842755,
+      "((mc ct) ((mi_idx it) t))": -0.10569392667674671,
+      "(((mc (mi_idx it)) t) ct)": -0.05771142451976238,
+      "(ct (mc ((mi_idx it) t)))": -0.06279218687533131
+    },
+    "2": {
+      "(((mk k) t) (mc cn))": -0.18429083468201285,
+      "((mk k) ((mc cn) t))": -0.05158556386208473,
+      "((mc cn) ((mk k) t))": -0.19897762013965906,
+      "(((mc cn) t) (mk k))": -0.2770181417146352,
+      "((mk ((mc cn) t)) k)": -0.18284314984797148
+    },
+    "3": {
+      "((mi (mk k)) t)": -0.167952851271763,
+      "((mi t) (mk k))": -0.08255453424325661,
+      "(mi ((mk k) t))": -0.2112065750532609,
+      "(t (mi (mk k)))": -0.05213386593526867,
+      "(((mk k) t) mi)": -0.22504588981691795
+    },
+    "4": {
+      "(((mk (mi_idx it)) k) t)": 0.20703201649973788,
+      "(((mk k) (mi_idx it)) t)": 0.009705414276965182,
+      "(((mk k) t) (mi_idx it))": 0.10098634630520346,
+      "(((mk (mi_idx it)) t) k)": 0.9479978956611753,
+      "((mi_idx ((mk k) t)) it)": 0.05636925364703333
+    },
+    "5": {
+      "(((mi t) it) (mc ct))": 0.10550805730380575,
+      "((mi it) ((mc ct) t))": 0.07085530173353922,
+      "(it ((mi (mc ct)) t))": 0.0028294875774633205,
+      "(it (mi ((mc ct) t)))": -0.05165869517251498,
+      "((mi ((mc ct) t)) it)": -0.04223351583529232
+    },
+    "6": {
+      "((ci ((mk k) t)) n)": -0.019282363495515615,
+      "((ci n) ((mk k) t))": 0.07864738578344634,
+      "(((ci (mk k)) n) t)": 0.015189555266769019,
+      "(((ci n) t) (mk k))": 0.07509514349276039,
+      "(((ci t) n) (mk k))": 0.5347399922429932
+    },
+    "7": {
+      "((ml lt) (((ci (an (pi it))) n) t))": -1.1818389383016956,
+      "(it (((ci (an (pi n))) (ml lt)) t))": -1.2891996713732512,
+      "((((ci (an (pi n))) (ml lt)) t) it)": -1.2843079580521803,
+      "((((ci (an (pi n))) t) (ml lt)) it)": -1.222680666820221,
+      "((ci ((ml lt) t)) ((an (pi it)) n))": -1.1374579895271872
+    },
+    "8": {
+      "((((((ci rt) mc) cn) n1) t) an1)": -0.5354673788701646,
+      "(((((ci rt) mc) cn) t) (an1 n1))": -0.46143896809573215,
+      "(t (((an (mc (ci rt))) n) cn))": 0.11355964739954161,
+      "((((ci rt) ((mc cn) t)) n1) a1)": 0.07871969756117546,
+      "((((ci rt) ((mc cn) t)) a1) n1)": -0.001668050807443792
+    },
+    "9": {
+      "(((((((ci rt) mc) cn) n) chn) t) an)": 0.12610669367481578,
+      "(((((((ci rt) mc) n) chn) cn) t) an)": 0.04408595181642979,
+      "(((((ci rt) (mc cn)) chn) t) (an n))": 0.4109856838822019,
+      "((((((ci rt) (mc cn)) chn) t) an) n)": 0.2258230820758152,
+      "((((((ci rt) mc) cn) t) chn) (an n))": 0.22678312652996105
+    },
+    "10": {
+      "(((((ci (mc cn)) rt) ct) t) chn)": -0.06686234369544404,
+      "((((ci rt) t) chn) ((mc cn) ct))": -0.0002611534926370736,
+      "(((((ci (mc cn)) rt) chn) ct) t)": -0.07290013114534416,
+      "(((ci rt) chn) (((mc cn) t) ct))": 0.040123356538911976,
+      "(((((ci (mc cn)) rt) t) ct) chn)": -0.004913528118717654
+    },
+    "11": {
+      "((mk k) ((((mc ct) (ml lt)) cn) t))": -2.257540531628858,
+      "(((((mc ct) (ml lt)) cn) t) (mk k))": -2.303759269228355,
+      "(((mc ((((mk k) ml) lt) t)) ct) cn)": -2.6342047260948864,
+      "((mk ((((mc ct) (ml lt)) cn) t)) k)": -1.827790855686995,
+      "(((((mk k) ml) lt) t) ((mc cn) ct))": -2.36093660705783
+    },
+    "12": {
+      "(ct ((((mi it1) (mc (mi_idx it2))) t) cn))": -0.0072717863885374615,
+      "(it1 (mi (((mc ((mi_idx it2) t)) ct) cn)))": -0.001769863924562792,
+      "((((mi it1) ((mc (mi_idx it2)) ct)) t) cn)": -0.042926426286145326,
+      "((mi (((mc ((mi_idx it2) t)) ct) cn)) it1)": 0.01863711646656532,
+      "((mi it1) ((((mc (mi_idx it2)) ct) t) cn))": 0.005620669991279893
+    },
+    "13": {
+      "(it2 (mi (((((mc (miidx it)) ct) t) kt) cn)))": -0.30507267669127963,
+      "((mi (((((mc (miidx it)) ct) t) kt) cn)) it2)": -0.3185642986247259,
+      "(((mi it2) (miidx it)) ((((mc cn) ct) t) kt))": -0.17469995847247716,
+      "(((mi it2) ((mc cn) ct)) (((miidx it) t) kt))": -0.18853027084657778,
+      "((mi it2) (((((mc (miidx it)) ct) t) kt) cn))": -0.28213251926132443
+    },
+    "14": {
+      "(((mi it1) (mi_idx it2)) (((mk k) t) kt))": -0.5000735162962995,
+      "(((mi it1) (mi_idx (((mk k) t) kt))) it2)": -0.5756363961766084,
+      "(((mi it1) (((mk k) t) kt)) (mi_idx it2))": -0.5547878631909949,
+      "((mi it1) (((mk ((mi_idx it2) t)) k) kt))": -0.4603114294678846,
+      "(((mi it1) (mk k)) (((mi_idx it2) t) kt))": -0.4800346726482676
+    },
+    "15": {
+      "(t ((mk (((mc (at (mi it1))) cn) ct)) k))": 0.019492887007736954,
+      "((mi it1) ((mk ((((mc at) cn) t) ct)) k))": 0.09180464134229682,
+      "((mi it1) ((mk (((at (mc cn)) ct) t)) k))": 0.03454872119081377,
+      "(((mi it1) t) ((mk (((mc at) cn) ct)) k))": 0.13937492260933942,
+      "(((mi it1) t) (at ((mk ((mc cn) ct)) k)))": 0.15888606813216236
+    },
+    "16": {
+      "(((ci ((mc ((mk k) t)) cn)) n) an)": 0.00984617284712032,
+      "((ci ((mc ((mk k) t)) cn)) (an n))": 0.3463079107929451,
+      "(n (an (ci ((mc ((mk k) t)) cn))))": 0.029694520515719844,
+      "(an ((ci ((mc ((mk k) t)) cn)) n))": -0.03817781527381908,
+      "((an ((ci ((mk k) t)) n)) (mc cn))": 0.03355299881546844
+    },
+    "17": {
+      "((ci n) ((mc ((mk k) t)) cn))": -0.4452414376197239,
+      "(((ci n) t) ((mc (mk k)) cn))": -0.41321523773482205,
+      "(((ci ((mk k) t)) n) (mc cn))": -0.1580548249920212,
+      "(((ci (mk k)) n) ((mc cn) t))": 0.0255313992227349,
+      "((((ci (mk k)) n) t) (mc cn))": -0.093636733830049
+    },
+    "18": {
+      "(((ci ((mi it1) (mi_idx it2))) n) t)": -0.05063989652480608,
+      "((((ci (mi it1)) n) t) (mi_idx it2))": -0.036456092136287185,
+      "(it1 (((ci (mi (mi_idx it2))) n) t))": 0.5394877115365895,
+      "((((ci (mi (mi_idx it2))) n) t) it1)": 0.5285523307572125,
+      "((ci (((mi it1) (mi_idx it2)) t)) n)": -0.057730648476462476
+    },
+    "19": {
+      "((((((((ci rt) mc) cn) n) (mi it)) chn) t) an)": 0.013360497811672957,
+      "((((((((ci rt) mc) t) (mi it)) chn) cn) n) an)": 0.020133884588078948,
+      "(t ((mc (an ((((ci rt) (mi it)) n) chn))) cn))": -0.008797129727087486,
+      "((mi it) ((((an (((ci rt) mc) t)) chn) cn) n))": -0.026816796241370823,
+      "((mi it) (((an ((((ci rt) mc) cn) n)) chn) t))": -0.004715487466465024
+    },
+    "20": {
+      "(((((ci chn) t) kt) n) (((cc (mk k)) cct1) cct2))": -0.443573853652587,
+      "((((cc (mk k)) cct1) cct2) ((((ci chn) n) t) kt))": -0.4547847586824856,
+      "(((((ci chn) n) t) kt) (((cc (mk k)) cct1) cct2))": -0.4910355752808939,
+      "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)": -0.09997640207789629,
+      "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))": -0.2958991384051399
+    },
+    "21": {
+      "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))": -0.5363071618477191,
+      "(((mi (ml lt)) t) (((mc (mk k)) ct) cn))": -0.4740553544356915,
+      "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))": -0.45654356002813695,
+      "(((mi (mk k)) t) (((mc ct) (ml lt)) cn))": -0.4436873487483746,
+      "((mi (mk k)) ((((mc ct) (ml lt)) cn) t))": -0.43888890469215613
+    },
+    "22": {
+      "((((mi it1) (mi_idx ((((mc (mk k)) t) kt) cn))) ct) it2)": -0.10855313645891503,
+      "(((mi it1) (mi_idx it2)) (((((mc (mk k)) t) kt) cn) ct))": -0.14073981261890356,
+      "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) (mi_idx it2))": -0.23804463429407619,
+      "(((((((mi (mc (mi_idx it2))) ct) it1) t) kt) cn) (mk k))": -0.147718465536891,
+      "((((mi it1) (mi_idx it2)) ((((mc (mk k)) t) cn) ct)) kt)": -0.1263694960739434
+    },
+    "23": {
+      "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)": 0.01660603822426469,
+      "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)": 0.032098960045754577
+    },
+    "24": {
+      "(((((((ci rt) (mi it)) n) chn) (mc ((mk k) t))) cn) an)": -0.00011970444923148235,
+      "(((((ci rt) (mi it)) chn) ((mc ((mk k) t)) cn)) (an n))": 0.0828176820169572,
+      "((mi it) (((mc ((an (((ci (mk k)) rt) t)) n)) chn) cn))": -0.019092654606224644,
+      "(((mi it) ((mc ((an (((ci (mk k)) rt) t)) chn)) cn)) n)": -0.00013662717661143525,
+      "(((mi it) t) (((mc (an (((ci (mk k)) rt) n))) chn) cn))": 0.06399993418322239
+    },
+    "25": {
+      "(((ci (mi it1)) n) (((mi_idx it2) (mk k)) t))": -0.04572943133079534,
+      "(((ci ((mi it1) t)) n) ((mi_idx it2) (mk k)))": -0.06791098719182342,
+      "((((ci ((mi_idx it2) (mi it1))) n) t) (mk k))": -0.03819944490689928,
+      "((((ci (mk k)) n) t) ((mi (mi_idx it2)) it1))": -0.02274859469782252,
+      "(((ci ((mi_idx it2) (mi it1))) n) ((mk k) t))": -0.03192018731930951
+    },
+    "26": {
+      "(((ci ((mk ((((mi_idx it2) ((cc cct1) cct2)) t) kt)) k)) chn) n)": -1.1385615050429094,
+      "(k ((((ci (mk ((((mi_idx it2) (cc cct1)) t) kt))) cct2) chn) n))": -0.29044282693477863,
+      "(((((ci (mk ((((mi_idx it2) (cc cct1)) t) kt))) cct2) chn) n) k)": -0.3526317635101589,
+      "((((ci ((mk ((((mi_idx it2) (cc cct1)) t) kt)) k)) chn) n) cct2)": -1.1540498537159125,
+      "(((cc cct1) cct2) (((mi_idx it2) ((ci (((mk k) t) kt)) chn)) n))": -0.8487308573192238
+    },
+    "27": {
+      "(((mi (ml lt)) t) (((mc ((mk k) ((cc cct2) cct1))) ct) cn))": -0.2506149412704456,
+      "(mi ((mk (((((mc ((cc cct2) cct1)) ct) (ml lt)) cn) t)) k))": -0.18683350627203554,
+      "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))": -0.15988480794772206,
+      "(((mi ((cc cct2) cct1)) (ml lt)) ((((mc (mk k)) ct) cn) t))": -0.21351491766892455,
+      "((mi ((cc cct2) cct1)) (((((mc (mk k)) ct) cn) t) (ml lt)))": -0.2128199762473467
+    },
+    "28": {
+      "(((((mi ((mc (cc cct1)) cct2)) it1) cn) ct) ((((mi_idx it2) (mk k)) t) kt))": -0.049660349586826795,
+      "(((((((mi ((mc (cc cct1)) cct2)) it1) t) kt) cn) ct) ((mi_idx it2) (mk k)))": -0.10846309514617489,
+      "(((((((mi ((mc (cc cct1)) cct2)) it1) cn) t) kt) ct) ((mi_idx it2) (mk k)))": -0.030169138991021083,
+      "((((mi it1) ((((mc (mk k)) t) kt) cn)) ct) (((mi_idx it2) (cc cct1)) cct2))": 0.011022639480792532,
+      "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))": -0.017969281755052247
+    },
+    "29": {
+      "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))": 0.2062899241014105,
+      "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))": 0.01702031445611206,
+      "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))": 0.08423143970704788,
+      "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))": 0.17647569483558662,
+      "(((((((ci rt) (mc ((cc cct1) cct2))) t) (an ((pi it3) n))) chn) cn) ((mi it) (mk k)))": 0.1293219526866035
+    },
+    "30": {
+      "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)": 0.04929865622364016,
+      "(((ci (mi it1)) n) ((mk (((mi_idx it2) ((cc cct2) cct1)) t)) k))": 0.06839243737043992,
+      "(it2 ((((ci (mk (mi_idx (((mi it1) (cc cct2)) t)))) cct1) k) n))": 0.008911880704935312,
+      "(((ci ((mi_idx it2) (mk k))) n) ((((mi it1) (cc cct2)) t) cct1))": -0.06496768880616163,
+      "(((((ci (mk (mi_idx (((mi it1) (cc cct2)) t)))) cct1) k) n) it2)": 0.02766880050773699
+    },
+    "31": {
+      "((((ci ((mi_idx it2) (mc cn))) n) t) ((mi it1) (mk k)))": -0.03639223285726284,
+      "(((ci (mc cn)) n) ((mk (((mi_idx it2) (mi it1)) t)) k))": 0.09348161007023603,
+      "((((ci ((mc cn) (mi it1))) n) t) ((mi_idx it2) (mk k)))": -0.05648007811457565,
+      "(((ci ((mi it1) t)) n) ((mk ((mc (mi_idx it2)) cn)) k))": 0.0394648303956105,
+      "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))": -0.032267658245010274
+    },
+    "32": {
+      "(t2 ((((mk k) ml) lt) t1))": -0.21861734050201168,
+      "(t1 ((((mk k) ml) lt) t2))": -0.14643502762788507,
+      "(lt ((((mk k) ml) t1) t2))": -0.04692851325763785,
+      "(((((mk k) ml) lt) t1) t2)": -0.0477956956630864,
+      "(((((mk k) ml) t1) t2) lt)": -0.06678349703768595
+    },
+    "33": {
+      "(((mc2 (mi_idx1 ((((mc1 ((((mi_idx2 it2) (ml lt)) t2) kt2)) cn1) t1) kt1))) cn2) it1)": -0.1694745681830202,
+      "(it1 ((((mc2 (mi_idx1 (((mc1 (((mi_idx2 it2) (ml lt)) t2)) kt2) cn1))) cn2) t1) kt1))": 0.04207703641677917,
+      "((kt1 (((mi_idx2 it2) t2) kt2)) ((mc2 (((mc1 ((mi_idx1 it1) (ml lt))) cn1) t1)) cn2))": -0.013021420650085852,
+      "(it1 ((mc2 (mi_idx1 ((((mc1 ((((mi_idx2 it2) (ml lt)) t2) kt2)) cn1) t1) kt1))) cn2))": -0.1576580842670094,
+      "(((((mc2 ((mc1 (((mi_idx1 it1) ((mi_idx2 it2) (ml lt))) t2)) cn1)) kt2) cn2) t1) kt1)": -0.028575712336770052
+    }
+  },
+  "version": 2,
+  "training_queries": [
+    "1a",
+    "1b",
+    "1c",
+    "2a",
+    "2b",
+    "2c",
+    "3a",
+    "3b",
+    "4a",
+    "4b",
+    "5a",
+    "5b",
+    "6a",
+    "6b",
+    "6c",
+    "6d",
+    "6e",
+    "7a",
+    "7b",
+    "8a",
+    "8b",
+    "8c",
+    "9a",
+    "9b",
+    "9c",
+    "10a",
+    "10b",
+    "11a",
+    "11b",
+    "11c",
+    "12a",
+    "12b",
+    "13a",
+    "13b",
+    "13c",
+    "14a",
+    "14b",
+    "15a",
+    "15b",
+    "15c",
+    "16a",
+    "16b",
+    "16c",
+    "17a",
+    "17b",
+    "17c",
+    "17d",
+    "17e",
+    "18a",
+    "18b",
+    "19a",
+    "19b",
+    "19c",
+    "20a",
+    "20b",
+    "21a",
+    "21b",
+    "22a",
+    "22b",
+    "22c",
+    "23a",
+    "23b",
+    "24a",
+    "25a",
+    "25b",
+    "26a",
+    "26b",
+    "27a",
+    "27b",
+    "28a",
+    "28b",
+    "29a",
+    "29b",
+    "30a",
+    "30b",
+    "31a",
+    "31b",
+    "32a",
+    "33a",
+    "33b"
+  ],
+  "calibration_queries": [
+    "1d",
+    "2d",
+    "3c",
+    "4c",
+    "5c",
+    "6f",
+    "7c",
+    "8d",
+    "9d",
+    "10c",
+    "11d",
+    "12c",
+    "13d",
+    "14c",
+    "15d",
+    "16d",
+    "17f",
+    "18c",
+    "19d",
+    "20c",
+    "21c",
+    "22d",
+    "23c",
+    "24b",
+    "25c",
+    "26c",
+    "27c",
+    "28c",
+    "29c",
+    "30c",
+    "31c",
+    "32b",
+    "33c"
+  ]
+}

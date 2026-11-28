@@ -1,0 +1,8 @@
+{
+  "shared_repository": "https://github.com/fluffywood/5003-athena-reproduction",
+  "downloaded_snapshot_commit": "d1dfd3e228029e0ed5803bac88f33947036e6712",
+  "athena_commit": "d5d52e950a5d14c43c65227c82c1778acdb7454e",
+  "athena_pg_commit": "a06410cb3bbeb41b5cdf75a5eba5bc786d170317",
+  "prepared_date_china": "2026-11-28",
+  "note": "Original experiment outputs preserved. README and ignore rules are separately updated for sharing."
+}

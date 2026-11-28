@@ -1,0 +1,35 @@
+{
+  "observed_at_china": "2026-11-24T13:23:01.1257171+08:00",
+  "source_versions": {
+    "Athena": "d5d52e950a5d14c43c65227c82c1778acdb7454e",
+    "AthenaPGRepository": "RoamLight/Athena_PG",
+    "AthenaPG": "a06410cb3bbeb41b5cdf75a5eba5bc786d170317",
+    "PgHintPlan": "REL16_1_6_1"
+  },
+  "upstream_verified_file_count": 1130,
+  "docker_server": "29.9.3",
+  "docker_cpu_count": 16,
+  "docker_mem_bytes": 16657543168,
+  "gpu_and_driver": "NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 610.88",
+  "docker_images": {
+    "athena-job-smoke:torch2.5": "sha256:4dcc1ac60119ddf89b2a3571b8b6d33c0dddb7a99246819acfc2368f2da7d5a2",
+    "athena-job-pg:16.1": "sha256:6ab7da208f23f549b0d3667737714fc13275e82640573bb7adee1d5fc5349c4d",
+    "postgres:16.1": "sha256:b0b90c1d9579032974dc7a3914392004b29e31c071524575b45ee9985f1c43ba"
+  },
+  "imdb_archive_sha256": "25f9d893c54f903366e0c263f88db0d429dbc2b159d4987ebc1e203242a7e988",
+  "compose_file": "Athena/local-job/compose.yaml",
+  "compose_sha256": "6616f6d27b2535d8f68b7089e76e872f9b6fd3b2e3dabbd00b461c9e90a8c8a8",
+  "container": "athena-author-job256",
+  "dataset_pipeline": "fresh author JOB labels and JOB-sample candidate plans",
+  "effective_training_parameters": {
+    "valset": "empty.json",
+    "test_workload": "JOB-sample",
+    "train_workload": "JOB",
+    "seed": 3407,
+    "batch_size": 256,
+    "epoch": 200,
+    "alpha": 1,
+    "gamma": 0.9,
+    "learning_rate": 1E-05
+  }
+}

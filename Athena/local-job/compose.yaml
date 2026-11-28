@@ -1,0 +1,58 @@
+name: athena-job
+
+x-db: &db
+  environment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: ${ATHENA_JOB_DB_PASSWORD:?Set the local experiment database password}
+    POSTGRES_DB: imdb
+    POSTGRES_INITDB_ARGS: --locale=C.UTF-8
+  shm_size: 1gb
+  networks: [job]
+  healthcheck:
+    test: [CMD-SHELL, 'test -f "$${PGDATA}/imdb-import.ready" && pg_isready -h 127.0.0.1 -U postgres -d imdb']
+    interval: 15s
+    timeout: 5s
+    retries: 120
+    start_period: 5m
+
+services:
+  baseline:
+    <<: *db
+    image: postgres:16.1
+    command: [postgres, -c, listen_addresses=*, -c, shared_buffers=1GB, -c, work_mem=32MB, -c, maintenance_work_mem=512MB, -c, jit=off]
+    volumes:
+      - baseline-data:/var/lib/postgresql/data
+      - ./downloads/imdb.tgz:/imdb-input/imdb.tgz:ro
+      - ./init-imdb.sh:/docker-entrypoint-initdb.d/01-imdb.sh:ro
+  athena-pg:
+    <<: *db
+    image: athena-job-pg:16.1
+    command: [postgres, -c, listen_addresses=*, -c, shared_buffers=1GB, -c, work_mem=32MB, -c, maintenance_work_mem=512MB, -c, jit=off, -c, 'shared_preload_libraries=pg_hint_plan,pg_prewarm']
+    volumes:
+      - athena-data:/var/lib/postgresql/data
+      - candidate-files:/tmp
+      - ./downloads/imdb.tgz:/imdb-input/imdb.tgz:ro
+      - ./init-imdb.sh:/docker-entrypoint-initdb.d/01-imdb.sh:ro
+  benchmark:
+    image: athena-job-smoke:torch2.5
+    profiles: [benchmark]
+    gpus: all
+    working_dir: /workspace
+    environment:
+      PGPASSWORD: ${ATHENA_JOB_DB_PASSWORD:?Set the local experiment database password}
+      PYTHONDONTWRITEBYTECODE: '1'
+      CUBLAS_WORKSPACE_CONFIG: ':4096:8'
+    volumes:
+      - ../:/workspace:ro
+      - candidate-files:/tmp
+      - ./results:/benchmark
+    networks: [job]
+
+networks:
+  job:
+    internal: true
+volumes:
+  baseline-data:
+  athena-data:
+  candidate-files:
+

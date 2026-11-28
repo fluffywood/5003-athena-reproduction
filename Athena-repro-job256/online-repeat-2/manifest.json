@@ -1,0 +1,8 @@
+{
+  "query_count": 983,
+  "source": "JOB-sample, pinned upstream workload",
+  "checkpoint_sha256": "d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705",
+  "python_hash_seed": "3407",
+  "timeout_ms": 1800000,
+  "started_utc": "2026-11-25T07:18:30+00:00"
+}

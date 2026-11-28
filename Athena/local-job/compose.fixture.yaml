@@ -1,0 +1,8 @@
+services:
+  baseline:
+    volumes: !override
+      - ../local-job-smoke/imdb-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+  athena-pg:
+    volumes: !override
+      - candidate-files:/tmp
+      - ../local-job-smoke/imdb-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro

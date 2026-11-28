@@ -1,0 +1,45 @@
+--- upstream/src/Athena/generate_dataset.py
++++ run/instrumented/generate_dataset.py
+@@ -8,6 +8,8 @@
+ 
+ import psycopg2
+ from tqdm import tqdm
++from time import perf_counter
++from reproduce import record_query
+ 
+ sys.path.append('.')
+ from src.utils.db_utils import DBConn
+@@ -29,9 +31,14 @@
+         for query_idx, (name, query) in enumerate(zip(names, queries)):
+             if query_idx < args.query_begin:
+                 continue
++            original_query = query
++            query_started = perf_counter()
++            db.calls = []
+             timeout = 0
+             samples = []
+             print(f"Generate plans of {name}, query {query_idx}.")
++            if os.path.exists(Athena_plans_filepath):
++                os.unlink(Athena_plans_filepath)
+             db.get_plan(query, ['SET enable_join_order_plans = on', 'SET geqo_threshold = 20'])
+             join_order_hints = list(set(open(Athena_plans_filepath, 'r').readlines()))
+             for i in tqdm(range(len(join_order_hints) + 1)):
+@@ -39,7 +46,7 @@
+                 if i == 0:
+                     hints = ['SET enable_join_order_plans = off', 'SET geqo_threshold = 12']
+                 else:
+-                    query = f'/*+ Leading({join_order_hints[i-1]}) */ {query}'
++                    query = f'/*+ Leading({join_order_hints[i-1]}) */ {original_query}'
+                     hints = ['SET enable_join_order_plans = off', 'SET geqo_threshold = 20']
+                 if not args.generate_candidate_plans:
+                     try:
+@@ -67,8 +74,7 @@
+                     sample_set.append(plan)
+                 else:
+                     print(f"Duplicate plan found in {name} query {query_idx}.")
+-            with open(query_path, 'w') as f:
+-                json.dump(samples, f)
++            record_query(query_idx, name, dataset_path, samples, join_order_hints, query_started, db.calls)
+ 
+ 
+ if __name__ == '__main__':

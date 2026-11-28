@@ -1,0 +1,26 @@
+# Local database password. Commit a placeholder .env.example separately.
+.env
+.env.*
+!.env.example
+# Downloads and intermediate checkpoints stay local.
+downloads/
+weighted-batch256/
+bce-batch256/
+resume-check/
+resume-datasets/
+resume-fixture/
+*.log
+# Keep selected result evidence; archive the large JSONL files separately.
+results/*
+!results/extensions.summary.json
+!results/router.summary.json
+!results/job-main.summary.json
+!results/pilot.summary.json
+!results/top2-pilot.summary.json
+!results/top2-full.summary.json
+!results/bce-full.summary.json
+!results/router.json
+!results/job-main.config.json
+!results/top2-pilot.config.json
+!results/top2-full.config.json
+!results/bce-full.config.json

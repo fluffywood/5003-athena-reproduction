@@ -1,0 +1,34 @@
+--- upstream/src/Athena/test.py
++++ run/instrumented/test.py
+@@ -8,7 +8,8 @@
+ import random
+ import re
+ import sys
+-from time import time
++from time import time, perf_counter
++from reproduce import OUTPUT, write_json
+ 
+ import numpy as np
+ import torch
+@@ -47,7 +48,10 @@
+     model.model.eval()
+     selected = []
+     overhead = 0
++    ranking_records = []
++    previous = perf_counter()
+     for trees, cost_label, weights in tqdm(test_dataloader):
++        ready = perf_counter()
+         start = time()
+         cost = model.model(trees.to('cuda'))
+         end = time()
+@@ -60,6 +64,10 @@
+             _, sorted_indices = pred.sort()
+             argmin_pred = sorted_indices[0]
+             selected.append(sorted_indices[:topk].tolist())
++        complete = perf_counter()
++        ranking_records.append({'index': len(ranking_records), 'batch_preparation_ms': (ready - previous) * 1000, 'ranking_ms': (complete - ready) * 1000, 'selected_index': selected[-1]})
++        previous = complete
++    write_json(OUTPUT / 'ranking-per-query.json', ranking_records)
+     print(overhead)
+     return selected
+ 

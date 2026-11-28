@@ -4,3 +4,26 @@
 ~$*
 __pycache__/
 *.pyc
+
+# Local experiment secrets and temporary downloads.
+.env
+.env.*
+!.env.example
+*.part
+*.log
+/artifacts/archives/
+# Raw evidence is distributed in checksum-verified experiment archives.
+/Athena-repro-job256/run/datasets/**/query_*.json
+/Athena-repro-job256/run/datasets/**/audit/
+/Athena-repro-job256/run/execution/
+/Athena-repro-job256/run/workloads/
+/Athena-repro-job256/online/records/
+/Athena-repro-job256/online-repeat-2/records/
+/Athena-repro-job256/online-repeat-3/records/
+/Athena-repro-job256/budget-online/records/
+/Athena-repro-job256/budget-2-online/records/
+/Athena-repro-job256/budget-smoke/records/
+/Athena-repro-job256/run/models/**/models/*.pt
+!/Athena-repro-job256/run/models/athena/JOB/athena/3407-batch256/models/199.pt
+/Athena-repro-job256/run/models/**/logs/
+/Athena-repro-job256/run/models/**/output.txt

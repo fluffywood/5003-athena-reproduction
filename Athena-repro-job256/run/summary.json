@@ -1,0 +1,60 @@
+{
+  "query_count": 983,
+  "completed_pairs": 983,
+  "timeout_ms_per_query": 1800000,
+  "measurement_repetitions": 1,
+  "athena_plan_shape_mismatches": [],
+  "candidate_total": 34639,
+  "candidate_median": 25,
+  "candidate_planning_wall_seconds": 2174.967006348508,
+  "scoring_batch_preparation_wall_seconds": 2.707077223341912,
+  "scoring_wall_seconds": 39.9260989886825,
+  "ranking_scope": "Per-query batch construction plus ranking through selected index readback. The ranking stage log also includes startup and workload-wide feature encoding.",
+  "stage_wall_clock_scope": "Athena sum of separately measured candidate, ranking and execution stages. It is an additive estimate, not an online query wall-clock measurement.",
+  "postgres": {
+    "observed_execution_seconds_on_completed_pairs": 901.2261470000007,
+    "final_planning_seconds_on_completed_pairs": 7.233483999999998,
+    "execution_request_wall_seconds_including_timeouts": 909.1676297351951,
+    "timeouts": []
+  },
+  "athena": {
+    "observed_execution_seconds_on_completed_pairs": 749.6452209999999,
+    "final_planning_seconds_on_completed_pairs": 17.67322700000001,
+    "execution_request_wall_seconds_including_timeouts": 768.0731226647622,
+    "timeouts": [],
+    "sum_of_stages_wall_seconds": 2985.673305225298
+  },
+  "execution_speedup_on_completed_pairs": 1.2022035514316989,
+  "dataset_collection": {
+    "JOB": {
+      "finished_queries": 113,
+      "expected_queries": 113,
+      "candidate_plans_including_defaults": 4138,
+      "statements_by_type_and_status": {
+        "get_plan:ok": 613,
+        "get_result:ok": 7279,
+        "get_result:QueryCanceled": 500
+      },
+      "get_result_calls": 7779,
+      "get_result_cancellations": 500,
+      "sum_of_query_wall_seconds": 14577.708,
+      "sum_of_recorded_db_planning_seconds": 305.473,
+      "sum_of_recorded_db_execution_seconds": 9063.675,
+      "last_finished_query": "33c"
+    },
+    "JOB-sample": {
+      "finished_queries": 983,
+      "expected_queries": 983,
+      "candidate_plans_including_defaults": 34639,
+      "statements_by_type_and_status": {
+        "get_plan:ok": 35622
+      },
+      "get_result_calls": 0,
+      "get_result_cancellations": 0,
+      "sum_of_query_wall_seconds": 2174.967,
+      "sum_of_recorded_db_planning_seconds": 2094.698,
+      "sum_of_recorded_db_execution_seconds": 0.0,
+      "last_finished_query": "32_0029"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "utc": "2026-11-24T23:33:34+00:00",
+  "checkpoint": "models/athena/JOB/athena/3407-batch256/models/199.pt",
+  "checkpoint_sha256": "d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705"
+}
