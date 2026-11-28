@@ -1,0 +1,38 @@
+[
+  {
+    "query": "29a",
+    "geqo_threshold": 12,
+    "planning_ms": 28.367,
+    "hint_matched": false
+  },
+  {
+    "query": "29b",
+    "geqo_threshold": 12,
+    "planning_ms": 18.124,
+    "hint_matched": false
+  },
+  {
+    "query": "29c",
+    "geqo_threshold": 12,
+    "planning_ms": 17.425,
+    "hint_matched": false
+  },
+  {
+    "query": "29a",
+    "geqo_threshold": 20,
+    "planning_ms": 260.628,
+    "hint_matched": true
+  },
+  {
+    "query": "29b",
+    "geqo_threshold": 20,
+    "planning_ms": 234.348,
+    "hint_matched": true
+  },
+  {
+    "query": "29c",
+    "geqo_threshold": 20,
+    "planning_ms": 238.999,
+    "hint_matched": true
+  }
+]

@@ -1,5 +1,44 @@
 # COMP5003 Athena 查询优化复现
 
+## 新增实验：按模板复用显式 JOIN 连接树
+
+我们把 Athena 的候选连接树用于离线选树，再借鉴 BayesQO 的方式把选中的树写成带括号的 `CROSS JOIN`。每个模板从原始 JOB 的 113 条训练查询的归档计划中筛出最多两棵候选树，在 Mac 上实测候选并核对结果。候选耗时比同一训练查询的最快实测方案高出 20% 以上时，差值计入惩罚。根据训练结果为 33 个模板各固定一棵树。JOB-sample 模板 `28` 沿用了先前用 `29a`、`29b` 选出并在 `29c` 验证过的树。[BayesQO 论文 §5.1](https://www.speculative.tech/publications/sigmod25-bayesqo.pdf) · [选树记录](experiments/explicit-join-full-job/training.jsonl) · [冻结策略](experiments/explicit-join-full-job/policy.json)
+
+在线根据模板改写 `FROM`，在显式组设置 `join_collapse_limit=1`，保留树的连接分组。两组都用 `geqo_threshold=12`。PostgreSQL 仍自行选择扫描和物理连接算子。在线每条查询只提交一次 `SELECT`，在 Apple Silicon Mac 上用 CPU 完成，无需加载 Tree-Mamba。
+
+### 完整 JOB-sample 结果
+
+在同一个 PostgreSQL 16.1 实例上，对 983 条查询做了一轮配对实测。每条在两组各执行一次，并在每个模板内平衡先后顺序。计时包含策略侧 SQL 改写、执行和读取完整结果。983 条均应用了改写，返回结果逐条一致，两组均无超时。[逐查询记录](experiments/explicit-join-full-job/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-full-job/results.json)
+
+| 指标 | 默认 PostgreSQL | 显式 `JOIN` | 变化 |
+| --- | ---: | ---: | ---: |
+| 端到端总耗时 | 905.325 秒 | 737.467 秒 | **下降 18.54%** |
+| 端到端 P95 | 1.950 秒 | 1.580 秒 | **下降 18.99%** |
+
+- **逐查询退化**共有 495 条变快、488 条变慢。276 条变慢超过 10%，178 条超过 20%，73 条耗时超过默认组的两倍。`22_0021` 从 0.273 秒升到 13.355 秒。
+- **收益集中在部分模板。** 33 个模板中有 19 个总耗时下降。JOB-sample 模板 `26` 从 214.07 秒降到 15.13 秒，节省约 199 秒。模板 `22` 从 38.97 秒升到 156.76 秒。去掉模板 `26`，其余 953 条的总耗时上升 4.50%。这轮实测支持按模板验证收益。
+
+### 模板 28 的前期对照
+
+用固定 `Leading` 提示时，30 条样本的请求总耗时从 4.892 秒升到 10.998 秒，主要开销来自规划。随后固定同一连接树，在一轮三组对照中用显式 `JOIN` 将总耗时从默认组的 4.766 秒降到 3.160 秒，但 P95 从 246 毫秒升到 414 毫秒。这 30 条的聚合结果均为 `NULL`。[固定提示结果](experiments/par2qo-template28/results.json) · [三组对照](experiments/par2qo-template28/explicit_join.json)
+
+为另测非空数据，按原始 `29b` 的 SQL 结构从 IMDb 取了 56 组匹配参数。它们均未参与选树或校准。交错跑四次取逐查询中位数后，普通 `SELECT` 总耗时从 45.335 秒降到 42.579 秒，P95 从 954 毫秒降到 778 毫秒。45 条更快，11 条更慢，最大退化为 7.2%。这组参数独立于 983 条 JOB-sample 汇总。[冻结的非空参数](experiments/explicit-join-holdout/holdout.json) · [留出集结果](experiments/explicit-join-holdout/results.json)
+
+### 在 Mac 上重跑全量对照
+
+按下文的 Mac CPU 配置启动 IMDb 数据库并构建 `replay` 镜像，再从仓库根目录执行。新建的运行目录会保存本次选树策略、逐查询记录和汇总。中断后使用原运行目录重跑同一命令，可从已保存的记录继续。[全量基准脚本](experiments/explicit-join-full-job/full_job.py) · [本次实验清单](experiments/explicit-join-full-job/workload_manifest.json)
+
+```bash
+repo_root="$PWD"
+run_dir="$(mktemp -d "$repo_root/experiments/explicit-join-rerun.XXXXXX")"
+cd "$repo_root/Athena"
+docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps \
+  -v "$repo_root/experiments/par2qo-template28:/prior:ro" \
+  -v "$repo_root/experiments/explicit-join-full-job:/scripts:ro" \
+  -v "$run_dir:/experiment" replay \
+  sh -c 'python -u /scripts/full_job.py train && python -u /scripts/full_job.py benchmark'
+```
+
 ## 本地 JOB 复现进展（2026-11-28）
 
 在已有 Mac 环境准备、作者结果回放和 CPU 路由方案的基础上，小组已在 Windows + Docker / WSL 2 + RTX 3060 Ti 上完成以下工作：
@@ -20,13 +59,13 @@
 
 最终权重 SHA-256：`d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705`。论文 JOB 的 1.75× 端到端加速尚未复现，当前完成范围不覆盖论文全部数据集和消融。
 
-下一步拟固定同一新权重、候选预算和测量协议，比较直接截取、固定路由和学习路由。这项统一三轮对照尚未执行。
+原版 Athena 的直接截取、固定路由和学习路由仍待按同一新权重与候选预算做三轮对照。上方的显式 `JOIN` 是在 Mac 上运行的另一组 CPU 实验。
 
 本目录提供报告、代码、权重、摘要和 CSV。完整原始候选与运行记录通过同一私有仓库的版本附件分享；下载精简版本后，请先按 [实验档案恢复说明](docs/experiment-artifacts.md) 恢复原始数据，再运行逐条重算脚本。本机双数据库流程尚未通过全新机器的安装验证。
 
 ## 一键配置与训练
 
-项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并用受 MoEPlan 启发的岭回归模型筛选候选计划。完整源码和 Docker 配置都在 [Athena/](Athena)。安装入口会下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL，再检查数据库和选计划流程。
+项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并测试了受 MoEPlan 启发的岭回归路由和按模板复用显式 `JOIN` 的 CPU 方案。复现源码和 Docker 配置在 [Athena/](Athena)，新增显式 `JOIN` 实验保存在 [experiments/](experiments)。安装入口会下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL，再检查数据库和选计划流程。
 
 ### 在 Windows 上一键配置
 
@@ -70,7 +109,7 @@ cd Athena
 docker compose -f docker-compose.yml -f compose.mac.yml run --rm replay
 ```
 
-Mac 上已验证数据库初始化、候选计划生成和 983 条作者记录的回放。GPU 镜像构建和实际训练仍需在 NVIDIA 服务器上验证。
+Mac 上已验证数据库初始化、候选计划生成、983 条作者记录的回放，以及上方显式 `JOIN` 的全量实测。原版 Tree-Mamba 的本地训练使用下文记录的 NVIDIA GPU 环境。
 
 ### 项目材料和来源
 
@@ -130,7 +169,7 @@ python -u src/Athena/generate_dataset.py --database imdb --workload JOB-sample \
 
 #### 第三步重新训练并让模型选计划
 
-原版训练和推理显式调用 CUDA。把这一步放到有 NVIDIA GPU 的 Linux 主机。若沿用上游 Compose，把训练命令里过时的 ours 改为 athena。沿用仓库的 JOB 训练参数。随机种子 3407，训练 200 轮，批大小 512，学习率 0.00001，加权损失的 α=1、γ=0.9。仓库没有训练好的权重。我们固定用最后一轮生成的 199.pt 为测试查询逐条选计划。下面的命令在配好的 GPU 环境中运行。 [2]
+原版训练和推理显式调用 CUDA。把这一步放到有 NVIDIA GPU 的 Linux 主机。若沿用上游 Compose，把训练命令里过时的 ours 改为 athena。上游 JOB 配置使用随机种子 3407、训练 200 轮、批大小 512、学习率 0.00001，加权损失的 α=1、γ=0.9。本仓库另外提供本地复现时用批大小 256 训练出的 [199.pt](Athena-repro-job256/run/models/athena/JOB/athena/3407-batch256/models/199.pt)。下面的命令在配好的 GPU 环境中运行。 [2]
 
 ```bash
 export CUBLAS_WORKSPACE_CONFIG=:4096:8

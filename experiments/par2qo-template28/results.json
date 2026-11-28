@@ -1,0 +1,3767 @@
+{
+  "postgresql": "PostgreSQL 16.1 on aarch64-unknown-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit",
+  "shared_buffers": "1984MB",
+  "pg_hint_plan_available_version": "1.6.1",
+  "pg_hint_plan_sql_extension_version": null,
+  "shared_preload_libraries": "pg_hint_plan,pg_prewarm",
+  "repeats": 3,
+  "timeout_ms": 30000,
+  "tolerance": 0.2,
+  "default_geqo_threshold": 12,
+  "hinted_geqo_threshold": 20,
+  "templates": [
+    {
+      "job_sample_template": 28,
+      "training_queries": [
+        "29a",
+        "29b"
+      ],
+      "validation_query": "29c",
+      "test_queries": [
+        "28_0000",
+        "28_0001",
+        "28_0002",
+        "28_0003",
+        "28_0004",
+        "28_0005",
+        "28_0006",
+        "28_0007",
+        "28_0008",
+        "28_0009",
+        "28_0010",
+        "28_0011",
+        "28_0012",
+        "28_0013",
+        "28_0014",
+        "28_0015",
+        "28_0016",
+        "28_0017",
+        "28_0018",
+        "28_0019",
+        "28_0020",
+        "28_0021",
+        "28_0022",
+        "28_0023",
+        "28_0024",
+        "28_0025",
+        "28_0026",
+        "28_0027",
+        "28_0028",
+        "28_0029"
+      ],
+      "sql_equality_checked": [
+        "28_0000",
+        "28_0029"
+      ],
+      "offline_measurement_and_validation_seconds": 51.66533064799998,
+      "penalty_hint_validated": true,
+      "policies": {
+        "postgres_default": null,
+        "mean_fixed": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+        "penalty_guarded": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))"
+      },
+      "training_scores": [
+        {
+          "hint": null,
+          "execution_medians_ms": {
+            "29a": 841.842,
+            "29b": 675.33
+          },
+          "mean_ms": 758.586,
+          "penalty_ms": 0.0
+        },
+        {
+          "hint": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "execution_medians_ms": {
+            "29a": 1015.983,
+            "29b": 677.441
+          },
+          "mean_ms": 846.712,
+          "penalty_ms": 112.5915
+        },
+        {
+          "hint": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "execution_medians_ms": {
+            "29a": 841.572,
+            "29b": 699.719
+          },
+          "mean_ms": 770.6455000000001,
+          "penalty_ms": 0.0
+        },
+        {
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "execution_medians_ms": {
+            "29a": 790.8,
+            "29b": 655.592
+          },
+          "mean_ms": 723.1959999999999,
+          "penalty_ms": 0.0
+        },
+        {
+          "hint": "((((((((ci (cc cct1)) (an (pi it3))) n) cct2) (mi it)) rt) ((mc ((mk k) t)) cn)) chn)",
+          "execution_medians_ms": {
+            "29a": 1011.084,
+            "29b": 651.233
+          },
+          "mean_ms": 831.1585,
+          "penalty_ms": 110.142
+        },
+        {
+          "hint": "((((mi it) ((cc cct1) cct2)) (mk k)) (((mc (an ((((ci rt) (pi it3)) n) chn))) cn) t))",
+          "execution_medians_ms": {
+            "29a": 874.634,
+            "29b": 652.901
+          },
+          "mean_ms": 763.7674999999999,
+          "penalty_ms": 0.0
+        },
+        {
+          "hint": "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+          "execution_medians_ms": {
+            "29a": 898.709,
+            "29b": 700.882
+          },
+          "mean_ms": 799.7955,
+          "penalty_ms": 0.0
+        }
+      ],
+      "training_measurements": [
+        {
+          "query": "29a",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 2517.7740009999925,
+          "planning_ms": 22.546,
+          "execution_ms": 2490.699
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1509.3456680000088,
+          "planning_ms": 301.868,
+          "execution_ms": 1203.143
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1084.9264169999913,
+          "planning_ms": 239.922,
+          "execution_ms": 841.572
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1039.9079169999936,
+          "planning_ms": 245.738,
+          "execution_ms": 790.8
+        },
+        {
+          "query": "29a",
+          "hint": "((((((((ci (cc cct1)) (an (pi it3))) n) cct2) (mi it)) rt) ((mc ((mk k) t)) cn)) chn)",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1302.0644169999969,
+          "planning_ms": 237.619,
+          "execution_ms": 1061.06
+        },
+        {
+          "query": "29a",
+          "hint": "((((mi it) ((cc cct1) cct2)) (mk k)) (((mc (an ((((ci rt) (pi it3)) n) chn))) cn) t))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1190.9166249999998,
+          "planning_ms": 230.341,
+          "execution_ms": 957.127
+        },
+        {
+          "query": "29a",
+          "hint": "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1873.8027509999995,
+          "planning_ms": 250.199,
+          "execution_ms": 1620.366
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1256.4368340000271,
+          "planning_ms": 237.416,
+          "execution_ms": 1015.983
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1078.734001000015,
+          "planning_ms": 233.497,
+          "execution_ms": 842.018
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1034.291833999987,
+          "planning_ms": 235.657,
+          "execution_ms": 795.412
+        },
+        {
+          "query": "29a",
+          "hint": "((((((((ci (cc cct1)) (an (pi it3))) n) cct2) (mi it)) rt) ((mc ((mk k) t)) cn)) chn)",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1252.6824170000168,
+          "planning_ms": 238.357,
+          "execution_ms": 1011.084
+        },
+        {
+          "query": "29a",
+          "hint": "((((mi it) ((cc cct1) cct2)) (mk k)) (((mc (an ((((ci rt) (pi it3)) n) chn))) cn) t))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1122.9970830000013,
+          "planning_ms": 245.099,
+          "execution_ms": 874.634
+        },
+        {
+          "query": "29a",
+          "hint": "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1148.5198340000125,
+          "planning_ms": 246.642,
+          "execution_ms": 898.709
+        },
+        {
+          "query": "29a",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 845.2854580000064,
+          "planning_ms": 19.516,
+          "execution_ms": 825.139
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 1003.7946250000118,
+          "planning_ms": 232.842,
+          "execution_ms": 767.762
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 972.0227509999972,
+          "planning_ms": 241.269,
+          "execution_ms": 727.619
+        },
+        {
+          "query": "29a",
+          "hint": "((((((((ci (cc cct1)) (an (pi it3))) n) cct2) (mi it)) rt) ((mc ((mk k) t)) cn)) chn)",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 1182.9893340000126,
+          "planning_ms": 236.377,
+          "execution_ms": 943.405
+        },
+        {
+          "query": "29a",
+          "hint": "((((mi it) ((cc cct1) cct2)) (mk k)) (((mc (an ((((ci rt) (pi it3)) n) chn))) cn) t))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 1091.4375010000015,
+          "planning_ms": 231.899,
+          "execution_ms": 856.02
+        },
+        {
+          "query": "29a",
+          "hint": "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 1108.1490419999795,
+          "planning_ms": 232.534,
+          "execution_ms": 872.432
+        },
+        {
+          "query": "29a",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 863.4083750000059,
+          "planning_ms": 20.997,
+          "execution_ms": 841.842
+        },
+        {
+          "query": "29a",
+          "hint": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 1175.5229589999772,
+          "planning_ms": 259.906,
+          "execution_ms": 912.514
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 917.8832919999991,
+          "planning_ms": 251.361,
+          "execution_ms": 663.127
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 960.628708999991,
+          "planning_ms": 256.696,
+          "execution_ms": 700.735
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 896.5567090000093,
+          "planning_ms": 237.757,
+          "execution_ms": 655.592
+        },
+        {
+          "query": "29b",
+          "hint": "((((((((ci (cc cct1)) (an (pi it3))) n) cct2) (mi it)) rt) ((mc ((mk k) t)) cn)) chn)",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 899.3852920000052,
+          "planning_ms": 235.516,
+          "execution_ms": 660.58
+        },
+        {
+          "query": "29b",
+          "hint": "((((mi it) ((cc cct1) cct2)) (mk k)) (((mc (an ((((ci rt) (pi it3)) n) chn))) cn) t))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 906.0885840000026,
+          "planning_ms": 249.416,
+          "execution_ms": 653.398
+        },
+        {
+          "query": "29b",
+          "hint": "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 981.25483299998,
+          "planning_ms": 250.389,
+          "execution_ms": 727.693
+        },
+        {
+          "query": "29b",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 697.284499999995,
+          "planning_ms": 20.117,
+          "execution_ms": 676.501
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 947.5280010000233,
+          "planning_ms": 244.611,
+          "execution_ms": 699.719
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 924.1841250000107,
+          "planning_ms": 256.274,
+          "execution_ms": 664.697
+        },
+        {
+          "query": "29b",
+          "hint": "((((((((ci (cc cct1)) (an (pi it3))) n) cct2) (mi it)) rt) ((mc ((mk k) t)) cn)) chn)",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 902.7528340000117,
+          "planning_ms": 249.223,
+          "execution_ms": 650.259
+        },
+        {
+          "query": "29b",
+          "hint": "((((mi it) ((cc cct1) cct2)) (mk k)) (((mc (an ((((ci rt) (pi it3)) n) chn))) cn) t))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 913.371168000026,
+          "planning_ms": 257.138,
+          "execution_ms": 652.901
+        },
+        {
+          "query": "29b",
+          "hint": "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 954.9452090000159,
+          "planning_ms": 250.967,
+          "execution_ms": 700.882
+        },
+        {
+          "query": "29b",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 670.6135419999555,
+          "planning_ms": 18.867,
+          "execution_ms": 651.081
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 966.1456670000348,
+          "planning_ms": 241.45,
+          "execution_ms": 721.473
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 906.082667000021,
+          "planning_ms": 261.038,
+          "execution_ms": 641.865
+        },
+        {
+          "query": "29b",
+          "hint": "((((((((ci (cc cct1)) (an (pi it3))) n) cct2) (mi it)) rt) ((mc ((mk k) t)) cn)) chn)",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 911.7445009999869,
+          "planning_ms": 257.318,
+          "execution_ms": 651.233
+        },
+        {
+          "query": "29b",
+          "hint": "((((mi it) ((cc cct1) cct2)) (mk k)) (((mc (an ((((ci rt) (pi it3)) n) chn))) cn) t))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 902.5532499999827,
+          "planning_ms": 250.149,
+          "execution_ms": 648.911
+        },
+        {
+          "query": "29b",
+          "hint": "((((((ci ((cc cct1) cct2)) t) chn) rt) (an ((pi it3) n))) (((mi it) (mc (mk k))) cn))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 930.333251000036,
+          "planning_ms": 250.804,
+          "execution_ms": 676.392
+        },
+        {
+          "query": "29b",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 697.0792500000016,
+          "planning_ms": 21.106,
+          "execution_ms": 675.33
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((ci rt) (an (pi it3))) (mc (mk k))) cn) chn) n) (((mi it) ((cc cct1) cct2)) t))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 932.1295419999842,
+          "planning_ms": 251.516,
+          "execution_ms": 677.441
+        },
+        {
+          "query": "29b",
+          "hint": "(((((((ci (mk k)) rt) chn) (mi it)) (an (pi it3))) n) (((mc ((cc cct1) cct2)) t) cn))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 953.6463750000053,
+          "planning_ms": 252.984,
+          "execution_ms": 697.545
+        }
+      ],
+      "validation_measurements": [
+        {
+          "query": "29c",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1254.1619589999868,
+          "planning_ms": 20.048,
+          "execution_ms": 1233.52
+        },
+        {
+          "query": "29c",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 1172.8166249999958,
+          "planning_ms": 249.049,
+          "execution_ms": 919.499
+        },
+        {
+          "query": "29c",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1081.2258749999728,
+          "planning_ms": 271.741,
+          "execution_ms": 805.064
+        },
+        {
+          "query": "29c",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 1279.2292510000038,
+          "planning_ms": 20.592,
+          "execution_ms": 1258.082
+        },
+        {
+          "query": "29c",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 1270.1226670000096,
+          "planning_ms": 19.23,
+          "execution_ms": 1250.432
+        },
+        {
+          "query": "29c",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 1174.0857500000175,
+          "planning_ms": 251.08,
+          "execution_ms": 918.789
+        }
+      ],
+      "test_measurements": [
+        {
+          "query": "28_0000",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 285.0375830000189,
+          "planning_ms": 250.829,
+          "execution_ms": 30.62
+        },
+        {
+          "query": "28_0000",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 285.0375830000189,
+          "planning_ms": 250.829,
+          "execution_ms": 30.62
+        },
+        {
+          "query": "28_0000",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 30.264875000000302,
+          "planning_ms": 20.799,
+          "execution_ms": 9.032
+        },
+        {
+          "query": "28_0000",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 29.509708999967188,
+          "planning_ms": 20.498,
+          "execution_ms": 8.653
+        },
+        {
+          "query": "28_0000",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 281.36941599996135,
+          "planning_ms": 246.165,
+          "execution_ms": 31.635
+        },
+        {
+          "query": "28_0000",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 281.36941599996135,
+          "planning_ms": 246.165,
+          "execution_ms": 31.635
+        },
+        {
+          "query": "28_0000",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 279.1440000000307,
+          "planning_ms": 243.376,
+          "execution_ms": 32.123
+        },
+        {
+          "query": "28_0000",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 279.1440000000307,
+          "planning_ms": 243.376,
+          "execution_ms": 32.123
+        },
+        {
+          "query": "28_0000",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 29.09462499997062,
+          "planning_ms": 19.86,
+          "execution_ms": 8.754
+        },
+        {
+          "query": "28_0001",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 205.34145900001022,
+          "planning_ms": 19.954,
+          "execution_ms": 184.944
+        },
+        {
+          "query": "28_0001",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 288.6267910000129,
+          "planning_ms": 252.855,
+          "execution_ms": 32.027
+        },
+        {
+          "query": "28_0001",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 288.6267910000129,
+          "planning_ms": 252.855,
+          "execution_ms": 32.027
+        },
+        {
+          "query": "28_0001",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 279.7959170000013,
+          "planning_ms": 243.059,
+          "execution_ms": 33.387
+        },
+        {
+          "query": "28_0001",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 279.7959170000013,
+          "planning_ms": 243.059,
+          "execution_ms": 33.387
+        },
+        {
+          "query": "28_0001",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 220.01833300004137,
+          "planning_ms": 18.693,
+          "execution_ms": 200.854
+        },
+        {
+          "query": "28_0001",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 216.4912920000006,
+          "planning_ms": 19.348,
+          "execution_ms": 196.678
+        },
+        {
+          "query": "28_0001",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 314.1858749999642,
+          "planning_ms": 277.462,
+          "execution_ms": 33.342
+        },
+        {
+          "query": "28_0001",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 314.1858749999642,
+          "planning_ms": 277.462,
+          "execution_ms": 33.342
+        },
+        {
+          "query": "28_0002",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 461.96537499997703,
+          "planning_ms": 250.848,
+          "execution_ms": 207.704
+        },
+        {
+          "query": "28_0002",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 461.96537499997703,
+          "planning_ms": 250.848,
+          "execution_ms": 207.704
+        },
+        {
+          "query": "28_0002",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 66.88345800000661,
+          "planning_ms": 19.423,
+          "execution_ms": 46.968
+        },
+        {
+          "query": "28_0002",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 28.315415999998095,
+          "planning_ms": 19.682,
+          "execution_ms": 8.164
+        },
+        {
+          "query": "28_0002",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 465.75720900000306,
+          "planning_ms": 254.203,
+          "execution_ms": 208.118
+        },
+        {
+          "query": "28_0002",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 465.75720900000306,
+          "planning_ms": 254.203,
+          "execution_ms": 208.118
+        },
+        {
+          "query": "28_0002",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 439.51950000001716,
+          "planning_ms": 234.257,
+          "execution_ms": 201.804
+        },
+        {
+          "query": "28_0002",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 439.51950000001716,
+          "planning_ms": 234.257,
+          "execution_ms": 201.804
+        },
+        {
+          "query": "28_0002",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 27.406874999996944,
+          "planning_ms": 18.643,
+          "execution_ms": 8.297
+        },
+        {
+          "query": "28_0003",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 198.42104200000676,
+          "planning_ms": 19.706,
+          "execution_ms": 178.321
+        },
+        {
+          "query": "28_0003",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 287.0930420000377,
+          "planning_ms": 250.632,
+          "execution_ms": 32.832
+        },
+        {
+          "query": "28_0003",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 287.0930420000377,
+          "planning_ms": 250.632,
+          "execution_ms": 32.832
+        },
+        {
+          "query": "28_0003",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 273.91354199994566,
+          "planning_ms": 237.355,
+          "execution_ms": 32.776
+        },
+        {
+          "query": "28_0003",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 273.91354199994566,
+          "planning_ms": 237.355,
+          "execution_ms": 32.776
+        },
+        {
+          "query": "28_0003",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 189.3602499999929,
+          "planning_ms": 18.903,
+          "execution_ms": 169.945
+        },
+        {
+          "query": "28_0003",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 197.92799999999033,
+          "planning_ms": 19.666,
+          "execution_ms": 177.851
+        },
+        {
+          "query": "28_0003",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 282.3034590000475,
+          "planning_ms": 246.373,
+          "execution_ms": 32.307
+        },
+        {
+          "query": "28_0003",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 282.3034590000475,
+          "planning_ms": 246.373,
+          "execution_ms": 32.307
+        },
+        {
+          "query": "28_0004",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 279.09849999997505,
+          "planning_ms": 243.189,
+          "execution_ms": 31.985
+        },
+        {
+          "query": "28_0004",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 279.09849999997505,
+          "planning_ms": 243.189,
+          "execution_ms": 31.985
+        },
+        {
+          "query": "28_0004",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 30.657707999978356,
+          "planning_ms": 21.093,
+          "execution_ms": 9.135
+        },
+        {
+          "query": "28_0004",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 29.915958000003684,
+          "planning_ms": 20.456,
+          "execution_ms": 9.03
+        },
+        {
+          "query": "28_0004",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 299.6890840000219,
+          "planning_ms": 264.363,
+          "execution_ms": 31.309
+        },
+        {
+          "query": "28_0004",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 299.6890840000219,
+          "planning_ms": 264.363,
+          "execution_ms": 31.309
+        },
+        {
+          "query": "28_0004",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 286.2012090000121,
+          "planning_ms": 248.703,
+          "execution_ms": 33.536
+        },
+        {
+          "query": "28_0004",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 286.2012090000121,
+          "planning_ms": 248.703,
+          "execution_ms": 33.536
+        },
+        {
+          "query": "28_0004",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 30.94516700002714,
+          "planning_ms": 20.716,
+          "execution_ms": 9.77
+        },
+        {
+          "query": "28_0005",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 257.3535409999863,
+          "planning_ms": 19.52,
+          "execution_ms": 237.226
+        },
+        {
+          "query": "28_0005",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 571.6997089999722,
+          "planning_ms": 264.529,
+          "execution_ms": 303.353
+        },
+        {
+          "query": "28_0005",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 571.6997089999722,
+          "planning_ms": 264.529,
+          "execution_ms": 303.353
+        },
+        {
+          "query": "28_0005",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 570.3981259999864,
+          "planning_ms": 261.697,
+          "execution_ms": 304.709
+        },
+        {
+          "query": "28_0005",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 570.3981259999864,
+          "planning_ms": 261.697,
+          "execution_ms": 304.709
+        },
+        {
+          "query": "28_0005",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 265.63162499996906,
+          "planning_ms": 21.419,
+          "execution_ms": 243.666
+        },
+        {
+          "query": "28_0005",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 255.76283300000568,
+          "planning_ms": 21.934,
+          "execution_ms": 233.293
+        },
+        {
+          "query": "28_0005",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 568.2317090000311,
+          "planning_ms": 265.945,
+          "execution_ms": 298.479
+        },
+        {
+          "query": "28_0005",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 568.2317090000311,
+          "planning_ms": 265.945,
+          "execution_ms": 298.479
+        },
+        {
+          "query": "28_0006",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 236.7060830000014,
+          "planning_ms": 21.839,
+          "execution_ms": 214.197
+        },
+        {
+          "query": "28_0006",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 492.75787499999524,
+          "planning_ms": 250.007,
+          "execution_ms": 239.272
+        },
+        {
+          "query": "28_0006",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 492.75787499999524,
+          "planning_ms": 250.007,
+          "execution_ms": 239.272
+        },
+        {
+          "query": "28_0006",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 508.3891250000079,
+          "planning_ms": 254.902,
+          "execution_ms": 250.189
+        },
+        {
+          "query": "28_0006",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 508.3891250000079,
+          "planning_ms": 254.902,
+          "execution_ms": 250.189
+        },
+        {
+          "query": "28_0006",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 236.34345899995424,
+          "planning_ms": 19.382,
+          "execution_ms": 216.333
+        },
+        {
+          "query": "28_0006",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 239.13475000000517,
+          "planning_ms": 20.027,
+          "execution_ms": 218.534
+        },
+        {
+          "query": "28_0006",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 495.351458000016,
+          "planning_ms": 257.601,
+          "execution_ms": 234.374
+        },
+        {
+          "query": "28_0006",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 495.351458000016,
+          "planning_ms": 257.601,
+          "execution_ms": 234.374
+        },
+        {
+          "query": "28_0007",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 227.01075000003357,
+          "planning_ms": 22.343,
+          "execution_ms": 204.176
+        },
+        {
+          "query": "28_0007",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 451.86733300005244,
+          "planning_ms": 411.94,
+          "execution_ms": 32.727
+        },
+        {
+          "query": "28_0007",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 451.86733300005244,
+          "planning_ms": 411.94,
+          "execution_ms": 32.727
+        },
+        {
+          "query": "28_0007",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 417.8133329999696,
+          "planning_ms": 377.91,
+          "execution_ms": 32.705
+        },
+        {
+          "query": "28_0007",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 417.8133329999696,
+          "planning_ms": 377.91,
+          "execution_ms": 32.705
+        },
+        {
+          "query": "28_0007",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 229.15712499997198,
+          "planning_ms": 19.614,
+          "execution_ms": 209.087
+        },
+        {
+          "query": "28_0007",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 232.40066699997897,
+          "planning_ms": 19.986,
+          "execution_ms": 211.91
+        },
+        {
+          "query": "28_0007",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 416.8654999999717,
+          "planning_ms": 376.793,
+          "execution_ms": 32.734
+        },
+        {
+          "query": "28_0007",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 416.8654999999717,
+          "planning_ms": 376.793,
+          "execution_ms": 32.734
+        },
+        {
+          "query": "28_0008",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 281.3036249999641,
+          "planning_ms": 245.645,
+          "execution_ms": 32.142
+        },
+        {
+          "query": "28_0008",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 281.3036249999641,
+          "planning_ms": 245.645,
+          "execution_ms": 32.142
+        },
+        {
+          "query": "28_0008",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 209.68066599999702,
+          "planning_ms": 19.831,
+          "execution_ms": 189.294
+        },
+        {
+          "query": "28_0008",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 223.98708299999726,
+          "planning_ms": 20.44,
+          "execution_ms": 203.118
+        },
+        {
+          "query": "28_0008",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 291.7894159999719,
+          "planning_ms": 255.694,
+          "execution_ms": 32.633
+        },
+        {
+          "query": "28_0008",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 291.7894159999719,
+          "planning_ms": 255.694,
+          "execution_ms": 32.633
+        },
+        {
+          "query": "28_0008",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 280.52745799999457,
+          "planning_ms": 244.008,
+          "execution_ms": 32.948
+        },
+        {
+          "query": "28_0008",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 280.52745799999457,
+          "planning_ms": 244.008,
+          "execution_ms": 32.948
+        },
+        {
+          "query": "28_0008",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 222.4094169999944,
+          "planning_ms": 20.031,
+          "execution_ms": 201.838
+        },
+        {
+          "query": "28_0009",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 246.2818750000224,
+          "planning_ms": 20.63,
+          "execution_ms": 225.119
+        },
+        {
+          "query": "28_0009",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 572.1988340000053,
+          "planning_ms": 270.15,
+          "execution_ms": 298.185
+        },
+        {
+          "query": "28_0009",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 572.1988340000053,
+          "planning_ms": 270.15,
+          "execution_ms": 298.185
+        },
+        {
+          "query": "28_0009",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 557.9178340000226,
+          "planning_ms": 253.783,
+          "execution_ms": 300.309
+        },
+        {
+          "query": "28_0009",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 557.9178340000226,
+          "planning_ms": 253.783,
+          "execution_ms": 300.309
+        },
+        {
+          "query": "28_0009",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 246.74774999999727,
+          "planning_ms": 21.451,
+          "execution_ms": 224.729
+        },
+        {
+          "query": "28_0009",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 241.6759590000197,
+          "planning_ms": 19.024,
+          "execution_ms": 222.12
+        },
+        {
+          "query": "28_0009",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 569.2198750000443,
+          "planning_ms": 264.959,
+          "execution_ms": 300.225
+        },
+        {
+          "query": "28_0009",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 569.2198750000443,
+          "planning_ms": 264.959,
+          "execution_ms": 300.225
+        },
+        {
+          "query": "28_0010",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 203.55295900003512,
+          "planning_ms": 20.286,
+          "execution_ms": 182.807
+        },
+        {
+          "query": "28_0010",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 291.41116599998895,
+          "planning_ms": 256.253,
+          "execution_ms": 31.677
+        },
+        {
+          "query": "28_0010",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 291.41116599998895,
+          "planning_ms": 256.253,
+          "execution_ms": 31.677
+        },
+        {
+          "query": "28_0010",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 274.2498750000095,
+          "planning_ms": 237.614,
+          "execution_ms": 33.106
+        },
+        {
+          "query": "28_0010",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 274.2498750000095,
+          "planning_ms": 237.614,
+          "execution_ms": 33.106
+        },
+        {
+          "query": "28_0010",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 195.1237079999828,
+          "planning_ms": 18.875,
+          "execution_ms": 175.802
+        },
+        {
+          "query": "28_0010",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 201.3317079999979,
+          "planning_ms": 18.571,
+          "execution_ms": 182.332
+        },
+        {
+          "query": "28_0010",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 297.579791999965,
+          "planning_ms": 262.299,
+          "execution_ms": 31.779
+        },
+        {
+          "query": "28_0010",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 297.579791999965,
+          "planning_ms": 262.299,
+          "execution_ms": 31.779
+        },
+        {
+          "query": "28_0011",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 30.692583000018203,
+          "planning_ms": 21.495,
+          "execution_ms": 8.774
+        },
+        {
+          "query": "28_0011",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 284.46887600000537,
+          "planning_ms": 248.651,
+          "execution_ms": 32.506
+        },
+        {
+          "query": "28_0011",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 284.46887600000537,
+          "planning_ms": 248.651,
+          "execution_ms": 32.506
+        },
+        {
+          "query": "28_0011",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 276.62708299999395,
+          "planning_ms": 241.079,
+          "execution_ms": 32.171
+        },
+        {
+          "query": "28_0011",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 276.62708299999395,
+          "planning_ms": 241.079,
+          "execution_ms": 32.171
+        },
+        {
+          "query": "28_0011",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 29.799708999973973,
+          "planning_ms": 20.386,
+          "execution_ms": 8.902
+        },
+        {
+          "query": "28_0011",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 29.037209000023267,
+          "planning_ms": 19.967,
+          "execution_ms": 8.709
+        },
+        {
+          "query": "28_0011",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 276.50954199998523,
+          "planning_ms": 240.875,
+          "execution_ms": 32.281
+        },
+        {
+          "query": "28_0011",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 276.50954199998523,
+          "planning_ms": 240.875,
+          "execution_ms": 32.281
+        },
+        {
+          "query": "28_0012",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 27.715999999998076,
+          "planning_ms": 19.238,
+          "execution_ms": 8.066
+        },
+        {
+          "query": "28_0012",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 272.44212499999776,
+          "planning_ms": 236.882,
+          "execution_ms": 32.364
+        },
+        {
+          "query": "28_0012",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 272.44212499999776,
+          "planning_ms": 236.882,
+          "execution_ms": 32.364
+        },
+        {
+          "query": "28_0012",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 272.9070419999857,
+          "planning_ms": 236.888,
+          "execution_ms": 32.818
+        },
+        {
+          "query": "28_0012",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 272.9070419999857,
+          "planning_ms": 236.888,
+          "execution_ms": 32.818
+        },
+        {
+          "query": "28_0012",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 29.398791999994955,
+          "planning_ms": 20.318,
+          "execution_ms": 8.619
+        },
+        {
+          "query": "28_0012",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 28.779374999999163,
+          "planning_ms": 19.757,
+          "execution_ms": 8.643
+        },
+        {
+          "query": "28_0012",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 272.6987080000072,
+          "planning_ms": 234.425,
+          "execution_ms": 34.982
+        },
+        {
+          "query": "28_0012",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 272.6987080000072,
+          "planning_ms": 234.425,
+          "execution_ms": 34.982
+        },
+        {
+          "query": "28_0013",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 493.6305000000516,
+          "planning_ms": 236.472,
+          "execution_ms": 253.411
+        },
+        {
+          "query": "28_0013",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 493.6305000000516,
+          "planning_ms": 236.472,
+          "execution_ms": 253.411
+        },
+        {
+          "query": "28_0013",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 30.27274999999463,
+          "planning_ms": 20.47,
+          "execution_ms": 9.312
+        },
+        {
+          "query": "28_0013",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 29.41504199998235,
+          "planning_ms": 19.013,
+          "execution_ms": 9.996
+        },
+        {
+          "query": "28_0013",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 525.4110420000302,
+          "planning_ms": 259.259,
+          "execution_ms": 262.808
+        },
+        {
+          "query": "28_0013",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 525.4110420000302,
+          "planning_ms": 259.259,
+          "execution_ms": 262.808
+        },
+        {
+          "query": "28_0013",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 509.7995410000067,
+          "planning_ms": 237.306,
+          "execution_ms": 269.025
+        },
+        {
+          "query": "28_0013",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 509.7995410000067,
+          "planning_ms": 237.306,
+          "execution_ms": 269.025
+        },
+        {
+          "query": "28_0013",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 28.96716700001889,
+          "planning_ms": 18.796,
+          "execution_ms": 9.735
+        },
+        {
+          "query": "28_0014",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 511.789374999978,
+          "planning_ms": 243.816,
+          "execution_ms": 264.818
+        },
+        {
+          "query": "28_0014",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 511.789374999978,
+          "planning_ms": 243.816,
+          "execution_ms": 264.818
+        },
+        {
+          "query": "28_0014",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 176.74345899996524,
+          "planning_ms": 19.695,
+          "execution_ms": 156.489
+        },
+        {
+          "query": "28_0014",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 189.52833299999838,
+          "planning_ms": 20.321,
+          "execution_ms": 168.747
+        },
+        {
+          "query": "28_0014",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 521.9995829999675,
+          "planning_ms": 265.884,
+          "execution_ms": 252.868
+        },
+        {
+          "query": "28_0014",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 521.9995829999675,
+          "planning_ms": 265.884,
+          "execution_ms": 252.868
+        },
+        {
+          "query": "28_0014",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 509.8188329999971,
+          "planning_ms": 253.381,
+          "execution_ms": 253.115
+        },
+        {
+          "query": "28_0014",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 509.8188329999971,
+          "planning_ms": 253.381,
+          "execution_ms": 253.115
+        },
+        {
+          "query": "28_0014",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 190.1489999999626,
+          "planning_ms": 20.748,
+          "execution_ms": 168.826
+        },
+        {
+          "query": "28_0015",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 181.71608399995876,
+          "planning_ms": 19.628,
+          "execution_ms": 161.494
+        },
+        {
+          "query": "28_0015",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 295.3363329999661,
+          "planning_ms": 260.941,
+          "execution_ms": 31.303
+        },
+        {
+          "query": "28_0015",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 295.3363329999661,
+          "planning_ms": 260.941,
+          "execution_ms": 31.303
+        },
+        {
+          "query": "28_0015",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 283.2855839999979,
+          "planning_ms": 248.189,
+          "execution_ms": 31.92
+        },
+        {
+          "query": "28_0015",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 283.2855839999979,
+          "planning_ms": 248.189,
+          "execution_ms": 31.92
+        },
+        {
+          "query": "28_0015",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 174.35849999998254,
+          "planning_ms": 18.778,
+          "execution_ms": 154.968
+        },
+        {
+          "query": "28_0015",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 177.50870899999427,
+          "planning_ms": 18.903,
+          "execution_ms": 157.949
+        },
+        {
+          "query": "28_0015",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 304.6101250000106,
+          "planning_ms": 268.212,
+          "execution_ms": 33.201
+        },
+        {
+          "query": "28_0015",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 304.6101250000106,
+          "planning_ms": 268.212,
+          "execution_ms": 33.201
+        },
+        {
+          "query": "28_0016",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 282.623166999997,
+          "planning_ms": 246.247,
+          "execution_ms": 33.25
+        },
+        {
+          "query": "28_0016",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 282.623166999997,
+          "planning_ms": 246.247,
+          "execution_ms": 33.25
+        },
+        {
+          "query": "28_0016",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 215.30583300000217,
+          "planning_ms": 19.373,
+          "execution_ms": 195.299
+        },
+        {
+          "query": "28_0016",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 218.58091699999704,
+          "planning_ms": 19.06,
+          "execution_ms": 198.904
+        },
+        {
+          "query": "28_0016",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 300.0755000000481,
+          "planning_ms": 264.663,
+          "execution_ms": 32.295
+        },
+        {
+          "query": "28_0016",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 300.0755000000481,
+          "planning_ms": 264.663,
+          "execution_ms": 32.295
+        },
+        {
+          "query": "28_0016",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 280.10270800001535,
+          "planning_ms": 244.997,
+          "execution_ms": 31.889
+        },
+        {
+          "query": "28_0016",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 280.10270800001535,
+          "planning_ms": 244.997,
+          "execution_ms": 31.889
+        },
+        {
+          "query": "28_0016",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 224.28408400003264,
+          "planning_ms": 20.03,
+          "execution_ms": 203.653
+        },
+        {
+          "query": "28_0017",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 257.09758300001795,
+          "planning_ms": 18.951,
+          "execution_ms": 237.577
+        },
+        {
+          "query": "28_0017",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 466.54175000003306,
+          "planning_ms": 425.093,
+          "execution_ms": 34.612
+        },
+        {
+          "query": "28_0017",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 466.54175000003306,
+          "planning_ms": 425.093,
+          "execution_ms": 34.612
+        },
+        {
+          "query": "28_0017",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 421.4071670000408,
+          "planning_ms": 382.516,
+          "execution_ms": 32.031
+        },
+        {
+          "query": "28_0017",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 421.4071670000408,
+          "planning_ms": 382.516,
+          "execution_ms": 32.031
+        },
+        {
+          "query": "28_0017",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 216.52537599999278,
+          "planning_ms": 20.772,
+          "execution_ms": 195.131
+        },
+        {
+          "query": "28_0017",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 253.46712499998603,
+          "planning_ms": 20.367,
+          "execution_ms": 232.46
+        },
+        {
+          "query": "28_0017",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 455.0442500000145,
+          "planning_ms": 416.713,
+          "execution_ms": 31.46
+        },
+        {
+          "query": "28_0017",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 455.0442500000145,
+          "planning_ms": 416.713,
+          "execution_ms": 31.46
+        },
+        {
+          "query": "28_0018",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 279.82720799997196,
+          "planning_ms": 243.999,
+          "execution_ms": 32.091
+        },
+        {
+          "query": "28_0018",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 279.82720799997196,
+          "planning_ms": 243.999,
+          "execution_ms": 32.091
+        },
+        {
+          "query": "28_0018",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 187.3288749999915,
+          "planning_ms": 20.713,
+          "execution_ms": 166.164
+        },
+        {
+          "query": "28_0018",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 195.98695900003804,
+          "planning_ms": 20.506,
+          "execution_ms": 174.853
+        },
+        {
+          "query": "28_0018",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 308.2615840000358,
+          "planning_ms": 273.541,
+          "execution_ms": 30.877
+        },
+        {
+          "query": "28_0018",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 308.2615840000358,
+          "planning_ms": 273.541,
+          "execution_ms": 30.877
+        },
+        {
+          "query": "28_0018",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 288.3474170000113,
+          "planning_ms": 252.617,
+          "execution_ms": 31.71
+        },
+        {
+          "query": "28_0018",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 288.3474170000113,
+          "planning_ms": 252.617,
+          "execution_ms": 31.71
+        },
+        {
+          "query": "28_0018",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 200.89908400001377,
+          "planning_ms": 19.433,
+          "execution_ms": 181.018
+        },
+        {
+          "query": "28_0019",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 276.74595899998167,
+          "planning_ms": 239.158,
+          "execution_ms": 34.04
+        },
+        {
+          "query": "28_0019",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 276.74595899998167,
+          "planning_ms": 239.158,
+          "execution_ms": 34.04
+        },
+        {
+          "query": "28_0019",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 230.46670799999447,
+          "planning_ms": 17.973,
+          "execution_ms": 212.015
+        },
+        {
+          "query": "28_0019",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 218.59383399998933,
+          "planning_ms": 20.22,
+          "execution_ms": 197.947
+        },
+        {
+          "query": "28_0019",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 298.3542499999885,
+          "planning_ms": 263.276,
+          "execution_ms": 31.686
+        },
+        {
+          "query": "28_0019",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 298.3542499999885,
+          "planning_ms": 263.276,
+          "execution_ms": 31.686
+        },
+        {
+          "query": "28_0019",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 283.84862600000815,
+          "planning_ms": 248.764,
+          "execution_ms": 31.567
+        },
+        {
+          "query": "28_0019",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 283.84862600000815,
+          "planning_ms": 248.764,
+          "execution_ms": 31.567
+        },
+        {
+          "query": "28_0019",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 217.0305420000318,
+          "planning_ms": 19.142,
+          "execution_ms": 197.401
+        },
+        {
+          "query": "28_0020",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 276.07295900003237,
+          "planning_ms": 240.971,
+          "execution_ms": 31.976
+        },
+        {
+          "query": "28_0020",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 276.07295900003237,
+          "planning_ms": 240.971,
+          "execution_ms": 31.976
+        },
+        {
+          "query": "28_0020",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 220.25220899996611,
+          "planning_ms": 19.983,
+          "execution_ms": 199.82
+        },
+        {
+          "query": "28_0020",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 216.84720899997956,
+          "planning_ms": 19.364,
+          "execution_ms": 197.057
+        },
+        {
+          "query": "28_0020",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 295.37549999997736,
+          "planning_ms": 260.171,
+          "execution_ms": 31.938
+        },
+        {
+          "query": "28_0020",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 295.37549999997736,
+          "planning_ms": 260.171,
+          "execution_ms": 31.938
+        },
+        {
+          "query": "28_0020",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 274.84141700000464,
+          "planning_ms": 239.754,
+          "execution_ms": 31.675
+        },
+        {
+          "query": "28_0020",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 274.84141700000464,
+          "planning_ms": 239.754,
+          "execution_ms": 31.675
+        },
+        {
+          "query": "28_0020",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 210.92983399995546,
+          "planning_ms": 19.356,
+          "execution_ms": 191.053
+        },
+        {
+          "query": "28_0021",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 189.09104199997273,
+          "planning_ms": 20.888,
+          "execution_ms": 167.757
+        },
+        {
+          "query": "28_0021",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 300.42054199998347,
+          "planning_ms": 265.805,
+          "execution_ms": 31.11
+        },
+        {
+          "query": "28_0021",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 300.42054199998347,
+          "planning_ms": 265.805,
+          "execution_ms": 31.11
+        },
+        {
+          "query": "28_0021",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 283.5551659999851,
+          "planning_ms": 247.226,
+          "execution_ms": 32.868
+        },
+        {
+          "query": "28_0021",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 283.5551659999851,
+          "planning_ms": 247.226,
+          "execution_ms": 32.868
+        },
+        {
+          "query": "28_0021",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 171.2280830000168,
+          "planning_ms": 19.694,
+          "execution_ms": 151.097
+        },
+        {
+          "query": "28_0021",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 188.42495899997402,
+          "planning_ms": 19.689,
+          "execution_ms": 168.282
+        },
+        {
+          "query": "28_0021",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 286.48637500003815,
+          "planning_ms": 251.953,
+          "execution_ms": 31.109
+        },
+        {
+          "query": "28_0021",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 286.48637500003815,
+          "planning_ms": 251.953,
+          "execution_ms": 31.109
+        },
+        {
+          "query": "28_0022",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 443.6791669999707,
+          "planning_ms": 239.919,
+          "execution_ms": 200.481
+        },
+        {
+          "query": "28_0022",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 443.6791669999707,
+          "planning_ms": 239.919,
+          "execution_ms": 200.481
+        },
+        {
+          "query": "28_0022",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 198.63812499994538,
+          "planning_ms": 20.336,
+          "execution_ms": 177.865
+        },
+        {
+          "query": "28_0022",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 197.93179200001987,
+          "planning_ms": 18.817,
+          "execution_ms": 178.594
+        },
+        {
+          "query": "28_0022",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 460.90220799999315,
+          "planning_ms": 257.661,
+          "execution_ms": 200.058
+        },
+        {
+          "query": "28_0022",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 460.90220799999315,
+          "planning_ms": 257.661,
+          "execution_ms": 200.058
+        },
+        {
+          "query": "28_0022",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 450.2622919999908,
+          "planning_ms": 240.576,
+          "execution_ms": 206.33
+        },
+        {
+          "query": "28_0022",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 450.2622919999908,
+          "planning_ms": 240.576,
+          "execution_ms": 206.33
+        },
+        {
+          "query": "28_0022",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 200.61483300003147,
+          "planning_ms": 20.276,
+          "execution_ms": 179.879
+        },
+        {
+          "query": "28_0023",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 296.27795800001877,
+          "planning_ms": 260.199,
+          "execution_ms": 32.113
+        },
+        {
+          "query": "28_0023",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 296.27795800001877,
+          "planning_ms": 260.199,
+          "execution_ms": 32.113
+        },
+        {
+          "query": "28_0023",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 29.20908400000144,
+          "planning_ms": 19.43,
+          "execution_ms": 9.263
+        },
+        {
+          "query": "28_0023",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 28.86741700001494,
+          "planning_ms": 19.651,
+          "execution_ms": 8.841
+        },
+        {
+          "query": "28_0023",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 299.21691700002384,
+          "planning_ms": 262.619,
+          "execution_ms": 32.723
+        },
+        {
+          "query": "28_0023",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 299.21691700002384,
+          "planning_ms": 262.619,
+          "execution_ms": 32.723
+        },
+        {
+          "query": "28_0023",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 287.12174999998297,
+          "planning_ms": 250.391,
+          "execution_ms": 32.668
+        },
+        {
+          "query": "28_0023",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 287.12174999998297,
+          "planning_ms": 250.391,
+          "execution_ms": 32.668
+        },
+        {
+          "query": "28_0023",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 31.335291000004872,
+          "planning_ms": 19.906,
+          "execution_ms": 10.874
+        },
+        {
+          "query": "28_0024",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 216.5396659999601,
+          "planning_ms": 18.937,
+          "execution_ms": 197.19
+        },
+        {
+          "query": "28_0024",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 282.62020900001517,
+          "planning_ms": 246.468,
+          "execution_ms": 32.826
+        },
+        {
+          "query": "28_0024",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 282.62020900001517,
+          "planning_ms": 246.468,
+          "execution_ms": 32.826
+        },
+        {
+          "query": "28_0024",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 284.94433299999855,
+          "planning_ms": 246.521,
+          "execution_ms": 34.997
+        },
+        {
+          "query": "28_0024",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 284.94433299999855,
+          "planning_ms": 246.521,
+          "execution_ms": 34.997
+        },
+        {
+          "query": "28_0024",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 214.12008400000104,
+          "planning_ms": 20.967,
+          "execution_ms": 192.69
+        },
+        {
+          "query": "28_0024",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 215.8416670000065,
+          "planning_ms": 19.962,
+          "execution_ms": 195.447
+        },
+        {
+          "query": "28_0024",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 303.4058750000099,
+          "planning_ms": 267.839,
+          "execution_ms": 32.182
+        },
+        {
+          "query": "28_0024",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 303.4058750000099,
+          "planning_ms": 267.839,
+          "execution_ms": 32.182
+        },
+        {
+          "query": "28_0025",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 495.15704200001665,
+          "planning_ms": 248.239,
+          "execution_ms": 243.391
+        },
+        {
+          "query": "28_0025",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 495.15704200001665,
+          "planning_ms": 248.239,
+          "execution_ms": 243.391
+        },
+        {
+          "query": "28_0025",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 29.634749999956966,
+          "planning_ms": 19.764,
+          "execution_ms": 9.427
+        },
+        {
+          "query": "28_0025",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 28.8857920000396,
+          "planning_ms": 19.032,
+          "execution_ms": 9.494
+        },
+        {
+          "query": "28_0025",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 512.8158749999443,
+          "planning_ms": 250.217,
+          "execution_ms": 259.15
+        },
+        {
+          "query": "28_0025",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 512.8158749999443,
+          "planning_ms": 250.217,
+          "execution_ms": 259.15
+        },
+        {
+          "query": "28_0025",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 533.3155000000147,
+          "planning_ms": 255.201,
+          "execution_ms": 274.656
+        },
+        {
+          "query": "28_0025",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 533.3155000000147,
+          "planning_ms": 255.201,
+          "execution_ms": 274.656
+        },
+        {
+          "query": "28_0025",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 31.30824999999504,
+          "planning_ms": 20.198,
+          "execution_ms": 10.67
+        },
+        {
+          "query": "28_0026",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 287.83516700002565,
+          "planning_ms": 252.371,
+          "execution_ms": 32.159
+        },
+        {
+          "query": "28_0026",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 287.83516700002565,
+          "planning_ms": 252.371,
+          "execution_ms": 32.159
+        },
+        {
+          "query": "28_0026",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 334.7140839999838,
+          "planning_ms": 19.706,
+          "execution_ms": 314.544
+        },
+        {
+          "query": "28_0026",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 348.35766599996987,
+          "planning_ms": 20.028,
+          "execution_ms": 327.771
+        },
+        {
+          "query": "28_0026",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 295.1992910000172,
+          "planning_ms": 258.67,
+          "execution_ms": 33.2
+        },
+        {
+          "query": "28_0026",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 295.1992910000172,
+          "planning_ms": 258.67,
+          "execution_ms": 33.2
+        },
+        {
+          "query": "28_0026",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 280.5899589999967,
+          "planning_ms": 244.261,
+          "execution_ms": 32.919
+        },
+        {
+          "query": "28_0026",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 280.5899589999967,
+          "planning_ms": 244.261,
+          "execution_ms": 32.919
+        },
+        {
+          "query": "28_0026",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 318.334458000038,
+          "planning_ms": 18.371,
+          "execution_ms": 299.49
+        },
+        {
+          "query": "28_0027",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 438.92645800002583,
+          "planning_ms": 399.37,
+          "execution_ms": 33.236
+        },
+        {
+          "query": "28_0027",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 438.92645800002583,
+          "planning_ms": 399.37,
+          "execution_ms": 33.236
+        },
+        {
+          "query": "28_0027",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 176.5863749999994,
+          "planning_ms": 19.974,
+          "execution_ms": 156.089
+        },
+        {
+          "query": "28_0027",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 176.29295799997635,
+          "planning_ms": 19.852,
+          "execution_ms": 155.995
+        },
+        {
+          "query": "28_0027",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 450.1369170000089,
+          "planning_ms": 412.402,
+          "execution_ms": 31.295
+        },
+        {
+          "query": "28_0027",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 450.1369170000089,
+          "planning_ms": 412.402,
+          "execution_ms": 31.295
+        },
+        {
+          "query": "28_0027",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 411.156917000028,
+          "planning_ms": 371.673,
+          "execution_ms": 32.972
+        },
+        {
+          "query": "28_0027",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 411.156917000028,
+          "planning_ms": 371.673,
+          "execution_ms": 32.972
+        },
+        {
+          "query": "28_0027",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 178.25258300001678,
+          "planning_ms": 20.151,
+          "execution_ms": 157.501
+        },
+        {
+          "query": "28_0028",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 472.04287499999964,
+          "planning_ms": 257.22,
+          "execution_ms": 211.294
+        },
+        {
+          "query": "28_0028",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 472.04287499999964,
+          "planning_ms": 257.22,
+          "execution_ms": 211.294
+        },
+        {
+          "query": "28_0028",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 30.4515000000265,
+          "planning_ms": 20.477,
+          "execution_ms": 9.567
+        },
+        {
+          "query": "28_0028",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 28.91287500000317,
+          "planning_ms": 19.231,
+          "execution_ms": 9.295
+        },
+        {
+          "query": "28_0028",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 453.79612499999666,
+          "planning_ms": 244.277,
+          "execution_ms": 205.982
+        },
+        {
+          "query": "28_0028",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 453.79612499999666,
+          "planning_ms": 244.277,
+          "execution_ms": 205.982
+        },
+        {
+          "query": "28_0028",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 468.86566699998866,
+          "planning_ms": 264.456,
+          "execution_ms": 200.748
+        },
+        {
+          "query": "28_0028",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 468.86566699998866,
+          "planning_ms": 264.456,
+          "execution_ms": 200.748
+        },
+        {
+          "query": "28_0028",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 29.155333999995037,
+          "planning_ms": 19.366,
+          "execution_ms": 9.36
+        },
+        {
+          "query": "28_0029",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 234.65658399999256,
+          "planning_ms": 18.631,
+          "execution_ms": 215.614
+        },
+        {
+          "query": "28_0029",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 293.70383299999503,
+          "planning_ms": 258.045,
+          "execution_ms": 32.123
+        },
+        {
+          "query": "28_0029",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 0,
+          "status": "ok",
+          "wall_ms": 293.70383299999503,
+          "planning_ms": 258.045,
+          "execution_ms": 32.123
+        },
+        {
+          "query": "28_0029",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 276.1680419999948,
+          "planning_ms": 240.771,
+          "execution_ms": 31.987
+        },
+        {
+          "query": "28_0029",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 276.1680419999948,
+          "planning_ms": 240.771,
+          "execution_ms": 31.987
+        },
+        {
+          "query": "28_0029",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 1,
+          "status": "ok",
+          "wall_ms": 277.4592920000032,
+          "planning_ms": 20.389,
+          "execution_ms": 256.584
+        },
+        {
+          "query": "28_0029",
+          "policy": "postgres_default",
+          "hint": null,
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 231.999916999996,
+          "planning_ms": 19.546,
+          "execution_ms": 211.988
+        },
+        {
+          "query": "28_0029",
+          "policy": "mean_fixed",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 299.2357919999904,
+          "planning_ms": 259.792,
+          "execution_ms": 35.079
+        },
+        {
+          "query": "28_0029",
+          "policy": "penalty_guarded",
+          "hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "repeat": 2,
+          "status": "ok",
+          "wall_ms": 299.2357919999904,
+          "planning_ms": 259.792,
+          "execution_ms": 35.079
+        }
+      ],
+      "per_query_medians": {
+        "postgres_default": {
+          "28_0000": {
+            "wall_ms": 29.509708999967188,
+            "planning_ms": 20.498,
+            "execution_ms": 8.754
+          },
+          "28_0001": {
+            "wall_ms": 216.4912920000006,
+            "planning_ms": 19.348,
+            "execution_ms": 196.678
+          },
+          "28_0002": {
+            "wall_ms": 28.315415999998095,
+            "planning_ms": 19.423,
+            "execution_ms": 8.297
+          },
+          "28_0003": {
+            "wall_ms": 197.92799999999033,
+            "planning_ms": 19.666,
+            "execution_ms": 177.851
+          },
+          "28_0004": {
+            "wall_ms": 30.657707999978356,
+            "planning_ms": 20.716,
+            "execution_ms": 9.135
+          },
+          "28_0005": {
+            "wall_ms": 257.3535409999863,
+            "planning_ms": 21.419,
+            "execution_ms": 237.226
+          },
+          "28_0006": {
+            "wall_ms": 236.7060830000014,
+            "planning_ms": 20.027,
+            "execution_ms": 216.333
+          },
+          "28_0007": {
+            "wall_ms": 229.15712499997198,
+            "planning_ms": 19.986,
+            "execution_ms": 209.087
+          },
+          "28_0008": {
+            "wall_ms": 222.4094169999944,
+            "planning_ms": 20.031,
+            "execution_ms": 201.838
+          },
+          "28_0009": {
+            "wall_ms": 246.2818750000224,
+            "planning_ms": 20.63,
+            "execution_ms": 224.729
+          },
+          "28_0010": {
+            "wall_ms": 201.3317079999979,
+            "planning_ms": 18.875,
+            "execution_ms": 182.332
+          },
+          "28_0011": {
+            "wall_ms": 29.799708999973973,
+            "planning_ms": 20.386,
+            "execution_ms": 8.774
+          },
+          "28_0012": {
+            "wall_ms": 28.779374999999163,
+            "planning_ms": 19.757,
+            "execution_ms": 8.619
+          },
+          "28_0013": {
+            "wall_ms": 29.41504199998235,
+            "planning_ms": 19.013,
+            "execution_ms": 9.735
+          },
+          "28_0014": {
+            "wall_ms": 189.52833299999838,
+            "planning_ms": 20.321,
+            "execution_ms": 168.747
+          },
+          "28_0015": {
+            "wall_ms": 177.50870899999427,
+            "planning_ms": 18.903,
+            "execution_ms": 157.949
+          },
+          "28_0016": {
+            "wall_ms": 218.58091699999704,
+            "planning_ms": 19.373,
+            "execution_ms": 198.904
+          },
+          "28_0017": {
+            "wall_ms": 253.46712499998603,
+            "planning_ms": 20.367,
+            "execution_ms": 232.46
+          },
+          "28_0018": {
+            "wall_ms": 195.98695900003804,
+            "planning_ms": 20.506,
+            "execution_ms": 174.853
+          },
+          "28_0019": {
+            "wall_ms": 218.59383399998933,
+            "planning_ms": 19.142,
+            "execution_ms": 197.947
+          },
+          "28_0020": {
+            "wall_ms": 216.84720899997956,
+            "planning_ms": 19.364,
+            "execution_ms": 197.057
+          },
+          "28_0021": {
+            "wall_ms": 188.42495899997402,
+            "planning_ms": 19.694,
+            "execution_ms": 167.757
+          },
+          "28_0022": {
+            "wall_ms": 198.63812499994538,
+            "planning_ms": 20.276,
+            "execution_ms": 178.594
+          },
+          "28_0023": {
+            "wall_ms": 29.20908400000144,
+            "planning_ms": 19.651,
+            "execution_ms": 9.263
+          },
+          "28_0024": {
+            "wall_ms": 215.8416670000065,
+            "planning_ms": 19.962,
+            "execution_ms": 195.447
+          },
+          "28_0025": {
+            "wall_ms": 29.634749999956966,
+            "planning_ms": 19.764,
+            "execution_ms": 9.494
+          },
+          "28_0026": {
+            "wall_ms": 334.7140839999838,
+            "planning_ms": 19.706,
+            "execution_ms": 314.544
+          },
+          "28_0027": {
+            "wall_ms": 176.5863749999994,
+            "planning_ms": 19.974,
+            "execution_ms": 156.089
+          },
+          "28_0028": {
+            "wall_ms": 29.155333999995037,
+            "planning_ms": 19.366,
+            "execution_ms": 9.36
+          },
+          "28_0029": {
+            "wall_ms": 234.65658399999256,
+            "planning_ms": 19.546,
+            "execution_ms": 215.614
+          }
+        },
+        "mean_fixed": {
+          "28_0000": {
+            "wall_ms": 281.36941599996135,
+            "planning_ms": 246.165,
+            "execution_ms": 31.635
+          },
+          "28_0001": {
+            "wall_ms": 288.6267910000129,
+            "planning_ms": 252.855,
+            "execution_ms": 33.342
+          },
+          "28_0002": {
+            "wall_ms": 461.96537499997703,
+            "planning_ms": 250.848,
+            "execution_ms": 207.704
+          },
+          "28_0003": {
+            "wall_ms": 282.3034590000475,
+            "planning_ms": 246.373,
+            "execution_ms": 32.776
+          },
+          "28_0004": {
+            "wall_ms": 286.2012090000121,
+            "planning_ms": 248.703,
+            "execution_ms": 31.985
+          },
+          "28_0005": {
+            "wall_ms": 570.3981259999864,
+            "planning_ms": 264.529,
+            "execution_ms": 303.353
+          },
+          "28_0006": {
+            "wall_ms": 495.351458000016,
+            "planning_ms": 254.902,
+            "execution_ms": 239.272
+          },
+          "28_0007": {
+            "wall_ms": 417.8133329999696,
+            "planning_ms": 377.91,
+            "execution_ms": 32.727
+          },
+          "28_0008": {
+            "wall_ms": 281.3036249999641,
+            "planning_ms": 245.645,
+            "execution_ms": 32.633
+          },
+          "28_0009": {
+            "wall_ms": 569.2198750000443,
+            "planning_ms": 264.959,
+            "execution_ms": 300.225
+          },
+          "28_0010": {
+            "wall_ms": 291.41116599998895,
+            "planning_ms": 256.253,
+            "execution_ms": 31.779
+          },
+          "28_0011": {
+            "wall_ms": 276.62708299999395,
+            "planning_ms": 241.079,
+            "execution_ms": 32.281
+          },
+          "28_0012": {
+            "wall_ms": 272.6987080000072,
+            "planning_ms": 236.882,
+            "execution_ms": 32.818
+          },
+          "28_0013": {
+            "wall_ms": 509.7995410000067,
+            "planning_ms": 237.306,
+            "execution_ms": 262.808
+          },
+          "28_0014": {
+            "wall_ms": 511.789374999978,
+            "planning_ms": 253.381,
+            "execution_ms": 253.115
+          },
+          "28_0015": {
+            "wall_ms": 295.3363329999661,
+            "planning_ms": 260.941,
+            "execution_ms": 31.92
+          },
+          "28_0016": {
+            "wall_ms": 282.623166999997,
+            "planning_ms": 246.247,
+            "execution_ms": 32.295
+          },
+          "28_0017": {
+            "wall_ms": 455.0442500000145,
+            "planning_ms": 416.713,
+            "execution_ms": 32.031
+          },
+          "28_0018": {
+            "wall_ms": 288.3474170000113,
+            "planning_ms": 252.617,
+            "execution_ms": 31.71
+          },
+          "28_0019": {
+            "wall_ms": 283.84862600000815,
+            "planning_ms": 248.764,
+            "execution_ms": 31.686
+          },
+          "28_0020": {
+            "wall_ms": 276.07295900003237,
+            "planning_ms": 240.971,
+            "execution_ms": 31.938
+          },
+          "28_0021": {
+            "wall_ms": 286.48637500003815,
+            "planning_ms": 251.953,
+            "execution_ms": 31.11
+          },
+          "28_0022": {
+            "wall_ms": 450.2622919999908,
+            "planning_ms": 240.576,
+            "execution_ms": 200.481
+          },
+          "28_0023": {
+            "wall_ms": 296.27795800001877,
+            "planning_ms": 260.199,
+            "execution_ms": 32.668
+          },
+          "28_0024": {
+            "wall_ms": 284.94433299999855,
+            "planning_ms": 246.521,
+            "execution_ms": 32.826
+          },
+          "28_0025": {
+            "wall_ms": 512.8158749999443,
+            "planning_ms": 250.217,
+            "execution_ms": 259.15
+          },
+          "28_0026": {
+            "wall_ms": 287.83516700002565,
+            "planning_ms": 252.371,
+            "execution_ms": 32.919
+          },
+          "28_0027": {
+            "wall_ms": 438.92645800002583,
+            "planning_ms": 399.37,
+            "execution_ms": 32.972
+          },
+          "28_0028": {
+            "wall_ms": 468.86566699998866,
+            "planning_ms": 257.22,
+            "execution_ms": 205.982
+          },
+          "28_0029": {
+            "wall_ms": 293.70383299999503,
+            "planning_ms": 258.045,
+            "execution_ms": 32.123
+          }
+        },
+        "penalty_guarded": {
+          "28_0000": {
+            "wall_ms": 281.36941599996135,
+            "planning_ms": 246.165,
+            "execution_ms": 31.635
+          },
+          "28_0001": {
+            "wall_ms": 288.6267910000129,
+            "planning_ms": 252.855,
+            "execution_ms": 33.342
+          },
+          "28_0002": {
+            "wall_ms": 461.96537499997703,
+            "planning_ms": 250.848,
+            "execution_ms": 207.704
+          },
+          "28_0003": {
+            "wall_ms": 282.3034590000475,
+            "planning_ms": 246.373,
+            "execution_ms": 32.776
+          },
+          "28_0004": {
+            "wall_ms": 286.2012090000121,
+            "planning_ms": 248.703,
+            "execution_ms": 31.985
+          },
+          "28_0005": {
+            "wall_ms": 570.3981259999864,
+            "planning_ms": 264.529,
+            "execution_ms": 303.353
+          },
+          "28_0006": {
+            "wall_ms": 495.351458000016,
+            "planning_ms": 254.902,
+            "execution_ms": 239.272
+          },
+          "28_0007": {
+            "wall_ms": 417.8133329999696,
+            "planning_ms": 377.91,
+            "execution_ms": 32.727
+          },
+          "28_0008": {
+            "wall_ms": 281.3036249999641,
+            "planning_ms": 245.645,
+            "execution_ms": 32.633
+          },
+          "28_0009": {
+            "wall_ms": 569.2198750000443,
+            "planning_ms": 264.959,
+            "execution_ms": 300.225
+          },
+          "28_0010": {
+            "wall_ms": 291.41116599998895,
+            "planning_ms": 256.253,
+            "execution_ms": 31.779
+          },
+          "28_0011": {
+            "wall_ms": 276.62708299999395,
+            "planning_ms": 241.079,
+            "execution_ms": 32.281
+          },
+          "28_0012": {
+            "wall_ms": 272.6987080000072,
+            "planning_ms": 236.882,
+            "execution_ms": 32.818
+          },
+          "28_0013": {
+            "wall_ms": 509.7995410000067,
+            "planning_ms": 237.306,
+            "execution_ms": 262.808
+          },
+          "28_0014": {
+            "wall_ms": 511.789374999978,
+            "planning_ms": 253.381,
+            "execution_ms": 253.115
+          },
+          "28_0015": {
+            "wall_ms": 295.3363329999661,
+            "planning_ms": 260.941,
+            "execution_ms": 31.92
+          },
+          "28_0016": {
+            "wall_ms": 282.623166999997,
+            "planning_ms": 246.247,
+            "execution_ms": 32.295
+          },
+          "28_0017": {
+            "wall_ms": 455.0442500000145,
+            "planning_ms": 416.713,
+            "execution_ms": 32.031
+          },
+          "28_0018": {
+            "wall_ms": 288.3474170000113,
+            "planning_ms": 252.617,
+            "execution_ms": 31.71
+          },
+          "28_0019": {
+            "wall_ms": 283.84862600000815,
+            "planning_ms": 248.764,
+            "execution_ms": 31.686
+          },
+          "28_0020": {
+            "wall_ms": 276.07295900003237,
+            "planning_ms": 240.971,
+            "execution_ms": 31.938
+          },
+          "28_0021": {
+            "wall_ms": 286.48637500003815,
+            "planning_ms": 251.953,
+            "execution_ms": 31.11
+          },
+          "28_0022": {
+            "wall_ms": 450.2622919999908,
+            "planning_ms": 240.576,
+            "execution_ms": 200.481
+          },
+          "28_0023": {
+            "wall_ms": 296.27795800001877,
+            "planning_ms": 260.199,
+            "execution_ms": 32.668
+          },
+          "28_0024": {
+            "wall_ms": 284.94433299999855,
+            "planning_ms": 246.521,
+            "execution_ms": 32.826
+          },
+          "28_0025": {
+            "wall_ms": 512.8158749999443,
+            "planning_ms": 250.217,
+            "execution_ms": 259.15
+          },
+          "28_0026": {
+            "wall_ms": 287.83516700002565,
+            "planning_ms": 252.371,
+            "execution_ms": 32.919
+          },
+          "28_0027": {
+            "wall_ms": 438.92645800002583,
+            "planning_ms": 399.37,
+            "execution_ms": 32.972
+          },
+          "28_0028": {
+            "wall_ms": 468.86566699998866,
+            "planning_ms": 257.22,
+            "execution_ms": 205.982
+          },
+          "28_0029": {
+            "wall_ms": 293.70383299999503,
+            "planning_ms": 258.045,
+            "execution_ms": 32.123
+          }
+        }
+      },
+      "summary": {
+        "postgres_default": {
+          "complete_queries": 30,
+          "expected_queries": 30,
+          "paired_queries": 30,
+          "timeouts": 0,
+          "hint_mismatches": 0,
+          "paired_wall_ms": 4891.510047999704,
+          "paired_postgres_wall_ms": 4891.510047999704,
+          "paired_wall_p95_ms": 255.60465379998618,
+          "paired_planning_ms": 595.69,
+          "paired_execution_ms": 4283.467,
+          "slower_queries_vs_postgres": 0
+        },
+        "mean_fixed": {
+          "complete_queries": 30,
+          "expected_queries": 30,
+          "paired_queries": 30,
+          "timeouts": 0,
+          "hint_mismatches": 0,
+          "paired_wall_ms": 10998.26925000002,
+          "paired_postgres_wall_ms": 4891.510047999704,
+          "paired_wall_p95_ms": 543.8380749999993,
+          "paired_planning_ms": 7960.514999999999,
+          "paired_execution_ms": 2910.264,
+          "slower_queries_vs_postgres": 29
+        },
+        "penalty_guarded": {
+          "complete_queries": 30,
+          "expected_queries": 30,
+          "paired_queries": 30,
+          "timeouts": 0,
+          "hint_mismatches": 0,
+          "paired_wall_ms": 10998.26925000002,
+          "paired_postgres_wall_ms": 4891.510047999704,
+          "paired_wall_p95_ms": 543.8380749999993,
+          "paired_planning_ms": 7960.514999999999,
+          "paired_execution_ms": 2910.264,
+          "slower_queries_vs_postgres": 29
+        }
+      }
+    }
+  ]
+}

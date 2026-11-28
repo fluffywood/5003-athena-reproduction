@@ -1,0 +1,3628 @@
+{
+  "test_count": 983,
+  "test_sql_sha256": "d4bd31916a275d866fc2c63312f750cdb09c190e22c24c2a13daecaf5d0b9ac6",
+  "policy_sha256": "7a2268ea88922f66fa658d78fb66846cef0fbf2de64fc9fc86bea4e4509a9048",
+  "rng_seed": 3407,
+  "measured_pairs_per_query": 1,
+  "timeout_per_request": "120s",
+  "timed_operation": "Plain SELECT, policy routing/rendering, execute and complete result fetch",
+  "timeout_accounting": "Observed time until timeout stays in workload wall totals; no retry",
+  "server": "PostgreSQL 16.1 on aarch64-unknown-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit",
+  "geqo_threshold": 12,
+  "join_collapse_limit": {
+    "explicit_join": 1,
+    "postgres_default": 8
+  },
+  "summary": {
+    "queries": 983,
+    "results_verified": 983,
+    "result_mismatches": 0,
+    "explicit_applied": 983,
+    "fallbacks": {},
+    "timeouts": {
+      "postgres_default": 0,
+      "explicit_join_policy": 0
+    },
+    "total_default_ms": 905324.7240290071,
+    "total_policy_ms": 737467.2032450008,
+    "p95_default_ms": 1949.913254599821,
+    "p95_policy_ms": 1579.532126300137,
+    "p95_paired_ratio": 2.5142110611492683,
+    "faster": 495,
+    "slower": 488,
+    "over_10_percent_slower": 276,
+    "over_20_percent_slower": 178,
+    "over_2x_slower": 73,
+    "worst_relative_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0029",
+        "ratio": 37.8194456959234,
+        "delta_ms": 8219.218669999918,
+        "baseline_ms": 223.23037500018472,
+        "policy_ms": 8442.449045000103
+      },
+      {
+        "query": "22_0026",
+        "ratio": 37.26698150726987,
+        "delta_ms": 8305.865627999992,
+        "baseline_ms": 229.02004199977455,
+        "policy_ms": 8534.885669999767
+      }
+    ],
+    "worst_absolute_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0022",
+        "ratio": 27.124631206545494,
+        "delta_ms": 9160.660712999743,
+        "baseline_ms": 350.65225000016653,
+        "policy_ms": 9511.31296299991
+      },
+      {
+        "query": "22_0010",
+        "ratio": 27.727044171886238,
+        "delta_ms": 8884.761045000232,
+        "baseline_ms": 332.42587499989895,
+        "policy_ms": 9217.186920000131
+      }
+    ]
+  },
+  "excluding_previously_examined_template_28": {
+    "queries": 953,
+    "results_verified": 953,
+    "result_mismatches": 0,
+    "explicit_applied": 953,
+    "fallbacks": {},
+    "timeouts": {
+      "postgres_default": 0,
+      "explicit_join_policy": 0
+    },
+    "total_default_ms": 898303.8160260068,
+    "total_policy_ms": 733196.7354530004,
+    "p95_default_ms": 2037.6914008000297,
+    "p95_policy_ms": 1589.4387340002136,
+    "p95_paired_ratio": 2.521455915453911,
+    "faster": 472,
+    "slower": 481,
+    "over_10_percent_slower": 269,
+    "over_20_percent_slower": 171,
+    "over_2x_slower": 70,
+    "worst_relative_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0029",
+        "ratio": 37.8194456959234,
+        "delta_ms": 8219.218669999918,
+        "baseline_ms": 223.23037500018472,
+        "policy_ms": 8442.449045000103
+      },
+      {
+        "query": "22_0026",
+        "ratio": 37.26698150726987,
+        "delta_ms": 8305.865627999992,
+        "baseline_ms": 229.02004199977455,
+        "policy_ms": 8534.885669999767
+      }
+    ],
+    "worst_absolute_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0022",
+        "ratio": 27.124631206545494,
+        "delta_ms": 9160.660712999743,
+        "baseline_ms": 350.65225000016653,
+        "policy_ms": 9511.31296299991
+      },
+      {
+        "query": "22_0010",
+        "ratio": 27.727044171886238,
+        "delta_ms": 8884.761045000232,
+        "baseline_ms": 332.42587499989895,
+        "policy_ms": 9217.186920000131
+      }
+    ]
+  },
+  "applied_only": {
+    "queries": 983,
+    "results_verified": 983,
+    "result_mismatches": 0,
+    "explicit_applied": 983,
+    "fallbacks": {},
+    "timeouts": {
+      "postgres_default": 0,
+      "explicit_join_policy": 0
+    },
+    "total_default_ms": 905324.7240290071,
+    "total_policy_ms": 737467.2032450008,
+    "p95_default_ms": 1949.913254599821,
+    "p95_policy_ms": 1579.532126300137,
+    "p95_paired_ratio": 2.5142110611492683,
+    "faster": 495,
+    "slower": 488,
+    "over_10_percent_slower": 276,
+    "over_20_percent_slower": 178,
+    "over_2x_slower": 73,
+    "worst_relative_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0029",
+        "ratio": 37.8194456959234,
+        "delta_ms": 8219.218669999918,
+        "baseline_ms": 223.23037500018472,
+        "policy_ms": 8442.449045000103
+      },
+      {
+        "query": "22_0026",
+        "ratio": 37.26698150726987,
+        "delta_ms": 8305.865627999992,
+        "baseline_ms": 229.02004199977455,
+        "policy_ms": 8534.885669999767
+      }
+    ],
+    "worst_absolute_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0022",
+        "ratio": 27.124631206545494,
+        "delta_ms": 9160.660712999743,
+        "baseline_ms": 350.65225000016653,
+        "policy_ms": 9511.31296299991
+      },
+      {
+        "query": "22_0010",
+        "ratio": 27.727044171886238,
+        "delta_ms": 8884.761045000232,
+        "baseline_ms": 332.42587499989895,
+        "policy_ms": 9217.186920000131
+      }
+    ]
+  },
+  "non_null_baseline": {
+    "queries": 924,
+    "results_verified": 924,
+    "result_mismatches": 0,
+    "explicit_applied": 924,
+    "fallbacks": {},
+    "timeouts": {
+      "postgres_default": 0,
+      "explicit_join_policy": 0
+    },
+    "total_default_ms": 889296.166272006,
+    "total_policy_ms": 714309.9697750007,
+    "p95_default_ms": 2101.1836160003195,
+    "p95_policy_ms": 1622.887460800323,
+    "p95_paired_ratio": 2.16360485010985,
+    "faster": 470,
+    "slower": 454,
+    "over_10_percent_slower": 242,
+    "over_20_percent_slower": 144,
+    "over_2x_slower": 52,
+    "worst_relative_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0029",
+        "ratio": 37.8194456959234,
+        "delta_ms": 8219.218669999918,
+        "baseline_ms": 223.23037500018472,
+        "policy_ms": 8442.449045000103
+      },
+      {
+        "query": "22_0026",
+        "ratio": 37.26698150726987,
+        "delta_ms": 8305.865627999992,
+        "baseline_ms": 229.02004199977455,
+        "policy_ms": 8534.885669999767
+      }
+    ],
+    "worst_absolute_regressions": [
+      {
+        "query": "22_0021",
+        "ratio": 48.982939220822885,
+        "delta_ms": 13081.998590000694,
+        "baseline_ms": 272.6385419991857,
+        "policy_ms": 13354.63713199988
+      },
+      {
+        "query": "22_0023",
+        "ratio": 48.25244023015007,
+        "delta_ms": 12371.037338999486,
+        "baseline_ms": 261.8073749999894,
+        "policy_ms": 12632.844713999475
+      },
+      {
+        "query": "22_0024",
+        "ratio": 38.50805518026353,
+        "delta_ms": 11682.068213000093,
+        "baseline_ms": 311.45491699999184,
+        "policy_ms": 11993.523130000085
+      },
+      {
+        "query": "22_0022",
+        "ratio": 27.124631206545494,
+        "delta_ms": 9160.660712999743,
+        "baseline_ms": 350.65225000016653,
+        "policy_ms": 9511.31296299991
+      },
+      {
+        "query": "22_0010",
+        "ratio": 27.727044171886238,
+        "delta_ms": 8884.761045000232,
+        "baseline_ms": 332.42587499989895,
+        "policy_ms": 9217.186920000131
+      }
+    ]
+  },
+  "all_null_baseline": {
+    "queries": 59,
+    "results_verified": 59,
+    "result_mismatches": 0,
+    "explicit_applied": 59,
+    "fallbacks": {},
+    "timeouts": {
+      "postgres_default": 0,
+      "explicit_join_policy": 0
+    },
+    "total_default_ms": 16028.557757000726,
+    "total_policy_ms": 23157.233470000392,
+    "p95_default_ms": 395.22673310025203,
+    "p95_policy_ms": 832.6140043997837,
+    "p95_paired_ratio": 3.1651720261604264,
+    "faster": 25,
+    "slower": 34,
+    "over_10_percent_slower": 34,
+    "over_20_percent_slower": 34,
+    "over_2x_slower": 21,
+    "worst_relative_regressions": [
+      {
+        "query": "23_0012",
+        "ratio": 3.443388348429774,
+        "delta_ms": 613.5753329999716,
+        "baseline_ms": 251.11658300011186,
+        "policy_ms": 864.6919160000834
+      },
+      {
+        "query": "23_0029",
+        "ratio": 3.2534441764507536,
+        "delta_ms": 534.7007089999352,
+        "baseline_ms": 237.28154200034623,
+        "policy_ms": 771.9822510002814
+      },
+      {
+        "query": "23_0014",
+        "ratio": 3.167367217687986,
+        "delta_ms": 567.3024999996414,
+        "baseline_ms": 261.74729200010916,
+        "policy_ms": 829.0497919997506
+      },
+      {
+        "query": "23_0023",
+        "ratio": 3.1649281159906977,
+        "delta_ms": 440.03895900004864,
+        "baseline_ms": 203.25800000000527,
+        "policy_ms": 643.2969590000539
+      },
+      {
+        "query": "23_0004",
+        "ratio": 3.0080731751744967,
+        "delta_ms": 484.92758299971683,
+        "baseline_ms": 241.4890000000014,
+        "policy_ms": 726.4165829997182
+      }
+    ],
+    "worst_absolute_regressions": [
+      {
+        "query": "23_0012",
+        "ratio": 3.443388348429774,
+        "delta_ms": 613.5753329999716,
+        "baseline_ms": 251.11658300011186,
+        "policy_ms": 864.6919160000834
+      },
+      {
+        "query": "23_0001",
+        "ratio": 2.716194155782218,
+        "delta_ms": 572.075875000337,
+        "baseline_ms": 333.3398340000713,
+        "policy_ms": 905.4157090004082
+      },
+      {
+        "query": "23_0014",
+        "ratio": 3.167367217687986,
+        "delta_ms": 567.3024999996414,
+        "baseline_ms": 261.74729200010916,
+        "policy_ms": 829.0497919997506
+      },
+      {
+        "query": "23_0024",
+        "ratio": 2.7587939684140883,
+        "delta_ms": 566.8562920000113,
+        "baseline_ms": 322.2982920001414,
+        "policy_ms": 889.1545840001527
+      },
+      {
+        "query": "23_0029",
+        "ratio": 3.2534441764507536,
+        "delta_ms": 534.7007089999352,
+        "baseline_ms": 237.28154200034623,
+        "policy_ms": 771.9822510002814
+      }
+    ]
+  },
+  "per_template": {
+    "00": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 4225.665417002347,
+      "total_policy_ms": 4048.9372089978133,
+      "p95_default_ms": 262.7241225500938,
+      "p95_policy_ms": 239.7331708001957,
+      "p95_paired_ratio": 1.0944257076776154,
+      "faster": 19,
+      "slower": 11,
+      "over_10_percent_slower": 1,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "00_0004",
+          "ratio": 1.128792470713813,
+          "delta_ms": 21.496541999113106,
+          "baseline_ms": 166.90837500027556,
+          "policy_ms": 188.40491699938866
+        },
+        {
+          "query": "00_0014",
+          "ratio": 1.0974589211093615,
+          "delta_ms": 9.988373999931355,
+          "baseline_ms": 102.4880420000045,
+          "policy_ms": 112.47641599993585
+        },
+        {
+          "query": "00_0022",
+          "ratio": 1.0907184468165925,
+          "delta_ms": 8.242542000061803,
+          "baseline_ms": 90.85849999974016,
+          "policy_ms": 99.10104199980196
+        },
+        {
+          "query": "00_0008",
+          "ratio": 1.0392420385521004,
+          "delta_ms": 3.5875840003427584,
+          "baseline_ms": 91.42195799995534,
+          "policy_ms": 95.0095420002981
+        },
+        {
+          "query": "00_0001",
+          "ratio": 1.0362037351156264,
+          "delta_ms": 6.814082999881066,
+          "baseline_ms": 188.21491700009574,
+          "policy_ms": 195.0289999999768
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "00_0004",
+          "ratio": 1.128792470713813,
+          "delta_ms": 21.496541999113106,
+          "baseline_ms": 166.90837500027556,
+          "policy_ms": 188.40491699938866
+        },
+        {
+          "query": "00_0014",
+          "ratio": 1.0974589211093615,
+          "delta_ms": 9.988373999931355,
+          "baseline_ms": 102.4880420000045,
+          "policy_ms": 112.47641599993585
+        },
+        {
+          "query": "00_0022",
+          "ratio": 1.0907184468165925,
+          "delta_ms": 8.242542000061803,
+          "baseline_ms": 90.85849999974016,
+          "policy_ms": 99.10104199980196
+        },
+        {
+          "query": "00_0001",
+          "ratio": 1.0362037351156264,
+          "delta_ms": 6.814082999881066,
+          "baseline_ms": 188.21491700009574,
+          "policy_ms": 195.0289999999768
+        },
+        {
+          "query": "00_0006",
+          "ratio": 1.0315037940446083,
+          "delta_ms": 4.838332999497652,
+          "baseline_ms": 153.57937499993568,
+          "policy_ms": 158.41770799943333
+        }
+      ]
+    },
+    "01": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 3931.607461999647,
+      "total_policy_ms": 3910.9027929998774,
+      "p95_default_ms": 174.1206753003553,
+      "p95_policy_ms": 178.8517703497746,
+      "p95_paired_ratio": 1.1249689749614835,
+      "faster": 17,
+      "slower": 13,
+      "over_10_percent_slower": 3,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "01_0002",
+          "ratio": 1.147524070301162,
+          "delta_ms": 19.786333999945782,
+          "baseline_ms": 134.12274999973306,
+          "policy_ms": 153.90908399967884
+        },
+        {
+          "query": "01_0019",
+          "ratio": 1.132339676774083,
+          "delta_ms": 17.278792000070098,
+          "baseline_ms": 130.56395800003884,
+          "policy_ms": 147.84275000010894
+        },
+        {
+          "query": "01_0022",
+          "ratio": 1.1159603394127509,
+          "delta_ms": 15.466248999928212,
+          "baseline_ms": 133.37533399999302,
+          "policy_ms": 148.84158299992123
+        },
+        {
+          "query": "01_0008",
+          "ratio": 1.0994461915058367,
+          "delta_ms": 9.24250000025495,
+          "baseline_ms": 92.93970799990348,
+          "policy_ms": 102.18220800015843
+        },
+        {
+          "query": "01_0012",
+          "ratio": 1.072807883900526,
+          "delta_ms": 12.182291000044643,
+          "baseline_ms": 167.32104199991227,
+          "policy_ms": 179.5033329999569
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "01_0002",
+          "ratio": 1.147524070301162,
+          "delta_ms": 19.786333999945782,
+          "baseline_ms": 134.12274999973306,
+          "policy_ms": 153.90908399967884
+        },
+        {
+          "query": "01_0019",
+          "ratio": 1.132339676774083,
+          "delta_ms": 17.278792000070098,
+          "baseline_ms": 130.56395800003884,
+          "policy_ms": 147.84275000010894
+        },
+        {
+          "query": "01_0022",
+          "ratio": 1.1159603394127509,
+          "delta_ms": 15.466248999928212,
+          "baseline_ms": 133.37533399999302,
+          "policy_ms": 148.84158299992123
+        },
+        {
+          "query": "01_0012",
+          "ratio": 1.072807883900526,
+          "delta_ms": 12.182291000044643,
+          "baseline_ms": 167.32104199991227,
+          "policy_ms": 179.5033329999569
+        },
+        {
+          "query": "01_0008",
+          "ratio": 1.0994461915058367,
+          "delta_ms": 9.24250000025495,
+          "baseline_ms": 92.93970799990348,
+          "policy_ms": 102.18220800015843
+        }
+      ]
+    },
+    "02": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 11503.127376000066,
+      "total_policy_ms": 11597.815670000273,
+      "p95_default_ms": 504.6462813999369,
+      "p95_policy_ms": 510.1683209499469,
+      "p95_paired_ratio": 1.130818959211509,
+      "faster": 14,
+      "slower": 16,
+      "over_10_percent_slower": 2,
+      "over_20_percent_slower": 1,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "02_0027",
+          "ratio": 1.329938019494423,
+          "delta_ms": 116.21937499967316,
+          "baseline_ms": 352.2460829999545,
+          "policy_ms": 468.4654579996277
+        },
+        {
+          "query": "02_0007",
+          "ratio": 1.1861181708159536,
+          "delta_ms": 47.95754200040392,
+          "baseline_ms": 257.6725409999199,
+          "policy_ms": 305.6300830003238
+        },
+        {
+          "query": "02_0009",
+          "ratio": 1.0632310339171884,
+          "delta_ms": 23.154459000124916,
+          "baseline_ms": 366.1882080000396,
+          "policy_ms": 389.3426670001645
+        },
+        {
+          "query": "02_0020",
+          "ratio": 1.0480734621657086,
+          "delta_ms": 16.861208000591432,
+          "baseline_ms": 350.7383749993096,
+          "policy_ms": 367.59958299990103
+        },
+        {
+          "query": "02_0021",
+          "ratio": 1.0395077609956191,
+          "delta_ms": 15.97366600026362,
+          "baseline_ms": 404.3171670000447,
+          "policy_ms": 420.29083300030834
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "02_0027",
+          "ratio": 1.329938019494423,
+          "delta_ms": 116.21937499967316,
+          "baseline_ms": 352.2460829999545,
+          "policy_ms": 468.4654579996277
+        },
+        {
+          "query": "02_0007",
+          "ratio": 1.1861181708159536,
+          "delta_ms": 47.95754200040392,
+          "baseline_ms": 257.6725409999199,
+          "policy_ms": 305.6300830003238
+        },
+        {
+          "query": "02_0009",
+          "ratio": 1.0632310339171884,
+          "delta_ms": 23.154459000124916,
+          "baseline_ms": 366.1882080000396,
+          "policy_ms": 389.3426670001645
+        },
+        {
+          "query": "02_0020",
+          "ratio": 1.0480734621657086,
+          "delta_ms": 16.861208000591432,
+          "baseline_ms": 350.7383749993096,
+          "policy_ms": 367.59958299990103
+        },
+        {
+          "query": "02_0021",
+          "ratio": 1.0395077609956191,
+          "delta_ms": 15.97366600026362,
+          "baseline_ms": 404.3171670000447,
+          "policy_ms": 420.29083300030834
+        }
+      ]
+    },
+    "03": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 3613.3822970023175,
+      "total_policy_ms": 3651.5397529997244,
+      "p95_default_ms": 172.0606290502019,
+      "p95_policy_ms": 145.48947105017757,
+      "p95_paired_ratio": 1.273212748727082,
+      "faster": 7,
+      "slower": 23,
+      "over_10_percent_slower": 12,
+      "over_20_percent_slower": 5,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "03_0018",
+          "ratio": 1.297406907977373,
+          "delta_ms": 28.97549999943294,
+          "baseline_ms": 97.42712500019479,
+          "policy_ms": 126.40262499962773
+        },
+        {
+          "query": "03_0027",
+          "ratio": 1.275843517276286,
+          "delta_ms": 24.599334000413364,
+          "baseline_ms": 89.17858299992076,
+          "policy_ms": 113.77791700033413
+        },
+        {
+          "query": "03_0021",
+          "ratio": 1.2699973649447214,
+          "delta_ms": 30.03104200024609,
+          "baseline_ms": 111.22716699992452,
+          "policy_ms": 141.2582090001706
+        },
+        {
+          "query": "03_0009",
+          "ratio": 1.239902551466194,
+          "delta_ms": 20.64783300011186,
+          "baseline_ms": 86.06758399992032,
+          "policy_ms": 106.71541700003218
+        },
+        {
+          "query": "03_0025",
+          "ratio": 1.226776022497364,
+          "delta_ms": 21.343582999634236,
+          "baseline_ms": 94.11745900024471,
+          "policy_ms": 115.46104199987894
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "03_0021",
+          "ratio": 1.2699973649447214,
+          "delta_ms": 30.03104200024609,
+          "baseline_ms": 111.22716699992452,
+          "policy_ms": 141.2582090001706
+        },
+        {
+          "query": "03_0018",
+          "ratio": 1.297406907977373,
+          "delta_ms": 28.97549999943294,
+          "baseline_ms": 97.42712500019479,
+          "policy_ms": 126.40262499962773
+        },
+        {
+          "query": "03_0027",
+          "ratio": 1.275843517276286,
+          "delta_ms": 24.599334000413364,
+          "baseline_ms": 89.17858299992076,
+          "policy_ms": 113.77791700033413
+        },
+        {
+          "query": "03_0025",
+          "ratio": 1.226776022497364,
+          "delta_ms": 21.343582999634236,
+          "baseline_ms": 94.11745900024471,
+          "policy_ms": 115.46104199987894
+        },
+        {
+          "query": "03_0009",
+          "ratio": 1.239902551466194,
+          "delta_ms": 20.64783300011186,
+          "baseline_ms": 86.06758399992032,
+          "policy_ms": 106.71541700003218
+        }
+      ]
+    },
+    "04": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 12092.28004599754,
+      "total_policy_ms": 12476.762592001705,
+      "p95_default_ms": 524.0969457999427,
+      "p95_policy_ms": 559.7756545000037,
+      "p95_paired_ratio": 1.1625436884767884,
+      "faster": 11,
+      "slower": 19,
+      "over_10_percent_slower": 6,
+      "over_20_percent_slower": 1,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "04_0002",
+          "ratio": 1.2654902314731908,
+          "delta_ms": 89.36987500010218,
+          "baseline_ms": 336.62208399982774,
+          "policy_ms": 425.9919589999299
+        },
+        {
+          "query": "04_0021",
+          "ratio": 1.1631461828479936,
+          "delta_ms": 64.60166700026093,
+          "baseline_ms": 395.9741249996114,
+          "policy_ms": 460.5757919998723
+        },
+        {
+          "query": "04_0024",
+          "ratio": 1.1618073064675374,
+          "delta_ms": 56.863415999941935,
+          "baseline_ms": 351.4267509999627,
+          "policy_ms": 408.2901669999046
+        },
+        {
+          "query": "04_0003",
+          "ratio": 1.1489063251445764,
+          "delta_ms": 52.98404099994514,
+          "baseline_ms": 355.82129200020063,
+          "policy_ms": 408.80533300014577
+        },
+        {
+          "query": "04_0010",
+          "ratio": 1.1146097696126955,
+          "delta_ms": 59.962375000395696,
+          "baseline_ms": 523.187291999875,
+          "policy_ms": 583.1496670002707
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "04_0002",
+          "ratio": 1.2654902314731908,
+          "delta_ms": 89.36987500010218,
+          "baseline_ms": 336.62208399982774,
+          "policy_ms": 425.9919589999299
+        },
+        {
+          "query": "04_0021",
+          "ratio": 1.1631461828479936,
+          "delta_ms": 64.60166700026093,
+          "baseline_ms": 395.9741249996114,
+          "policy_ms": 460.5757919998723
+        },
+        {
+          "query": "04_0010",
+          "ratio": 1.1146097696126955,
+          "delta_ms": 59.962375000395696,
+          "baseline_ms": 523.187291999875,
+          "policy_ms": 583.1496670002707
+        },
+        {
+          "query": "04_0024",
+          "ratio": 1.1618073064675374,
+          "delta_ms": 56.863415999941935,
+          "baseline_ms": 351.4267509999627,
+          "policy_ms": 408.2901669999046
+        },
+        {
+          "query": "04_0003",
+          "ratio": 1.1489063251445764,
+          "delta_ms": 52.98404099994514,
+          "baseline_ms": 355.82129200020063,
+          "policy_ms": 408.80533300014577
+        }
+      ]
+    },
+    "05": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 25976.302345000022,
+      "total_policy_ms": 26251.891678998618,
+      "p95_default_ms": 1520.791538350181,
+      "p95_policy_ms": 1591.3232046498701,
+      "p95_paired_ratio": 1.1328587324962227,
+      "faster": 15,
+      "slower": 15,
+      "over_10_percent_slower": 3,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "05_0001",
+          "ratio": 1.1505379606191657,
+          "delta_ms": 232.52887500029829,
+          "baseline_ms": 1544.6527509998305,
+          "policy_ms": 1777.1816260001287
+        },
+        {
+          "query": "05_0006",
+          "ratio": 1.1444971754389768,
+          "delta_ms": 99.04679299961572,
+          "baseline_ms": 685.4583330000423,
+          "policy_ms": 784.505125999658
+        },
+        {
+          "query": "05_0029",
+          "ratio": 1.1186339688995233,
+          "delta_ms": 104.07062599915662,
+          "baseline_ms": 877.241375000267,
+          "policy_ms": 981.3120009994236
+        },
+        {
+          "query": "05_0021",
+          "ratio": 1.0893836815891247,
+          "delta_ms": 47.85491699976774,
+          "baseline_ms": 535.3876250001122,
+          "policy_ms": 583.2425419998799
+        },
+        {
+          "query": "05_0002",
+          "ratio": 1.0652871006248972,
+          "delta_ms": 36.33779099982348,
+          "baseline_ms": 556.5845420001096,
+          "policy_ms": 592.9223329999331
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "05_0001",
+          "ratio": 1.1505379606191657,
+          "delta_ms": 232.52887500029829,
+          "baseline_ms": 1544.6527509998305,
+          "policy_ms": 1777.1816260001287
+        },
+        {
+          "query": "05_0029",
+          "ratio": 1.1186339688995233,
+          "delta_ms": 104.07062599915662,
+          "baseline_ms": 877.241375000267,
+          "policy_ms": 981.3120009994236
+        },
+        {
+          "query": "05_0006",
+          "ratio": 1.1444971754389768,
+          "delta_ms": 99.04679299961572,
+          "baseline_ms": 685.4583330000423,
+          "policy_ms": 784.505125999658
+        },
+        {
+          "query": "05_0021",
+          "ratio": 1.0893836815891247,
+          "delta_ms": 47.85491699976774,
+          "baseline_ms": 535.3876250001122,
+          "policy_ms": 583.2425419998799
+        },
+        {
+          "query": "05_0000",
+          "ratio": 1.0234661955222362,
+          "delta_ms": 38.1697909997456,
+          "baseline_ms": 1626.5862509999351,
+          "policy_ms": 1664.7560419996807
+        }
+      ]
+    },
+    "06": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 70514.66728800097,
+      "total_policy_ms": 20015.987216999292,
+      "p95_default_ms": 7347.850053699857,
+      "p95_policy_ms": 817.6102171500588,
+      "p95_paired_ratio": 0.8969333623512004,
+      "faster": 29,
+      "slower": 1,
+      "over_10_percent_slower": 1,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "06_0016",
+          "ratio": 1.139213224067136,
+          "delta_ms": 98.20154200042452,
+          "baseline_ms": 705.4038339997533,
+          "policy_ms": 803.6053760001778
+        },
+        {
+          "query": "06_0011",
+          "ratio": 0.8982766826337416,
+          "delta_ms": -75.43974999998682,
+          "baseline_ms": 741.6170840001541,
+          "policy_ms": 666.1773340001673
+        },
+        {
+          "query": "06_0021",
+          "ratio": 0.8952915264503167,
+          "delta_ms": -91.04270900024858,
+          "baseline_ms": 869.4875010000942,
+          "policy_ms": 778.4447919998456
+        },
+        {
+          "query": "06_0023",
+          "ratio": 0.8705495627863329,
+          "delta_ms": -121.80433399998947,
+          "baseline_ms": 940.9341260002293,
+          "policy_ms": 819.1297920002398
+        },
+        {
+          "query": "06_0027",
+          "ratio": 0.86023101467375,
+          "delta_ms": -112.62358300018604,
+          "baseline_ms": 805.7837920000566,
+          "policy_ms": 693.1602089998705
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "06_0016",
+          "ratio": 1.139213224067136,
+          "delta_ms": 98.20154200042452,
+          "baseline_ms": 705.4038339997533,
+          "policy_ms": 803.6053760001778
+        },
+        {
+          "query": "06_0011",
+          "ratio": 0.8982766826337416,
+          "delta_ms": -75.43974999998682,
+          "baseline_ms": 741.6170840001541,
+          "policy_ms": 666.1773340001673
+        },
+        {
+          "query": "06_0021",
+          "ratio": 0.8952915264503167,
+          "delta_ms": -91.04270900024858,
+          "baseline_ms": 869.4875010000942,
+          "policy_ms": 778.4447919998456
+        },
+        {
+          "query": "06_0027",
+          "ratio": 0.86023101467375,
+          "delta_ms": -112.62358300018604,
+          "baseline_ms": 805.7837920000566,
+          "policy_ms": 693.1602089998705
+        },
+        {
+          "query": "06_0023",
+          "ratio": 0.8705495627863329,
+          "delta_ms": -121.80433399998947,
+          "baseline_ms": 940.9341260002293,
+          "policy_ms": 819.1297920002398
+        }
+      ]
+    },
+    "07": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 20120.851258999664,
+      "total_policy_ms": 38888.985598000545,
+      "p95_default_ms": 1035.112100149831,
+      "p95_policy_ms": 2332.045634300425,
+      "p95_paired_ratio": 3.751009708896155,
+      "faster": 1,
+      "slower": 29,
+      "over_10_percent_slower": 26,
+      "over_20_percent_slower": 23,
+      "over_2x_slower": 11,
+      "worst_relative_regressions": [
+        {
+          "query": "07_0028",
+          "ratio": 4.313634026799679,
+          "delta_ms": 2019.0099170004032,
+          "baseline_ms": 609.3038339995474,
+          "policy_ms": 2628.3137509999506
+        },
+        {
+          "query": "07_0016",
+          "ratio": 3.7521715168554985,
+          "delta_ms": 1476.3574589997006,
+          "baseline_ms": 536.433666999983,
+          "policy_ms": 2012.7911259996836
+        },
+        {
+          "query": "07_0022",
+          "ratio": 3.7495897213902905,
+          "delta_ms": 1754.26837500072,
+          "baseline_ms": 638.0109589999847,
+          "policy_ms": 2392.2793340007047
+        },
+        {
+          "query": "07_0010",
+          "ratio": 3.714587581351555,
+          "delta_ms": 1530.3951250002683,
+          "baseline_ms": 563.7670839996645,
+          "policy_ms": 2094.162208999933
+        },
+        {
+          "query": "07_0029",
+          "ratio": 3.5356480051199277,
+          "delta_ms": 1553.5610009997072,
+          "baseline_ms": 612.6879590001408,
+          "policy_ms": 2166.248959999848
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "07_0028",
+          "ratio": 4.313634026799679,
+          "delta_ms": 2019.0099170004032,
+          "baseline_ms": 609.3038339995474,
+          "policy_ms": 2628.3137509999506
+        },
+        {
+          "query": "07_0022",
+          "ratio": 3.7495897213902905,
+          "delta_ms": 1754.26837500072,
+          "baseline_ms": 638.0109589999847,
+          "policy_ms": 2392.2793340007047
+        },
+        {
+          "query": "07_0029",
+          "ratio": 3.5356480051199277,
+          "delta_ms": 1553.5610009997072,
+          "baseline_ms": 612.6879590001408,
+          "policy_ms": 2166.248959999848
+        },
+        {
+          "query": "07_0010",
+          "ratio": 3.714587581351555,
+          "delta_ms": 1530.3951250002683,
+          "baseline_ms": 563.7670839996645,
+          "policy_ms": 2094.162208999933
+        },
+        {
+          "query": "07_0018",
+          "ratio": 2.9485011167881985,
+          "delta_ms": 1492.4691259998326,
+          "baseline_ms": 765.9575420002511,
+          "policy_ms": 2258.4266680000837
+        }
+      ]
+    },
+    "08": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 17786.859379998532,
+      "total_policy_ms": 20696.15468099846,
+      "p95_default_ms": 750.7751442997686,
+      "p95_policy_ms": 905.3772421500297,
+      "p95_paired_ratio": 1.5182775530422292,
+      "faster": 3,
+      "slower": 27,
+      "over_10_percent_slower": 19,
+      "over_20_percent_slower": 8,
+      "over_2x_slower": 1,
+      "worst_relative_regressions": [
+        {
+          "query": "08_0018",
+          "ratio": 2.192669905833216,
+          "delta_ms": 639.9020419994486,
+          "baseline_ms": 536.5290420004385,
+          "policy_ms": 1176.431083999887
+        },
+        {
+          "query": "08_0014",
+          "ratio": 1.6130225182701983,
+          "delta_ms": 258.70329300005324,
+          "baseline_ms": 422.01270799978374,
+          "policy_ms": 680.716000999837
+        },
+        {
+          "query": "08_0026",
+          "ratio": 1.402478151096935,
+          "delta_ms": 262.7643339997121,
+          "baseline_ms": 652.8660829999353,
+          "policy_ms": 915.6304169996474
+        },
+        {
+          "query": "08_0006",
+          "ratio": 1.358183193077884,
+          "delta_ms": 159.850667000228,
+          "baseline_ms": 446.2818749998405,
+          "policy_ms": 606.1325420000685
+        },
+        {
+          "query": "08_0003",
+          "ratio": 1.2726468649245175,
+          "delta_ms": 144.39079199974003,
+          "baseline_ms": 529.5890420002252,
+          "policy_ms": 673.9798339999652
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "08_0018",
+          "ratio": 2.192669905833216,
+          "delta_ms": 639.9020419994486,
+          "baseline_ms": 536.5290420004385,
+          "policy_ms": 1176.431083999887
+        },
+        {
+          "query": "08_0026",
+          "ratio": 1.402478151096935,
+          "delta_ms": 262.7643339997121,
+          "baseline_ms": 652.8660829999353,
+          "policy_ms": 915.6304169996474
+        },
+        {
+          "query": "08_0014",
+          "ratio": 1.6130225182701983,
+          "delta_ms": 258.70329300005324,
+          "baseline_ms": 422.01270799978374,
+          "policy_ms": 680.716000999837
+        },
+        {
+          "query": "08_0001",
+          "ratio": 1.2300811462319898,
+          "delta_ms": 167.00275100083672,
+          "baseline_ms": 725.8428329996605,
+          "policy_ms": 892.8455840004972
+        },
+        {
+          "query": "08_0006",
+          "ratio": 1.358183193077884,
+          "delta_ms": 159.850667000228,
+          "baseline_ms": 446.2818749998405,
+          "policy_ms": 606.1325420000685
+        }
+      ]
+    },
+    "09": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 19364.663255001233,
+      "total_policy_ms": 22273.595594002018,
+      "p95_default_ms": 924.2255651002323,
+      "p95_policy_ms": 1709.8912027500082,
+      "p95_paired_ratio": 1.9248159504415423,
+      "faster": 8,
+      "slower": 22,
+      "over_10_percent_slower": 10,
+      "over_20_percent_slower": 7,
+      "over_2x_slower": 2,
+      "worst_relative_regressions": [
+        {
+          "query": "09_0025",
+          "ratio": 2.1094539557878234,
+          "delta_ms": 1047.9175840000607,
+          "baseline_ms": 944.5345419999285,
+          "policy_ms": 1992.4521259999892
+        },
+        {
+          "query": "09_0014",
+          "ratio": 2.0222240239230405,
+          "delta_ms": 932.4725420001414,
+          "baseline_ms": 912.1997920001377,
+          "policy_ms": 1844.672334000279
+        },
+        {
+          "query": "09_0023",
+          "ratio": 1.8057616384086013,
+          "delta_ms": 689.4761669996115,
+          "baseline_ms": 855.6825420000678,
+          "policy_ms": 1545.1587089996792
+        },
+        {
+          "query": "09_0022",
+          "ratio": 1.2514681250121122,
+          "delta_ms": 153.77824899996995,
+          "baseline_ms": 611.5218340000865,
+          "policy_ms": 765.3000830000565
+        },
+        {
+          "query": "09_0001",
+          "ratio": 1.2083268628016397,
+          "delta_ms": 120.70375099983721,
+          "baseline_ms": 579.396000000088,
+          "policy_ms": 700.0997509999252
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "09_0025",
+          "ratio": 2.1094539557878234,
+          "delta_ms": 1047.9175840000607,
+          "baseline_ms": 944.5345419999285,
+          "policy_ms": 1992.4521259999892
+        },
+        {
+          "query": "09_0014",
+          "ratio": 2.0222240239230405,
+          "delta_ms": 932.4725420001414,
+          "baseline_ms": 912.1997920001377,
+          "policy_ms": 1844.672334000279
+        },
+        {
+          "query": "09_0023",
+          "ratio": 1.8057616384086013,
+          "delta_ms": 689.4761669996115,
+          "baseline_ms": 855.6825420000678,
+          "policy_ms": 1545.1587089996792
+        },
+        {
+          "query": "09_0022",
+          "ratio": 1.2514681250121122,
+          "delta_ms": 153.77824899996995,
+          "baseline_ms": 611.5218340000865,
+          "policy_ms": 765.3000830000565
+        },
+        {
+          "query": "09_0013",
+          "ratio": 1.2082489227113797,
+          "delta_ms": 134.1432919998624,
+          "baseline_ms": 644.1487920001236,
+          "policy_ms": 778.2920839999861
+        }
+      ]
+    },
+    "10": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 15482.362675998502,
+      "total_policy_ms": 4050.220127001012,
+      "p95_default_ms": 3339.510145700078,
+      "p95_policy_ms": 167.3583829999188,
+      "p95_paired_ratio": 1.6033585236810506,
+      "faster": 8,
+      "slower": 22,
+      "over_10_percent_slower": 14,
+      "over_20_percent_slower": 6,
+      "over_2x_slower": 1,
+      "worst_relative_regressions": [
+        {
+          "query": "10_0016",
+          "ratio": 2.171414779471016,
+          "delta_ms": 93.58579100035058,
+          "baseline_ms": 79.89124999994601,
+          "policy_ms": 173.4770410002966
+        },
+        {
+          "query": "10_0024",
+          "ratio": 1.7082138464191698,
+          "delta_ms": 71.24404099977255,
+          "baseline_ms": 100.59679200003302,
+          "policy_ms": 171.84083299980557
+        },
+        {
+          "query": "10_0021",
+          "ratio": 1.4752020181122396,
+          "delta_ms": 48.93054200056213,
+          "baseline_ms": 102.96787499964921,
+          "policy_ms": 151.89841700021134
+        },
+        {
+          "query": "10_0028",
+          "ratio": 1.3297429769920361,
+          "delta_ms": 37.24158400018496,
+          "baseline_ms": 112.94124999994892,
+          "policy_ms": 150.18283400013388
+        },
+        {
+          "query": "10_0010",
+          "ratio": 1.298313408983919,
+          "delta_ms": 32.6088750002782,
+          "baseline_ms": 109.31079200008753,
+          "policy_ms": 141.91966700036573
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "10_0016",
+          "ratio": 2.171414779471016,
+          "delta_ms": 93.58579100035058,
+          "baseline_ms": 79.89124999994601,
+          "policy_ms": 173.4770410002966
+        },
+        {
+          "query": "10_0024",
+          "ratio": 1.7082138464191698,
+          "delta_ms": 71.24404099977255,
+          "baseline_ms": 100.59679200003302,
+          "policy_ms": 171.84083299980557
+        },
+        {
+          "query": "10_0021",
+          "ratio": 1.4752020181122396,
+          "delta_ms": 48.93054200056213,
+          "baseline_ms": 102.96787499964921,
+          "policy_ms": 151.89841700021134
+        },
+        {
+          "query": "10_0028",
+          "ratio": 1.3297429769920361,
+          "delta_ms": 37.24158400018496,
+          "baseline_ms": 112.94124999994892,
+          "policy_ms": 150.18283400013388
+        },
+        {
+          "query": "10_0010",
+          "ratio": 1.298313408983919,
+          "delta_ms": 32.6088750002782,
+          "baseline_ms": 109.31079200008753,
+          "policy_ms": 141.91966700036573
+        }
+      ]
+    },
+    "11": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 15699.188381002386,
+      "total_policy_ms": 12875.216257000375,
+      "p95_default_ms": 1027.8195359000836,
+      "p95_policy_ms": 608.4958400999993,
+      "p95_paired_ratio": 1.358079974179296,
+      "faster": 15,
+      "slower": 15,
+      "over_10_percent_slower": 7,
+      "over_20_percent_slower": 3,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "11_0029",
+          "ratio": 1.8052993715326124,
+          "delta_ms": 263.8187919997108,
+          "baseline_ms": 327.603375000308,
+          "policy_ms": 591.4221670000188
+        },
+        {
+          "query": "11_0021",
+          "ratio": 1.4816108280061808,
+          "delta_ms": 123.23387600008573,
+          "baseline_ms": 255.8785410001292,
+          "policy_ms": 379.1124170002149
+        },
+        {
+          "query": "11_0006",
+          "ratio": 1.2070978195019937,
+          "delta_ms": 53.03162499967584,
+          "baseline_ms": 256.0704170000463,
+          "policy_ms": 309.10204199972213
+        },
+        {
+          "query": "11_0013",
+          "ratio": 1.1820391232566825,
+          "delta_ms": 50.299707999784005,
+          "baseline_ms": 276.3126250001733,
+          "policy_ms": 326.6123329999573
+        },
+        {
+          "query": "11_0000",
+          "ratio": 1.1343916645103855,
+          "delta_ms": 37.80408400007218,
+          "baseline_ms": 281.29783300028066,
+          "policy_ms": 319.10191700035284
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "11_0029",
+          "ratio": 1.8052993715326124,
+          "delta_ms": 263.8187919997108,
+          "baseline_ms": 327.603375000308,
+          "policy_ms": 591.4221670000188
+        },
+        {
+          "query": "11_0021",
+          "ratio": 1.4816108280061808,
+          "delta_ms": 123.23387600008573,
+          "baseline_ms": 255.8785410001292,
+          "policy_ms": 379.1124170002149
+        },
+        {
+          "query": "11_0027",
+          "ratio": 1.1337132885774264,
+          "delta_ms": 67.9669159999321,
+          "baseline_ms": 508.30337599973063,
+          "policy_ms": 576.2702919996627
+        },
+        {
+          "query": "11_0011",
+          "ratio": 1.1074374135853913,
+          "delta_ms": 54.06462400014789,
+          "baseline_ms": 503.21970899994994,
+          "policy_ms": 557.2843330000978
+        },
+        {
+          "query": "11_0006",
+          "ratio": 1.2070978195019937,
+          "delta_ms": 53.03162499967584,
+          "baseline_ms": 256.0704170000463,
+          "policy_ms": 309.10204199972213
+        }
+      ]
+    },
+    "12": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 19888.85717599942,
+      "total_policy_ms": 12247.613090000414,
+      "p95_default_ms": 1455.181250149826,
+      "p95_policy_ms": 622.5739377999616,
+      "p95_paired_ratio": 1.3989781784492492,
+      "faster": 23,
+      "slower": 7,
+      "over_10_percent_slower": 6,
+      "over_20_percent_slower": 5,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "12_0019",
+          "ratio": 1.58532982502303,
+          "delta_ms": 197.7622910003447,
+          "baseline_ms": 337.86470899985943,
+          "policy_ms": 535.6270000002041
+        },
+        {
+          "query": "12_0002",
+          "ratio": 1.4072447601048612,
+          "delta_ms": 163.1740839993654,
+          "baseline_ms": 400.6781670004784,
+          "policy_ms": 563.8522509998438
+        },
+        {
+          "query": "12_0011",
+          "ratio": 1.388874578647946,
+          "delta_ms": 158.88666699993337,
+          "baseline_ms": 408.58075000005556,
+          "policy_ms": 567.4674169999889
+        },
+        {
+          "query": "12_0026",
+          "ratio": 1.2739025757300166,
+          "delta_ms": 113.63070900006278,
+          "baseline_ms": 414.8581250001371,
+          "policy_ms": 528.4888340001999
+        },
+        {
+          "query": "12_0017",
+          "ratio": 1.268522045470965,
+          "delta_ms": 111.14545899954464,
+          "baseline_ms": 413.9155830002892,
+          "policy_ms": 525.0610419998338
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "12_0019",
+          "ratio": 1.58532982502303,
+          "delta_ms": 197.7622910003447,
+          "baseline_ms": 337.86470899985943,
+          "policy_ms": 535.6270000002041
+        },
+        {
+          "query": "12_0002",
+          "ratio": 1.4072447601048612,
+          "delta_ms": 163.1740839993654,
+          "baseline_ms": 400.6781670004784,
+          "policy_ms": 563.8522509998438
+        },
+        {
+          "query": "12_0011",
+          "ratio": 1.388874578647946,
+          "delta_ms": 158.88666699993337,
+          "baseline_ms": 408.58075000005556,
+          "policy_ms": 567.4674169999889
+        },
+        {
+          "query": "12_0026",
+          "ratio": 1.2739025757300166,
+          "delta_ms": 113.63070900006278,
+          "baseline_ms": 414.8581250001371,
+          "policy_ms": 528.4888340001999
+        },
+        {
+          "query": "12_0017",
+          "ratio": 1.268522045470965,
+          "delta_ms": 111.14545899954464,
+          "baseline_ms": 413.9155830002892,
+          "policy_ms": 525.0610419998338
+        }
+      ]
+    },
+    "13": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 16967.275422001876,
+      "total_policy_ms": 15317.529173998992,
+      "p95_default_ms": 917.5156625001355,
+      "p95_policy_ms": 604.2232732499087,
+      "p95_paired_ratio": 1.2739681584923461,
+      "faster": 20,
+      "slower": 10,
+      "over_10_percent_slower": 4,
+      "over_20_percent_slower": 3,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "13_0014",
+          "ratio": 1.6618851964255374,
+          "delta_ms": 202.30912600027295,
+          "baseline_ms": 305.6559159999779,
+          "policy_ms": 507.96504200025083
+        },
+        {
+          "query": "13_0007",
+          "ratio": 1.2963862370905086,
+          "delta_ms": 122.39716700014469,
+          "baseline_ms": 412.96508300001733,
+          "policy_ms": 535.362250000162
+        },
+        {
+          "query": "13_0023",
+          "ratio": 1.246568284650148,
+          "delta_ms": 100.10933300009128,
+          "baseline_ms": 406.01058299989745,
+          "policy_ms": 506.11991599998873
+        },
+        {
+          "query": "13_0019",
+          "ratio": 1.1156097201664505,
+          "delta_ms": 35.60629100047663,
+          "baseline_ms": 307.9870009996739,
+          "policy_ms": 343.59329200015054
+        },
+        {
+          "query": "13_0029",
+          "ratio": 1.074862895465259,
+          "delta_ms": 20.471498999995674,
+          "baseline_ms": 273.4532089998538,
+          "policy_ms": 293.9247079998495
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "13_0014",
+          "ratio": 1.6618851964255374,
+          "delta_ms": 202.30912600027295,
+          "baseline_ms": 305.6559159999779,
+          "policy_ms": 507.96504200025083
+        },
+        {
+          "query": "13_0007",
+          "ratio": 1.2963862370905086,
+          "delta_ms": 122.39716700014469,
+          "baseline_ms": 412.96508300001733,
+          "policy_ms": 535.362250000162
+        },
+        {
+          "query": "13_0023",
+          "ratio": 1.246568284650148,
+          "delta_ms": 100.10933300009128,
+          "baseline_ms": 406.01058299989745,
+          "policy_ms": 506.11991599998873
+        },
+        {
+          "query": "13_0019",
+          "ratio": 1.1156097201664505,
+          "delta_ms": 35.60629100047663,
+          "baseline_ms": 307.9870009996739,
+          "policy_ms": 343.59329200015054
+        },
+        {
+          "query": "13_0012",
+          "ratio": 1.0718098692702072,
+          "delta_ms": 32.339792999664496,
+          "baseline_ms": 450.3530410001986,
+          "policy_ms": 482.69283399986307
+        }
+      ]
+    },
+    "14": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 11349.018005999824,
+      "total_policy_ms": 9739.03733400175,
+      "p95_default_ms": 503.27847760038355,
+      "p95_policy_ms": 394.75598910021284,
+      "p95_paired_ratio": 1.0957501908641691,
+      "faster": 24,
+      "slower": 6,
+      "over_10_percent_slower": 2,
+      "over_20_percent_slower": 1,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "14_0002",
+          "ratio": 1.3134612442099023,
+          "delta_ms": 90.76329100071234,
+          "baseline_ms": 289.55187499968815,
+          "policy_ms": 380.3151660004005
+        },
+        {
+          "query": "14_0007",
+          "ratio": 1.1148033929749308,
+          "delta_ms": 36.15650099982304,
+          "baseline_ms": 314.9427910002487,
+          "policy_ms": 351.0992920000717
+        },
+        {
+          "query": "14_0010",
+          "ratio": 1.072462943839905,
+          "delta_ms": 23.049290999551886,
+          "baseline_ms": 318.0838340003902,
+          "policy_ms": 341.1331249999421
+        },
+        {
+          "query": "14_0008",
+          "ratio": 1.0329650381177093,
+          "delta_ms": 9.99495699943509,
+          "baseline_ms": 303.19870900029855,
+          "policy_ms": 313.19366599973364
+        },
+        {
+          "query": "14_0023",
+          "ratio": 1.0307338423074606,
+          "delta_ms": 11.193291000381578,
+          "baseline_ms": 364.2008339993481,
+          "policy_ms": 375.3941249997297
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "14_0002",
+          "ratio": 1.3134612442099023,
+          "delta_ms": 90.76329100071234,
+          "baseline_ms": 289.55187499968815,
+          "policy_ms": 380.3151660004005
+        },
+        {
+          "query": "14_0007",
+          "ratio": 1.1148033929749308,
+          "delta_ms": 36.15650099982304,
+          "baseline_ms": 314.9427910002487,
+          "policy_ms": 351.0992920000717
+        },
+        {
+          "query": "14_0010",
+          "ratio": 1.072462943839905,
+          "delta_ms": 23.049290999551886,
+          "baseline_ms": 318.0838340003902,
+          "policy_ms": 341.1331249999421
+        },
+        {
+          "query": "14_0023",
+          "ratio": 1.0307338423074606,
+          "delta_ms": 11.193291000381578,
+          "baseline_ms": 364.2008339993481,
+          "policy_ms": 375.3941249997297
+        },
+        {
+          "query": "14_0008",
+          "ratio": 1.0329650381177093,
+          "delta_ms": 9.99495699943509,
+          "baseline_ms": 303.19870900029855,
+          "policy_ms": 313.19366599973364
+        }
+      ]
+    },
+    "15": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 23468.775673000437,
+      "total_policy_ms": 23306.58013500124,
+      "p95_default_ms": 1074.159223100014,
+      "p95_policy_ms": 1118.1559776000763,
+      "p95_paired_ratio": 1.11805230440127,
+      "faster": 18,
+      "slower": 12,
+      "over_10_percent_slower": 2,
+      "over_20_percent_slower": 1,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "15_0029",
+          "ratio": 1.324764567843593,
+          "delta_ms": 194.0993329999401,
+          "baseline_ms": 597.6616670000112,
+          "policy_ms": 791.7609999999513
+        },
+        {
+          "query": "15_0028",
+          "ratio": 1.1358346379570772,
+          "delta_ms": 96.38129199993273,
+          "baseline_ms": 709.5487090000461,
+          "policy_ms": 805.9300009999788
+        },
+        {
+          "query": "15_0016",
+          "ratio": 1.096318341166395,
+          "delta_ms": 85.94883299974754,
+          "baseline_ms": 892.3412920003102,
+          "policy_ms": 978.2901250000577
+        },
+        {
+          "query": "15_0025",
+          "ratio": 1.0805340665286547,
+          "delta_ms": 87.75666700012152,
+          "baseline_ms": 1089.6837919999598,
+          "policy_ms": 1177.4404590000813
+        },
+        {
+          "query": "15_0026",
+          "ratio": 1.0690648023344493,
+          "delta_ms": 41.93412500035265,
+          "baseline_ms": 607.1707090000018,
+          "policy_ms": 649.1048340003545
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "15_0029",
+          "ratio": 1.324764567843593,
+          "delta_ms": 194.0993329999401,
+          "baseline_ms": 597.6616670000112,
+          "policy_ms": 791.7609999999513
+        },
+        {
+          "query": "15_0028",
+          "ratio": 1.1358346379570772,
+          "delta_ms": 96.38129199993273,
+          "baseline_ms": 709.5487090000461,
+          "policy_ms": 805.9300009999788
+        },
+        {
+          "query": "15_0025",
+          "ratio": 1.0805340665286547,
+          "delta_ms": 87.75666700012152,
+          "baseline_ms": 1089.6837919999598,
+          "policy_ms": 1177.4404590000813
+        },
+        {
+          "query": "15_0016",
+          "ratio": 1.096318341166395,
+          "delta_ms": 85.94883299974754,
+          "baseline_ms": 892.3412920003102,
+          "policy_ms": 978.2901250000577
+        },
+        {
+          "query": "15_0026",
+          "ratio": 1.0690648023344493,
+          "delta_ms": 41.93412500035265,
+          "baseline_ms": 607.1707090000018,
+          "policy_ms": 649.1048340003545
+        }
+      ]
+    },
+    "16": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 29901.99068399852,
+      "total_policy_ms": 33339.607598999464,
+      "p95_default_ms": 1993.3542794998389,
+      "p95_policy_ms": 1832.538089650097,
+      "p95_paired_ratio": 2.7279300847304575,
+      "faster": 13,
+      "slower": 17,
+      "over_10_percent_slower": 14,
+      "over_20_percent_slower": 10,
+      "over_2x_slower": 8,
+      "worst_relative_regressions": [
+        {
+          "query": "16_0011",
+          "ratio": 2.8061304138246412,
+          "delta_ms": 989.5949589999873,
+          "baseline_ms": 547.9089170003135,
+          "policy_ms": 1537.5038760003008
+        },
+        {
+          "query": "16_0010",
+          "ratio": 2.7494371433116704,
+          "delta_ms": 976.4088340002672,
+          "baseline_ms": 558.1274169999233,
+          "policy_ms": 1534.5362510001905
+        },
+        {
+          "query": "16_0023",
+          "ratio": 2.701643679797864,
+          "delta_ms": 931.1087919995771,
+          "baseline_ms": 547.1820000002481,
+          "policy_ms": 1478.2907919998252
+        },
+        {
+          "query": "16_0024",
+          "ratio": 2.4637430791308708,
+          "delta_ms": 997.2184590005782,
+          "baseline_ms": 681.279708999682,
+          "policy_ms": 1678.4981680002602
+        },
+        {
+          "query": "16_0020",
+          "ratio": 2.36386914572986,
+          "delta_ms": 938.417667000067,
+          "baseline_ms": 688.055500000246,
+          "policy_ms": 1626.473167000313
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "16_0012",
+          "ratio": 2.119348583729941,
+          "delta_ms": 1013.7329159997535,
+          "baseline_ms": 905.6454179999491,
+          "policy_ms": 1919.3783339997026
+        },
+        {
+          "query": "16_0024",
+          "ratio": 2.4637430791308708,
+          "delta_ms": 997.2184590005782,
+          "baseline_ms": 681.279708999682,
+          "policy_ms": 1678.4981680002602
+        },
+        {
+          "query": "16_0011",
+          "ratio": 2.8061304138246412,
+          "delta_ms": 989.5949589999873,
+          "baseline_ms": 547.9089170003135,
+          "policy_ms": 1537.5038760003008
+        },
+        {
+          "query": "16_0010",
+          "ratio": 2.7494371433116704,
+          "delta_ms": 976.4088340002672,
+          "baseline_ms": 558.1274169999233,
+          "policy_ms": 1534.5362510001905
+        },
+        {
+          "query": "16_0020",
+          "ratio": 2.36386914572986,
+          "delta_ms": 938.417667000067,
+          "baseline_ms": 688.055500000246,
+          "policy_ms": 1626.473167000313
+        }
+      ]
+    },
+    "17": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 29225.34422100216,
+      "total_policy_ms": 33428.66722399913,
+      "p95_default_ms": 1414.1681088500488,
+      "p95_policy_ms": 1479.5951256998703,
+      "p95_paired_ratio": 1.355438891859998,
+      "faster": 3,
+      "slower": 27,
+      "over_10_percent_slower": 15,
+      "over_20_percent_slower": 7,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "17_0013",
+          "ratio": 1.7196642183648445,
+          "delta_ms": 1036.7149590001645,
+          "baseline_ms": 1440.5537090001417,
+          "policy_ms": 2477.268668000306
+        },
+        {
+          "query": "17_0028",
+          "ratio": 1.4127368572108507,
+          "delta_ms": 405.73716700009754,
+          "baseline_ms": 983.0407919998834,
+          "policy_ms": 1388.777958999981
+        },
+        {
+          "query": "17_0014",
+          "ratio": 1.2854080453200678,
+          "delta_ms": 303.108125000108,
+          "baseline_ms": 1062.016751000101,
+          "policy_ms": 1365.124876000209
+        },
+        {
+          "query": "17_0005",
+          "ratio": 1.2677160566001613,
+          "delta_ms": 197.52545800020016,
+          "baseline_ms": 737.817000999712,
+          "policy_ms": 935.3424589999122
+        },
+        {
+          "query": "17_0020",
+          "ratio": 1.2484344274479358,
+          "delta_ms": 182.0591250002508,
+          "baseline_ms": 732.8256669998154,
+          "policy_ms": 914.8847920000662
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "17_0013",
+          "ratio": 1.7196642183648445,
+          "delta_ms": 1036.7149590001645,
+          "baseline_ms": 1440.5537090001417,
+          "policy_ms": 2477.268668000306
+        },
+        {
+          "query": "17_0028",
+          "ratio": 1.4127368572108507,
+          "delta_ms": 405.73716700009754,
+          "baseline_ms": 983.0407919998834,
+          "policy_ms": 1388.777958999981
+        },
+        {
+          "query": "17_0014",
+          "ratio": 1.2854080453200678,
+          "delta_ms": 303.108125000108,
+          "baseline_ms": 1062.016751000101,
+          "policy_ms": 1365.124876000209
+        },
+        {
+          "query": "17_0022",
+          "ratio": 1.2212125800643716,
+          "delta_ms": 245.15362500005722,
+          "baseline_ms": 1108.226416999969,
+          "policy_ms": 1353.3800420000262
+        },
+        {
+          "query": "17_0004",
+          "ratio": 1.2421136990720467,
+          "delta_ms": 207.27241799977492,
+          "baseline_ms": 856.0953750002227,
+          "policy_ms": 1063.3677929999976
+        }
+      ]
+    },
+    "18": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 26381.541054999616,
+      "total_policy_ms": 28444.654678000916,
+      "p95_default_ms": 1169.2616605999085,
+      "p95_policy_ms": 1221.3745028998117,
+      "p95_paired_ratio": 1.31586613189345,
+      "faster": 10,
+      "slower": 20,
+      "over_10_percent_slower": 14,
+      "over_20_percent_slower": 6,
+      "over_2x_slower": 1,
+      "worst_relative_regressions": [
+        {
+          "query": "18_0002",
+          "ratio": 2.27316888752485,
+          "delta_ms": 946.3626670003578,
+          "baseline_ms": 743.3127499998591,
+          "policy_ms": 1689.6754170002168
+        },
+        {
+          "query": "18_0016",
+          "ratio": 1.335882276263985,
+          "delta_ms": 198.60420899976816,
+          "baseline_ms": 591.2911250002253,
+          "policy_ms": 789.8953339999935
+        },
+        {
+          "query": "18_0009",
+          "ratio": 1.291401955440574,
+          "delta_ms": 257.52266600011353,
+          "baseline_ms": 883.7369179996131,
+          "policy_ms": 1141.2595839997266
+        },
+        {
+          "query": "18_0012",
+          "ratio": 1.2762165087335622,
+          "delta_ms": 242.28354100023353,
+          "baseline_ms": 877.1508340000764,
+          "policy_ms": 1119.43437500031
+        },
+        {
+          "query": "18_0022",
+          "ratio": 1.2548079332467768,
+          "delta_ms": 196.8798340003559,
+          "baseline_ms": 772.6597499995478,
+          "policy_ms": 969.5395839999037
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "18_0002",
+          "ratio": 2.27316888752485,
+          "delta_ms": 946.3626670003578,
+          "baseline_ms": 743.3127499998591,
+          "policy_ms": 1689.6754170002168
+        },
+        {
+          "query": "18_0009",
+          "ratio": 1.291401955440574,
+          "delta_ms": 257.52266600011353,
+          "baseline_ms": 883.7369179996131,
+          "policy_ms": 1141.2595839997266
+        },
+        {
+          "query": "18_0012",
+          "ratio": 1.2762165087335622,
+          "delta_ms": 242.28354100023353,
+          "baseline_ms": 877.1508340000764,
+          "policy_ms": 1119.43437500031
+        },
+        {
+          "query": "18_0016",
+          "ratio": 1.335882276263985,
+          "delta_ms": 198.60420899976816,
+          "baseline_ms": 591.2911250002253,
+          "policy_ms": 789.8953339999935
+        },
+        {
+          "query": "18_0022",
+          "ratio": 1.2548079332467768,
+          "delta_ms": 196.8798340003559,
+          "baseline_ms": 772.6597499995478,
+          "policy_ms": 969.5395839999037
+        }
+      ]
+    },
+    "19": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 22804.196258998672,
+      "total_policy_ms": 23016.283843999645,
+      "p95_default_ms": 886.333520650055,
+      "p95_policy_ms": 950.4212051998136,
+      "p95_paired_ratio": 1.310009149486445,
+      "faster": 14,
+      "slower": 16,
+      "over_10_percent_slower": 9,
+      "over_20_percent_slower": 5,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "19_0016",
+          "ratio": 1.5308777154293993,
+          "delta_ms": 281.8619579998085,
+          "baseline_ms": 530.935750000026,
+          "policy_ms": 812.7977079998345
+        },
+        {
+          "query": "19_0020",
+          "ratio": 1.313271253467702,
+          "delta_ms": 244.6889580005518,
+          "baseline_ms": 781.0769589996198,
+          "policy_ms": 1025.7659170001716
+        },
+        {
+          "query": "19_0006",
+          "ratio": 1.306022133509353,
+          "delta_ms": 191.74020799982827,
+          "baseline_ms": 626.5566669999316,
+          "policy_ms": 818.2968749997599
+        },
+        {
+          "query": "19_0003",
+          "ratio": 1.2453487914090997,
+          "delta_ms": 137.89974999963306,
+          "baseline_ms": 562.0559580002009,
+          "policy_ms": 699.955707999834
+        },
+        {
+          "query": "19_0026",
+          "ratio": 1.2375802694251494,
+          "delta_ms": 143.09404200002973,
+          "baseline_ms": 602.2976670001299,
+          "policy_ms": 745.3917090001596
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "19_0016",
+          "ratio": 1.5308777154293993,
+          "delta_ms": 281.8619579998085,
+          "baseline_ms": 530.935750000026,
+          "policy_ms": 812.7977079998345
+        },
+        {
+          "query": "19_0020",
+          "ratio": 1.313271253467702,
+          "delta_ms": 244.6889580005518,
+          "baseline_ms": 781.0769589996198,
+          "policy_ms": 1025.7659170001716
+        },
+        {
+          "query": "19_0006",
+          "ratio": 1.306022133509353,
+          "delta_ms": 191.74020799982827,
+          "baseline_ms": 626.5566669999316,
+          "policy_ms": 818.2968749997599
+        },
+        {
+          "query": "19_0026",
+          "ratio": 1.2375802694251494,
+          "delta_ms": 143.09404200002973,
+          "baseline_ms": 602.2976670001299,
+          "policy_ms": 745.3917090001596
+        },
+        {
+          "query": "19_0014",
+          "ratio": 1.1830933632034706,
+          "delta_ms": 140.26637599999958,
+          "baseline_ms": 766.0920829998759,
+          "policy_ms": 906.3584589998754
+        }
+      ]
+    },
+    "20": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 24368.37588599974,
+      "total_policy_ms": 12448.409294001067,
+      "p95_default_ms": 2595.3662365999885,
+      "p95_policy_ms": 596.2313085501137,
+      "p95_paired_ratio": 1.0255738669474097,
+      "faster": 25,
+      "slower": 5,
+      "over_10_percent_slower": 1,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "20_0029",
+          "ratio": 1.1446725158784712,
+          "delta_ms": 38.932875000227796,
+          "baseline_ms": 269.1103749998547,
+          "policy_ms": 308.0432500000825
+        },
+        {
+          "query": "20_0008",
+          "ratio": 1.028148660599718,
+          "delta_ms": 11.048958000174025,
+          "baseline_ms": 392.5216249999721,
+          "policy_ms": 403.57058300014614
+        },
+        {
+          "query": "20_0014",
+          "ratio": 1.0224268969279218,
+          "delta_ms": 7.466042000032758,
+          "baseline_ms": 332.9057079999984,
+          "policy_ms": 340.37175000003117
+        },
+        {
+          "query": "20_0020",
+          "ratio": 1.0146970034576017,
+          "delta_ms": 4.438957999809645,
+          "baseline_ms": 302.0315000003393,
+          "policy_ms": 306.47045800014894
+        },
+        {
+          "query": "20_0004",
+          "ratio": 1.0073347821743763,
+          "delta_ms": 2.9417069999908563,
+          "baseline_ms": 401.06262599965703,
+          "policy_ms": 404.0043329996479
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "20_0029",
+          "ratio": 1.1446725158784712,
+          "delta_ms": 38.932875000227796,
+          "baseline_ms": 269.1103749998547,
+          "policy_ms": 308.0432500000825
+        },
+        {
+          "query": "20_0008",
+          "ratio": 1.028148660599718,
+          "delta_ms": 11.048958000174025,
+          "baseline_ms": 392.5216249999721,
+          "policy_ms": 403.57058300014614
+        },
+        {
+          "query": "20_0014",
+          "ratio": 1.0224268969279218,
+          "delta_ms": 7.466042000032758,
+          "baseline_ms": 332.9057079999984,
+          "policy_ms": 340.37175000003117
+        },
+        {
+          "query": "20_0020",
+          "ratio": 1.0146970034576017,
+          "delta_ms": 4.438957999809645,
+          "baseline_ms": 302.0315000003393,
+          "policy_ms": 306.47045800014894
+        },
+        {
+          "query": "20_0004",
+          "ratio": 1.0073347821743763,
+          "delta_ms": 2.9417069999908563,
+          "baseline_ms": 401.06262599965703,
+          "policy_ms": 404.0043329996479
+        }
+      ]
+    },
+    "21": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 18790.550632002123,
+      "total_policy_ms": 18592.01401099881,
+      "p95_default_ms": 875.9648856001603,
+      "p95_policy_ms": 794.4158088496351,
+      "p95_paired_ratio": 1.2838176227119837,
+      "faster": 11,
+      "slower": 19,
+      "over_10_percent_slower": 11,
+      "over_20_percent_slower": 2,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "21_0014",
+          "ratio": 1.3724713082450022,
+          "delta_ms": 244.32441699991614,
+          "baseline_ms": 655.9550000001764,
+          "policy_ms": 900.2794170000925
+        },
+        {
+          "query": "21_0011",
+          "ratio": 1.3553652988837417,
+          "delta_ms": 156.76716599955398,
+          "baseline_ms": 441.1437090002437,
+          "policy_ms": 597.9108749997977
+        },
+        {
+          "query": "21_0023",
+          "ratio": 1.1963704629465026,
+          "delta_ms": 113.25070799921377,
+          "baseline_ms": 576.7196670003614,
+          "policy_ms": 689.9703749995751
+        },
+        {
+          "query": "21_0000",
+          "ratio": 1.1922134828296398,
+          "delta_ms": 117.02004099970509,
+          "baseline_ms": 608.8024590003442,
+          "policy_ms": 725.8225000000493
+        },
+        {
+          "query": "21_0013",
+          "ratio": 1.1725281456989856,
+          "delta_ms": 70.90362599956279,
+          "baseline_ms": 410.9684580002977,
+          "policy_ms": 481.8720839998605
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "21_0014",
+          "ratio": 1.3724713082450022,
+          "delta_ms": 244.32441699991614,
+          "baseline_ms": 655.9550000001764,
+          "policy_ms": 900.2794170000925
+        },
+        {
+          "query": "21_0011",
+          "ratio": 1.3553652988837417,
+          "delta_ms": 156.76716599955398,
+          "baseline_ms": 441.1437090002437,
+          "policy_ms": 597.9108749997977
+        },
+        {
+          "query": "21_0000",
+          "ratio": 1.1922134828296398,
+          "delta_ms": 117.02004099970509,
+          "baseline_ms": 608.8024590003442,
+          "policy_ms": 725.8225000000493
+        },
+        {
+          "query": "21_0023",
+          "ratio": 1.1963704629465026,
+          "delta_ms": 113.25070799921377,
+          "baseline_ms": 576.7196670003614,
+          "policy_ms": 689.9703749995751
+        },
+        {
+          "query": "21_0003",
+          "ratio": 1.1405570789965254,
+          "delta_ms": 97.43854199950874,
+          "baseline_ms": 693.2311250002385,
+          "policy_ms": 790.6696669997473
+        }
+      ]
+    },
+    "22": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 38965.214264997485,
+      "total_policy_ms": 156760.33857099718,
+      "p95_default_ms": 3650.2513163998847,
+      "p95_policy_ms": 12345.150001199749,
+      "p95_paired_ratio": 43.8674669577011,
+      "faster": 11,
+      "slower": 19,
+      "over_10_percent_slower": 15,
+      "over_20_percent_slower": 15,
+      "over_2x_slower": 14,
+      "worst_relative_regressions": [
+        {
+          "query": "22_0021",
+          "ratio": 48.982939220822885,
+          "delta_ms": 13081.998590000694,
+          "baseline_ms": 272.6385419991857,
+          "policy_ms": 13354.63713199988
+        },
+        {
+          "query": "22_0023",
+          "ratio": 48.25244023015007,
+          "delta_ms": 12371.037338999486,
+          "baseline_ms": 261.8073749999894,
+          "policy_ms": 12632.844713999475
+        },
+        {
+          "query": "22_0024",
+          "ratio": 38.50805518026353,
+          "delta_ms": 11682.068213000093,
+          "baseline_ms": 311.45491699999184,
+          "policy_ms": 11993.523130000085
+        },
+        {
+          "query": "22_0029",
+          "ratio": 37.8194456959234,
+          "delta_ms": 8219.218669999918,
+          "baseline_ms": 223.23037500018472,
+          "policy_ms": 8442.449045000103
+        },
+        {
+          "query": "22_0026",
+          "ratio": 37.26698150726987,
+          "delta_ms": 8305.865627999992,
+          "baseline_ms": 229.02004199977455,
+          "policy_ms": 8534.885669999767
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "22_0021",
+          "ratio": 48.982939220822885,
+          "delta_ms": 13081.998590000694,
+          "baseline_ms": 272.6385419991857,
+          "policy_ms": 13354.63713199988
+        },
+        {
+          "query": "22_0023",
+          "ratio": 48.25244023015007,
+          "delta_ms": 12371.037338999486,
+          "baseline_ms": 261.8073749999894,
+          "policy_ms": 12632.844713999475
+        },
+        {
+          "query": "22_0024",
+          "ratio": 38.50805518026353,
+          "delta_ms": 11682.068213000093,
+          "baseline_ms": 311.45491699999184,
+          "policy_ms": 11993.523130000085
+        },
+        {
+          "query": "22_0022",
+          "ratio": 27.124631206545494,
+          "delta_ms": 9160.660712999743,
+          "baseline_ms": 350.65225000016653,
+          "policy_ms": 9511.31296299991
+        },
+        {
+          "query": "22_0010",
+          "ratio": 27.727044171886238,
+          "delta_ms": 8884.761045000232,
+          "baseline_ms": 332.42587499989895,
+          "policy_ms": 9217.186920000131
+        }
+      ]
+    },
+    "23": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 10041.698086999986,
+      "total_policy_ms": 19793.434677999812,
+      "p95_default_ms": 847.505219049821,
+      "p95_policy_ms": 898.0982027502932,
+      "p95_paired_ratio": 3.214709545007508,
+      "faster": 3,
+      "slower": 27,
+      "over_10_percent_slower": 27,
+      "over_20_percent_slower": 27,
+      "over_2x_slower": 18,
+      "worst_relative_regressions": [
+        {
+          "query": "23_0012",
+          "ratio": 3.443388348429774,
+          "delta_ms": 613.5753329999716,
+          "baseline_ms": 251.11658300011186,
+          "policy_ms": 864.6919160000834
+        },
+        {
+          "query": "23_0029",
+          "ratio": 3.2534441764507536,
+          "delta_ms": 534.7007089999352,
+          "baseline_ms": 237.28154200034623,
+          "policy_ms": 771.9822510002814
+        },
+        {
+          "query": "23_0014",
+          "ratio": 3.167367217687986,
+          "delta_ms": 567.3024999996414,
+          "baseline_ms": 261.74729200010916,
+          "policy_ms": 829.0497919997506
+        },
+        {
+          "query": "23_0023",
+          "ratio": 3.1649281159906977,
+          "delta_ms": 440.03895900004864,
+          "baseline_ms": 203.25800000000527,
+          "policy_ms": 643.2969590000539
+        },
+        {
+          "query": "23_0004",
+          "ratio": 3.0080731751744967,
+          "delta_ms": 484.92758299971683,
+          "baseline_ms": 241.4890000000014,
+          "policy_ms": 726.4165829997182
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "23_0012",
+          "ratio": 3.443388348429774,
+          "delta_ms": 613.5753329999716,
+          "baseline_ms": 251.11658300011186,
+          "policy_ms": 864.6919160000834
+        },
+        {
+          "query": "23_0001",
+          "ratio": 2.716194155782218,
+          "delta_ms": 572.075875000337,
+          "baseline_ms": 333.3398340000713,
+          "policy_ms": 905.4157090004082
+        },
+        {
+          "query": "23_0014",
+          "ratio": 3.167367217687986,
+          "delta_ms": 567.3024999996414,
+          "baseline_ms": 261.74729200010916,
+          "policy_ms": 829.0497919997506
+        },
+        {
+          "query": "23_0024",
+          "ratio": 2.7587939684140883,
+          "delta_ms": 566.8562920000113,
+          "baseline_ms": 322.2982920001414,
+          "policy_ms": 889.1545840001527
+        },
+        {
+          "query": "23_0029",
+          "ratio": 3.2534441764507536,
+          "delta_ms": 534.7007089999352,
+          "baseline_ms": 237.28154200034623,
+          "policy_ms": 771.9822510002814
+        }
+      ]
+    },
+    "24": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 32455.313681999996,
+      "total_policy_ms": 29098.075516000335,
+      "p95_default_ms": 1560.5255571001176,
+      "p95_policy_ms": 1315.32379895018,
+      "p95_paired_ratio": 1.1116666394087407,
+      "faster": 21,
+      "slower": 9,
+      "over_10_percent_slower": 4,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "24_0027",
+          "ratio": 1.1127184621011865,
+          "delta_ms": 92.18633399996179,
+          "baseline_ms": 817.845916999886,
+          "policy_ms": 910.0322509998477
+        },
+        {
+          "query": "24_0018",
+          "ratio": 1.1120568702328508,
+          "delta_ms": 106.38874899996154,
+          "baseline_ms": 949.4174589999602,
+          "policy_ms": 1055.8062079999218
+        },
+        {
+          "query": "24_0011",
+          "ratio": 1.111189690623717,
+          "delta_ms": 142.22108400008437,
+          "baseline_ms": 1279.085166999721,
+          "policy_ms": 1421.3062509998053
+        },
+        {
+          "query": "24_0009",
+          "ratio": 1.1108258153054469,
+          "delta_ms": 98.48829300062789,
+          "baseline_ms": 888.6764580001909,
+          "policy_ms": 987.1647510008188
+        },
+        {
+          "query": "24_0010",
+          "ratio": 1.0762721291333284,
+          "delta_ms": 65.85283199910918,
+          "baseline_ms": 863.3931260001191,
+          "policy_ms": 929.2459579992283
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "24_0011",
+          "ratio": 1.111189690623717,
+          "delta_ms": 142.22108400008437,
+          "baseline_ms": 1279.085166999721,
+          "policy_ms": 1421.3062509998053
+        },
+        {
+          "query": "24_0018",
+          "ratio": 1.1120568702328508,
+          "delta_ms": 106.38874899996154,
+          "baseline_ms": 949.4174589999602,
+          "policy_ms": 1055.8062079999218
+        },
+        {
+          "query": "24_0009",
+          "ratio": 1.1108258153054469,
+          "delta_ms": 98.48829300062789,
+          "baseline_ms": 888.6764580001909,
+          "policy_ms": 987.1647510008188
+        },
+        {
+          "query": "24_0027",
+          "ratio": 1.1127184621011865,
+          "delta_ms": 92.18633399996179,
+          "baseline_ms": 817.845916999886,
+          "policy_ms": 910.0322509998477
+        },
+        {
+          "query": "24_0010",
+          "ratio": 1.0762721291333284,
+          "delta_ms": 65.85283199910918,
+          "baseline_ms": 863.3931260001191,
+          "policy_ms": 929.2459579992283
+        }
+      ]
+    },
+    "25": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 62267.26273400073,
+      "total_policy_ms": 34034.67685100168,
+      "p95_default_ms": 9842.50925830027,
+      "p95_policy_ms": 1917.7546075498863,
+      "p95_paired_ratio": 2.589275526000628,
+      "faster": 11,
+      "slower": 19,
+      "over_10_percent_slower": 16,
+      "over_20_percent_slower": 13,
+      "over_2x_slower": 3,
+      "worst_relative_regressions": [
+        {
+          "query": "25_0006",
+          "ratio": 3.217656402118642,
+          "delta_ms": 1493.1525840001996,
+          "baseline_ms": 673.3020419997047,
+          "policy_ms": 2166.4546259999042
+        },
+        {
+          "query": "25_0020",
+          "ratio": 2.5930175672393694,
+          "delta_ms": 915.8938340001441,
+          "baseline_ms": 574.9427079999805,
+          "policy_ms": 1490.8365420001246
+        },
+        {
+          "query": "25_0013",
+          "ratio": 2.5847019200421664,
+          "delta_ms": 892.8047519998472,
+          "baseline_ms": 563.3897080001589,
+          "policy_ms": 1456.194460000006
+        },
+        {
+          "query": "25_0015",
+          "ratio": 1.8001025575404803,
+          "delta_ms": 698.6944590003077,
+          "baseline_ms": 873.256124999898,
+          "policy_ms": 1571.9505840002057
+        },
+        {
+          "query": "25_0028",
+          "ratio": 1.6990948043789493,
+          "delta_ms": 417.7533340007358,
+          "baseline_ms": 597.5632079998832,
+          "policy_ms": 1015.3165420006189
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "25_0006",
+          "ratio": 3.217656402118642,
+          "delta_ms": 1493.1525840001996,
+          "baseline_ms": 673.3020419997047,
+          "policy_ms": 2166.4546259999042
+        },
+        {
+          "query": "25_0020",
+          "ratio": 2.5930175672393694,
+          "delta_ms": 915.8938340001441,
+          "baseline_ms": 574.9427079999805,
+          "policy_ms": 1490.8365420001246
+        },
+        {
+          "query": "25_0013",
+          "ratio": 2.5847019200421664,
+          "delta_ms": 892.8047519998472,
+          "baseline_ms": 563.3897080001589,
+          "policy_ms": 1456.194460000006
+        },
+        {
+          "query": "25_0015",
+          "ratio": 1.8001025575404803,
+          "delta_ms": 698.6944590003077,
+          "baseline_ms": 873.256124999898,
+          "policy_ms": 1571.9505840002057
+        },
+        {
+          "query": "25_0028",
+          "ratio": 1.6990948043789493,
+          "delta_ms": 417.7533340007358,
+          "baseline_ms": 597.5632079998832,
+          "policy_ms": 1015.3165420006189
+        }
+      ]
+    },
+    "26": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 214067.96284700066,
+      "total_policy_ms": 15133.489210000334,
+      "p95_default_ms": 44594.47117204985,
+      "p95_policy_ms": 638.0193609000797,
+      "p95_paired_ratio": 0.9458486856616348,
+      "faster": 30,
+      "slower": 0,
+      "over_10_percent_slower": 0,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "26_0018",
+          "ratio": 0.9895095115057173,
+          "delta_ms": -6.175084000460629,
+          "baseline_ms": 588.6364590005542,
+          "policy_ms": 582.4613750000935
+        },
+        {
+          "query": "26_0019",
+          "ratio": 0.9462354629697426,
+          "delta_ms": -33.18570799956433,
+          "baseline_ms": 617.2415839996575,
+          "policy_ms": 584.0558760000931
+        },
+        {
+          "query": "26_0001",
+          "ratio": 0.9453759578406142,
+          "delta_ms": -25.604667000152403,
+          "baseline_ms": 468.74354200008383,
+          "policy_ms": 443.13887499993143
+        },
+        {
+          "query": "26_0020",
+          "ratio": 0.8437986512729077,
+          "delta_ms": -115.87754099946324,
+          "baseline_ms": 741.8472499998643,
+          "policy_ms": 625.969709000401
+        },
+        {
+          "query": "26_0006",
+          "ratio": 0.8222900750751143,
+          "delta_ms": -103.81804200005718,
+          "baseline_ms": 584.1994590000468,
+          "policy_ms": 480.3814169999896
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "26_0018",
+          "ratio": 0.9895095115057173,
+          "delta_ms": -6.175084000460629,
+          "baseline_ms": 588.6364590005542,
+          "policy_ms": 582.4613750000935
+        },
+        {
+          "query": "26_0001",
+          "ratio": 0.9453759578406142,
+          "delta_ms": -25.604667000152403,
+          "baseline_ms": 468.74354200008383,
+          "policy_ms": 443.13887499993143
+        },
+        {
+          "query": "26_0019",
+          "ratio": 0.9462354629697426,
+          "delta_ms": -33.18570799956433,
+          "baseline_ms": 617.2415839996575,
+          "policy_ms": 584.0558760000931
+        },
+        {
+          "query": "26_0006",
+          "ratio": 0.8222900750751143,
+          "delta_ms": -103.81804200005718,
+          "baseline_ms": 584.1994590000468,
+          "policy_ms": 480.3814169999896
+        },
+        {
+          "query": "26_0020",
+          "ratio": 0.8437986512729077,
+          "delta_ms": -115.87754099946324,
+          "baseline_ms": 741.8472499998643,
+          "policy_ms": 625.969709000401
+        }
+      ]
+    },
+    "27": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 21442.625887999384,
+      "total_policy_ms": 17643.452920000072,
+      "p95_default_ms": 976.0644525999169,
+      "p95_policy_ms": 769.417662350088,
+      "p95_paired_ratio": 1.0304520346085546,
+      "faster": 25,
+      "slower": 5,
+      "over_10_percent_slower": 0,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "27_0003",
+          "ratio": 1.0713737052394527,
+          "delta_ms": 52.47704100020201,
+          "baseline_ms": 735.243334000188,
+          "policy_ms": 787.72037500039
+        },
+        {
+          "query": "27_0018",
+          "ratio": 1.0311343179690242,
+          "delta_ms": 13.582916999439476,
+          "baseline_ms": 436.26833300004364,
+          "policy_ms": 449.8512499994831
+        },
+        {
+          "query": "27_0001",
+          "ratio": 1.0296181327235363,
+          "delta_ms": 15.204249999897002,
+          "baseline_ms": 513.3426249999502,
+          "policy_ms": 528.5468749998472
+        },
+        {
+          "query": "27_0013",
+          "ratio": 1.0266195639571065,
+          "delta_ms": 11.885499999607418,
+          "baseline_ms": 446.4949170001091,
+          "policy_ms": 458.38041699971654
+        },
+        {
+          "query": "27_0028",
+          "ratio": 1.0205231349723332,
+          "delta_ms": 11.529751000125543,
+          "baseline_ms": 561.7928750002648,
+          "policy_ms": 573.3226260003903
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "27_0003",
+          "ratio": 1.0713737052394527,
+          "delta_ms": 52.47704100020201,
+          "baseline_ms": 735.243334000188,
+          "policy_ms": 787.72037500039
+        },
+        {
+          "query": "27_0001",
+          "ratio": 1.0296181327235363,
+          "delta_ms": 15.204249999897002,
+          "baseline_ms": 513.3426249999502,
+          "policy_ms": 528.5468749998472
+        },
+        {
+          "query": "27_0018",
+          "ratio": 1.0311343179690242,
+          "delta_ms": 13.582916999439476,
+          "baseline_ms": 436.26833300004364,
+          "policy_ms": 449.8512499994831
+        },
+        {
+          "query": "27_0013",
+          "ratio": 1.0266195639571065,
+          "delta_ms": 11.885499999607418,
+          "baseline_ms": 446.4949170001091,
+          "policy_ms": 458.38041699971654
+        },
+        {
+          "query": "27_0028",
+          "ratio": 1.0205231349723332,
+          "delta_ms": 11.529751000125543,
+          "baseline_ms": 561.7928750002648,
+          "policy_ms": 573.3226260003903
+        }
+      ]
+    },
+    "28": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 7020.908003000386,
+      "total_policy_ms": 4270.467792000545,
+      "p95_default_ms": 351.0658084501982,
+      "p95_policy_ms": 570.9179418499615,
+      "p95_paired_ratio": 2.140326554056579,
+      "faster": 23,
+      "slower": 7,
+      "over_10_percent_slower": 7,
+      "over_20_percent_slower": 7,
+      "over_2x_slower": 3,
+      "worst_relative_regressions": [
+        {
+          "query": "28_0014",
+          "ratio": 2.5970182531328274,
+          "delta_ms": 364.9305829999321,
+          "baseline_ms": 228.50745899995673,
+          "policy_ms": 593.4380419998888
+        },
+        {
+          "query": "28_0015",
+          "ratio": 2.200604626935593,
+          "delta_ms": 296.4642500000991,
+          "baseline_ms": 246.92912499995145,
+          "policy_ms": 543.3933750000506
+        },
+        {
+          "query": "28_0009",
+          "ratio": 2.0666533538711174,
+          "delta_ms": 341.1024990000442,
+          "baseline_ms": 319.7875840000961,
+          "policy_ms": 660.8900830001403
+        },
+        {
+          "query": "28_0020",
+          "ratio": 1.9512888950389644,
+          "delta_ms": 230.80262400026186,
+          "baseline_ms": 242.6209589998507,
+          "policy_ms": 473.42358300011256
+        },
+        {
+          "query": "28_0025",
+          "ratio": 1.8377916735888447,
+          "delta_ms": 40.30783300004259,
+          "baseline_ms": 48.11200000040117,
+          "policy_ms": 88.41983300044376
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "28_0014",
+          "ratio": 2.5970182531328274,
+          "delta_ms": 364.9305829999321,
+          "baseline_ms": 228.50745899995673,
+          "policy_ms": 593.4380419998888
+        },
+        {
+          "query": "28_0009",
+          "ratio": 2.0666533538711174,
+          "delta_ms": 341.1024990000442,
+          "baseline_ms": 319.7875840000961,
+          "policy_ms": 660.8900830001403
+        },
+        {
+          "query": "28_0015",
+          "ratio": 2.200604626935593,
+          "delta_ms": 296.4642500000991,
+          "baseline_ms": 246.92912499995145,
+          "policy_ms": 543.3933750000506
+        },
+        {
+          "query": "28_0020",
+          "ratio": 1.9512888950389644,
+          "delta_ms": 230.80262400026186,
+          "baseline_ms": 242.6209589998507,
+          "policy_ms": 473.42358300011256
+        },
+        {
+          "query": "28_0027",
+          "ratio": 1.795137920878734,
+          "delta_ms": 198.244249999334,
+          "baseline_ms": 249.3205830005536,
+          "policy_ms": 447.5648329998876
+        }
+      ]
+    },
+    "29": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 32711.102852999375,
+      "total_policy_ms": 28057.228676998875,
+      "p95_default_ms": 1394.020838199935,
+      "p95_policy_ms": 1099.9204915498467,
+      "p95_paired_ratio": 1.0663758209346723,
+      "faster": 21,
+      "slower": 9,
+      "over_10_percent_slower": 0,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "29_0017",
+          "ratio": 1.0827783257450259,
+          "delta_ms": 77.01708200011126,
+          "baseline_ms": 930.401542999789,
+          "policy_ms": 1007.4186249999002
+        },
+        {
+          "query": "29_0026",
+          "ratio": 1.0685098261403478,
+          "delta_ms": 64.94949900024949,
+          "baseline_ms": 948.0318759997317,
+          "policy_ms": 1012.9813749999812
+        },
+        {
+          "query": "29_0011",
+          "ratio": 1.0637675923499577,
+          "delta_ms": 54.802123999706964,
+          "baseline_ms": 859.4040010002573,
+          "policy_ms": 914.2061249999642
+        },
+        {
+          "query": "29_0016",
+          "ratio": 1.054157733170257,
+          "delta_ms": 55.079834000025585,
+          "baseline_ms": 1017.0262080000612,
+          "policy_ms": 1072.1060420000867
+        },
+        {
+          "query": "29_0010",
+          "ratio": 1.0460870585308089,
+          "delta_ms": 43.59704199941916,
+          "baseline_ms": 945.9714590002477,
+          "policy_ms": 989.5685009996669
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "29_0017",
+          "ratio": 1.0827783257450259,
+          "delta_ms": 77.01708200011126,
+          "baseline_ms": 930.401542999789,
+          "policy_ms": 1007.4186249999002
+        },
+        {
+          "query": "29_0026",
+          "ratio": 1.0685098261403478,
+          "delta_ms": 64.94949900024949,
+          "baseline_ms": 948.0318759997317,
+          "policy_ms": 1012.9813749999812
+        },
+        {
+          "query": "29_0016",
+          "ratio": 1.054157733170257,
+          "delta_ms": 55.079834000025585,
+          "baseline_ms": 1017.0262080000612,
+          "policy_ms": 1072.1060420000867
+        },
+        {
+          "query": "29_0011",
+          "ratio": 1.0637675923499577,
+          "delta_ms": 54.802123999706964,
+          "baseline_ms": 859.4040010002573,
+          "policy_ms": 914.2061249999642
+        },
+        {
+          "query": "29_0010",
+          "ratio": 1.0460870585308089,
+          "delta_ms": 43.59704199941916,
+          "baseline_ms": 945.9714590002477,
+          "policy_ms": 989.5685009996669
+        }
+      ]
+    },
+    "30": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 35813.589930999566,
+      "total_policy_ms": 31257.19768199815,
+      "p95_default_ms": 1712.0870921499318,
+      "p95_policy_ms": 1249.581006949893,
+      "p95_paired_ratio": 1.162016424082317,
+      "faster": 24,
+      "slower": 6,
+      "over_10_percent_slower": 3,
+      "over_20_percent_slower": 2,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "30_0008",
+          "ratio": 1.2130016606637182,
+          "delta_ms": 219.48083399956886,
+          "baseline_ms": 1030.4184170004191,
+          "policy_ms": 1249.899250999988
+        },
+        {
+          "query": "30_0024",
+          "ratio": 1.2117047522137672,
+          "delta_ms": 212.86816699966948,
+          "baseline_ms": 1005.4954590000307,
+          "policy_ms": 1218.3636259997002
+        },
+        {
+          "query": "30_0022",
+          "ratio": 1.1012862452549896,
+          "delta_ms": 89.79904300031194,
+          "baseline_ms": 886.5867499998785,
+          "policy_ms": 976.3857930001905
+        },
+        {
+          "query": "30_0020",
+          "ratio": 1.0655634141238501,
+          "delta_ms": 60.23724999977276,
+          "baseline_ms": 918.7631670001792,
+          "policy_ms": 979.000416999952
+        },
+        {
+          "query": "30_0007",
+          "ratio": 1.0593133989094372,
+          "delta_ms": 62.1382489998723,
+          "baseline_ms": 1047.625833999973,
+          "policy_ms": 1109.7640829998454
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "30_0008",
+          "ratio": 1.2130016606637182,
+          "delta_ms": 219.48083399956886,
+          "baseline_ms": 1030.4184170004191,
+          "policy_ms": 1249.899250999988
+        },
+        {
+          "query": "30_0024",
+          "ratio": 1.2117047522137672,
+          "delta_ms": 212.86816699966948,
+          "baseline_ms": 1005.4954590000307,
+          "policy_ms": 1218.3636259997002
+        },
+        {
+          "query": "30_0022",
+          "ratio": 1.1012862452549896,
+          "delta_ms": 89.79904300031194,
+          "baseline_ms": 886.5867499998785,
+          "policy_ms": 976.3857930001905
+        },
+        {
+          "query": "30_0007",
+          "ratio": 1.0593133989094372,
+          "delta_ms": 62.1382489998723,
+          "baseline_ms": 1047.625833999973,
+          "policy_ms": 1109.7640829998454
+        },
+        {
+          "query": "30_0020",
+          "ratio": 1.0655634141238501,
+          "delta_ms": 60.23724999977276,
+          "baseline_ms": 918.7631670001792,
+          "policy_ms": 979.000416999952
+        }
+      ]
+    },
+    "31": {
+      "queries": 23,
+      "results_verified": 23,
+      "result_mismatches": 0,
+      "explicit_applied": 23,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 1532.7656650006247,
+      "total_policy_ms": 1524.03387600134,
+      "p95_default_ms": 78.22426660050041,
+      "p95_policy_ms": 79.46907089935848,
+      "p95_paired_ratio": 1.0754800984425508,
+      "faster": 11,
+      "slower": 12,
+      "over_10_percent_slower": 1,
+      "over_20_percent_slower": 0,
+      "over_2x_slower": 0,
+      "worst_relative_regressions": [
+        {
+          "query": "31_0007",
+          "ratio": 1.1284355389063543,
+          "delta_ms": 7.3550430001887435,
+          "baseline_ms": 57.26641599994764,
+          "policy_ms": 64.62145900013638
+        },
+        {
+          "query": "31_0002",
+          "ratio": 1.0766393386389728,
+          "delta_ms": 5.003875000056723,
+          "baseline_ms": 65.29120799996235,
+          "policy_ms": 70.29508300001908
+        },
+        {
+          "query": "31_0001",
+          "ratio": 1.0650469366747521,
+          "delta_ms": 5.03341600051499,
+          "baseline_ms": 77.3812919996999,
+          "policy_ms": 82.41470800021489
+        },
+        {
+          "query": "31_0003",
+          "ratio": 1.061795626804321,
+          "delta_ms": 4.08254100011618,
+          "baseline_ms": 66.06520900004398,
+          "policy_ms": 70.14775000016016
+        },
+        {
+          "query": "31_0012",
+          "ratio": 1.0513404903340346,
+          "delta_ms": 3.1837500005167385,
+          "baseline_ms": 62.01245799957178,
+          "policy_ms": 65.19620800008852
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "31_0007",
+          "ratio": 1.1284355389063543,
+          "delta_ms": 7.3550430001887435,
+          "baseline_ms": 57.26641599994764,
+          "policy_ms": 64.62145900013638
+        },
+        {
+          "query": "31_0001",
+          "ratio": 1.0650469366747521,
+          "delta_ms": 5.03341600051499,
+          "baseline_ms": 77.3812919996999,
+          "policy_ms": 82.41470800021489
+        },
+        {
+          "query": "31_0002",
+          "ratio": 1.0766393386389728,
+          "delta_ms": 5.003875000056723,
+          "baseline_ms": 65.29120799996235,
+          "policy_ms": 70.29508300001908
+        },
+        {
+          "query": "31_0003",
+          "ratio": 1.061795626804321,
+          "delta_ms": 4.08254100011618,
+          "baseline_ms": 66.06520900004398,
+          "policy_ms": 70.14775000016016
+        },
+        {
+          "query": "31_0012",
+          "ratio": 1.0513404903340346,
+          "delta_ms": 3.1837500005167385,
+          "baseline_ms": 62.01245799957178,
+          "policy_ms": 65.19620800008852
+        }
+      ]
+    },
+    "32": {
+      "queries": 30,
+      "results_verified": 30,
+      "result_mismatches": 0,
+      "explicit_applied": 30,
+      "fallbacks": {},
+      "timeouts": {
+        "postgres_default": 0,
+        "explicit_join_policy": 0
+      },
+      "total_default_ms": 5549.39787800231,
+      "total_policy_ms": 9276.401919001273,
+      "p95_default_ms": 288.58733819981796,
+      "p95_policy_ms": 638.9503588498198,
+      "p95_paired_ratio": 3.065248599224983,
+      "faster": 7,
+      "slower": 23,
+      "over_10_percent_slower": 21,
+      "over_20_percent_slower": 20,
+      "over_2x_slower": 11,
+      "worst_relative_regressions": [
+        {
+          "query": "32_0005",
+          "ratio": 3.1625531037005605,
+          "delta_ms": 385.21612500017,
+          "baseline_ms": 178.13024999986737,
+          "policy_ms": 563.3463750000374
+        },
+        {
+          "query": "32_0017",
+          "ratio": 3.120864425412766,
+          "delta_ms": 397.1349579996968,
+          "baseline_ms": 187.25145899998097,
+          "policy_ms": 584.3864169996777
+        },
+        {
+          "query": "32_0009",
+          "ratio": 2.997273700551027,
+          "delta_ms": 455.52179199967213,
+          "baseline_ms": 228.0717920002644,
+          "policy_ms": 683.5935839999365
+        },
+        {
+          "query": "32_0008",
+          "ratio": 2.882662723262523,
+          "delta_ms": 279.0760399998362,
+          "baseline_ms": 148.23475100001815,
+          "policy_ms": 427.31079099985436
+        },
+        {
+          "query": "32_0026",
+          "ratio": 2.878583535271939,
+          "delta_ms": 327.5793339998927,
+          "baseline_ms": 174.37570799984314,
+          "policy_ms": 501.95504199973584
+        }
+      ],
+      "worst_absolute_regressions": [
+        {
+          "query": "32_0009",
+          "ratio": 2.997273700551027,
+          "delta_ms": 455.52179199967213,
+          "baseline_ms": 228.0717920002644,
+          "policy_ms": 683.5935839999365
+        },
+        {
+          "query": "32_0017",
+          "ratio": 3.120864425412766,
+          "delta_ms": 397.1349579996968,
+          "baseline_ms": 187.25145899998097,
+          "policy_ms": 584.3864169996777
+        },
+        {
+          "query": "32_0013",
+          "ratio": 2.264604766525638,
+          "delta_ms": 389.02304100020046,
+          "baseline_ms": 307.624209000096,
+          "policy_ms": 696.6472500002965
+        },
+        {
+          "query": "32_0005",
+          "ratio": 3.1625531037005605,
+          "delta_ms": 385.21612500017,
+          "baseline_ms": 178.13024999986737,
+          "policy_ms": 563.3463750000374
+        },
+        {
+          "query": "32_0026",
+          "ratio": 2.878583535271939,
+          "delta_ms": 327.5793339998927,
+          "baseline_ms": 174.37570799984314,
+          "policy_ms": 501.95504199973584
+        }
+      ]
+    }
+  }
+}

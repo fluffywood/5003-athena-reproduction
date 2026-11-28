@@ -1,0 +1,4250 @@
+{
+  "database_version": "PostgreSQL 16.1 on aarch64-unknown-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit",
+  "workload_sha256": "70043174596f648a827761171a834455ddb232db8fbb1aa200ae637f69f00134",
+  "query_count": 56,
+  "frozen_join_hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+  "geqo_threshold": 12,
+  "join_collapse_limit": {
+    "postgres_default": 8,
+    "explicit_join": 1
+  },
+  "timed_operation": "plain SELECT execute and fetchall via persistent sessions; pre-rendered SQL",
+  "warmup_pairs": 1,
+  "measured_pairs": 4,
+  "summary": {
+    "complete_pairs": 56,
+    "timeouts": {
+      "postgres_default": 0,
+      "explicit_join": 0
+    },
+    "quantile_method": "inclusive linear interpolation across per-query medians",
+    "total_postgres_ms": 45335.40097549952,
+    "total_explicit_ms": 42578.91922799945,
+    "p95_postgres_ms": 953.8571307500093,
+    "p95_explicit_ms": 778.0625835000308,
+    "explicit_faster": 45,
+    "explicit_slower": 11,
+    "explicit_over_10_percent_slower": 0,
+    "explicit_over_20_percent_slower": 0,
+    "worst_absolute_regression": {
+      "id": "holdout_006",
+      "postgres_ms": 725.5911045000403,
+      "explicit_ms": 777.9967710000619,
+      "delta_ms": 52.40566650002165,
+      "ratio_explicit_to_postgres": 1.0722247918628098
+    },
+    "worst_relative_regression": {
+      "id": "holdout_006",
+      "postgres_ms": 725.5911045000403,
+      "explicit_ms": 777.9967710000619,
+      "delta_ms": 52.40566650002165,
+      "ratio_explicit_to_postgres": 1.0722247918628098
+    },
+    "per_query_medians": [
+      {
+        "id": "holdout_001",
+        "postgres_ms": 981.9382085000825,
+        "explicit_ms": 734.958729500022,
+        "delta_ms": -246.97947900006056,
+        "ratio_explicit_to_postgres": 0.7484775754094308
+      },
+      {
+        "id": "holdout_002",
+        "postgres_ms": 795.0882299999193,
+        "explicit_ms": 763.4637089998932,
+        "delta_ms": -31.624521000026107,
+        "ratio_explicit_to_postgres": 0.9602251425605567
+      },
+      {
+        "id": "holdout_003",
+        "postgres_ms": 812.6738749998594,
+        "explicit_ms": 750.2731459999268,
+        "delta_ms": -62.40072899993265,
+        "ratio_explicit_to_postgres": 0.9232155346448864
+      },
+      {
+        "id": "holdout_004",
+        "postgres_ms": 743.8678129999516,
+        "explicit_ms": 779.0036875001078,
+        "delta_ms": 35.135874500156206,
+        "ratio_explicit_to_postgres": 1.0472340298721305
+      },
+      {
+        "id": "holdout_005",
+        "postgres_ms": 740.7100004999165,
+        "explicit_ms": 749.6256670001458,
+        "delta_ms": 8.915666500229236,
+        "ratio_explicit_to_postgres": 1.0120366492881316
+      },
+      {
+        "id": "holdout_006",
+        "postgres_ms": 725.5911045000403,
+        "explicit_ms": 777.9967710000619,
+        "delta_ms": 52.40566650002165,
+        "ratio_explicit_to_postgres": 1.0722247918628098
+      },
+      {
+        "id": "holdout_007",
+        "postgres_ms": 864.8204374998159,
+        "explicit_ms": 758.2932709999568,
+        "delta_ms": -106.52716649985905,
+        "ratio_explicit_to_postgres": 0.876821636167818
+      },
+      {
+        "id": "holdout_008",
+        "postgres_ms": 771.7099584999687,
+        "explicit_ms": 772.9767084999821,
+        "delta_ms": 1.2667500000134169,
+        "ratio_explicit_to_postgres": 1.0016414845837622
+      },
+      {
+        "id": "holdout_009",
+        "postgres_ms": 780.6041254999627,
+        "explicit_ms": 762.8152914998054,
+        "delta_ms": -17.788834000157294,
+        "ratio_explicit_to_postgres": 0.9772114527465969
+      },
+      {
+        "id": "holdout_010",
+        "postgres_ms": 789.3679794999571,
+        "explicit_ms": 771.0463334999531,
+        "delta_ms": -18.321646000003966,
+        "ratio_explicit_to_postgres": 0.9767894740148818
+      },
+      {
+        "id": "holdout_011",
+        "postgres_ms": 792.6202085000114,
+        "explicit_ms": 768.2674584998495,
+        "delta_ms": -24.352750000161905,
+        "ratio_explicit_to_postgres": 0.9692756382703791
+      },
+      {
+        "id": "holdout_012",
+        "postgres_ms": 798.514583499923,
+        "explicit_ms": 778.2600209999373,
+        "delta_ms": -20.254562499985695,
+        "ratio_explicit_to_postgres": 0.9746346993298368
+      },
+      {
+        "id": "holdout_013",
+        "postgres_ms": 724.0054165000629,
+        "explicit_ms": 750.2366050000546,
+        "delta_ms": 26.23118849999173,
+        "ratio_explicit_to_postgres": 1.0362306522882063
+      },
+      {
+        "id": "holdout_014",
+        "postgres_ms": 804.3370419999292,
+        "explicit_ms": 743.7232710001354,
+        "delta_ms": -60.613770999793815,
+        "ratio_explicit_to_postgres": 0.9246413284049659
+      },
+      {
+        "id": "holdout_015",
+        "postgres_ms": 770.6857084999683,
+        "explicit_ms": 763.4094799999502,
+        "delta_ms": -7.276228500018078,
+        "ratio_explicit_to_postgres": 0.9905587603094649
+      },
+      {
+        "id": "holdout_016",
+        "postgres_ms": 779.887333500028,
+        "explicit_ms": 765.9148340000002,
+        "delta_ms": -13.97249950002788,
+        "ratio_explicit_to_postgres": 0.9820839512326464
+      },
+      {
+        "id": "holdout_017",
+        "postgres_ms": 762.354604499933,
+        "explicit_ms": 765.6225004999442,
+        "delta_ms": 3.2678960000112056,
+        "ratio_explicit_to_postgres": 1.0042865826227347
+      },
+      {
+        "id": "holdout_018",
+        "postgres_ms": 935.428125499925,
+        "explicit_ms": 722.6478755000016,
+        "delta_ms": -212.7802499999234,
+        "ratio_explicit_to_postgres": 0.7725316951677006
+      },
+      {
+        "id": "holdout_019",
+        "postgres_ms": 777.7961880001385,
+        "explicit_ms": 759.6621880001067,
+        "delta_ms": -18.134000000031847,
+        "ratio_explicit_to_postgres": 0.9766854090058505
+      },
+      {
+        "id": "holdout_020",
+        "postgres_ms": 745.3491879999774,
+        "explicit_ms": 744.1393960000369,
+        "delta_ms": -1.2097919999405349,
+        "ratio_explicit_to_postgres": 0.99837687889191
+      },
+      {
+        "id": "holdout_021",
+        "postgres_ms": 744.0671670000256,
+        "explicit_ms": 775.6421249998766,
+        "delta_ms": 31.574957999850994,
+        "ratio_explicit_to_postgres": 1.042435628663951
+      },
+      {
+        "id": "holdout_022",
+        "postgres_ms": 814.349541500178,
+        "explicit_ms": 772.3623340000358,
+        "delta_ms": -41.987207500142176,
+        "ratio_explicit_to_postgres": 0.9484408041505197
+      },
+      {
+        "id": "holdout_023",
+        "postgres_ms": 746.2578959999746,
+        "explicit_ms": 745.0409170000967,
+        "delta_ms": -1.216978999877938,
+        "ratio_explicit_to_postgres": 0.9983692246254263
+      },
+      {
+        "id": "holdout_024",
+        "postgres_ms": 764.0072919999739,
+        "explicit_ms": 751.6368754999121,
+        "delta_ms": -12.370416500061765,
+        "ratio_explicit_to_postgres": 0.9838085099061303
+      },
+      {
+        "id": "holdout_025",
+        "postgres_ms": 738.3409380001922,
+        "explicit_ms": 754.6469169999455,
+        "delta_ms": 16.30597899975328,
+        "ratio_explicit_to_postgres": 1.0220846199371232
+      },
+      {
+        "id": "holdout_026",
+        "postgres_ms": 781.333896000092,
+        "explicit_ms": 764.5700209999404,
+        "delta_ms": -16.76387500015153,
+        "ratio_explicit_to_postgres": 0.9785445440342837
+      },
+      {
+        "id": "holdout_027",
+        "postgres_ms": 944.4967714999848,
+        "explicit_ms": 761.0754590000397,
+        "delta_ms": -183.4213124999451,
+        "ratio_explicit_to_postgres": 0.8057999582056294
+      },
+      {
+        "id": "holdout_028",
+        "postgres_ms": 780.6187505000253,
+        "explicit_ms": 765.7466669999167,
+        "delta_ms": -14.872083500108602,
+        "ratio_explicit_to_postgres": 0.980948339390282
+      },
+      {
+        "id": "holdout_029",
+        "postgres_ms": 850.5753959998401,
+        "explicit_ms": 766.9381670000348,
+        "delta_ms": -83.6372289998053,
+        "ratio_explicit_to_postgres": 0.9016698232829897
+      },
+      {
+        "id": "holdout_030",
+        "postgres_ms": 871.4776255000061,
+        "explicit_ms": 763.1668550000086,
+        "delta_ms": -108.31077049999749,
+        "ratio_explicit_to_postgres": 0.8757159480280923
+      },
+      {
+        "id": "holdout_031",
+        "postgres_ms": 877.0234590000427,
+        "explicit_ms": 751.6795834999357,
+        "delta_ms": -125.34387550010706,
+        "ratio_explicit_to_postgres": 0.857080361746514
+      },
+      {
+        "id": "holdout_032",
+        "postgres_ms": 824.7157714999958,
+        "explicit_ms": 764.1432919999716,
+        "delta_ms": -60.5724795000242,
+        "ratio_explicit_to_postgres": 0.9265535089866721
+      },
+      {
+        "id": "holdout_033",
+        "postgres_ms": 789.3646465000757,
+        "explicit_ms": 743.8264789999494,
+        "delta_ms": -45.53816750012629,
+        "ratio_explicit_to_postgres": 0.942310353393662
+      },
+      {
+        "id": "holdout_034",
+        "postgres_ms": 752.2217294999791,
+        "explicit_ms": 761.3999170000625,
+        "delta_ms": 9.178187500083368,
+        "ratio_explicit_to_postgres": 1.0122014389376712
+      },
+      {
+        "id": "holdout_035",
+        "postgres_ms": 817.425958499939,
+        "explicit_ms": 774.5837499999197,
+        "delta_ms": -42.8422085000193,
+        "ratio_explicit_to_postgres": 0.9475888818375193
+      },
+      {
+        "id": "holdout_036",
+        "postgres_ms": 788.9592499998344,
+        "explicit_ms": 755.7660209999995,
+        "delta_ms": -33.1932289998349,
+        "ratio_explicit_to_postgres": 0.9579278283386096
+      },
+      {
+        "id": "holdout_037",
+        "postgres_ms": 807.485396499942,
+        "explicit_ms": 757.9513754999425,
+        "delta_ms": -49.534020999999484,
+        "ratio_explicit_to_postgres": 0.9386564497454624
+      },
+      {
+        "id": "holdout_038",
+        "postgres_ms": 782.5863545000402,
+        "explicit_ms": 762.7625630000239,
+        "delta_ms": -19.82379150001634,
+        "ratio_explicit_to_postgres": 0.9746688766216977
+      },
+      {
+        "id": "holdout_039",
+        "postgres_ms": 791.9539174997681,
+        "explicit_ms": 772.197687999892,
+        "delta_ms": -19.7562294998761,
+        "ratio_explicit_to_postgres": 0.9750538142897919
+      },
+      {
+        "id": "holdout_040",
+        "postgres_ms": 751.8219170000293,
+        "explicit_ms": 769.5090420000952,
+        "delta_ms": 17.687125000065862,
+        "ratio_explicit_to_postgres": 1.023525684208093
+      },
+      {
+        "id": "holdout_041",
+        "postgres_ms": 867.0469165000441,
+        "explicit_ms": 767.3790625000265,
+        "delta_ms": -99.66785400001754,
+        "ratio_explicit_to_postgres": 0.8850490647007422
+      },
+      {
+        "id": "holdout_042",
+        "postgres_ms": 755.2996669999175,
+        "explicit_ms": 752.745167500052,
+        "delta_ms": -2.5544994998654147,
+        "ratio_explicit_to_postgres": 0.996617899343168
+      },
+      {
+        "id": "holdout_043",
+        "postgres_ms": 761.8693339998117,
+        "explicit_ms": 757.0182924999926,
+        "delta_ms": -4.851041499819075,
+        "ratio_explicit_to_postgres": 0.9936327119581633
+      },
+      {
+        "id": "holdout_044",
+        "postgres_ms": 982.2800415000756,
+        "explicit_ms": 757.1455835000052,
+        "delta_ms": -225.13445800007048,
+        "ratio_explicit_to_postgres": 0.7708042019704896
+      },
+      {
+        "id": "holdout_045",
+        "postgres_ms": 775.4018330000463,
+        "explicit_ms": 774.4739794999305,
+        "delta_ms": -0.9278535001158161,
+        "ratio_explicit_to_postgres": 0.9988033901125486
+      },
+      {
+        "id": "holdout_046",
+        "postgres_ms": 843.0296875001204,
+        "explicit_ms": 754.0041459999429,
+        "delta_ms": -89.0255415001775,
+        "ratio_explicit_to_postgres": 0.8943980943729638
+      },
+      {
+        "id": "holdout_047",
+        "postgres_ms": 765.6251670000529,
+        "explicit_ms": 742.0363755001063,
+        "delta_ms": -23.588791499946637,
+        "ratio_explicit_to_postgres": 0.9691901565979414
+      },
+      {
+        "id": "holdout_048",
+        "postgres_ms": 774.1931040000054,
+        "explicit_ms": 754.2376879999892,
+        "delta_ms": -19.955416000016157,
+        "ratio_explicit_to_postgres": 0.9742242395380262
+      },
+      {
+        "id": "holdout_049",
+        "postgres_ms": 876.1885835001522,
+        "explicit_ms": 759.7379169999385,
+        "delta_ms": -116.45066650021363,
+        "ratio_explicit_to_postgres": 0.8670940609211973
+      },
+      {
+        "id": "holdout_050",
+        "postgres_ms": 879.6715419999828,
+        "explicit_ms": 767.2642710000446,
+        "delta_ms": -112.40727099993819,
+        "ratio_explicit_to_postgres": 0.8722167699726037
+      },
+      {
+        "id": "holdout_051",
+        "postgres_ms": 1173.7340209998592,
+        "explicit_ms": 753.8768130000335,
+        "delta_ms": -419.85720799982573,
+        "ratio_explicit_to_postgres": 0.642289308746316
+      },
+      {
+        "id": "holdout_052",
+        "postgres_ms": 785.312458500016,
+        "explicit_ms": 775.1021254999841,
+        "delta_ms": -10.210333000031824,
+        "ratio_explicit_to_postgres": 0.9869983814855885
+      },
+      {
+        "id": "holdout_053",
+        "postgres_ms": 847.4431255000354,
+        "explicit_ms": 789.8208130000057,
+        "delta_ms": -57.62231250002969,
+        "ratio_explicit_to_postgres": 0.9320045077172234
+      },
+      {
+        "id": "holdout_054",
+        "postgres_ms": 829.8325005001743,
+        "explicit_ms": 756.7509379998683,
+        "delta_ms": -73.08156250030606,
+        "ratio_explicit_to_postgres": 0.911932152023141
+      },
+      {
+        "id": "holdout_055",
+        "postgres_ms": 764.192375499988,
+        "explicit_ms": 750.7583750000322,
+        "delta_ms": -13.4340004999558,
+        "ratio_explicit_to_postgres": 0.9824206561977717
+      },
+      {
+        "id": "holdout_056",
+        "postgres_ms": 737.8468129999192,
+        "explicit_ms": 749.5846880000272,
+        "delta_ms": 11.737875000108033,
+        "ratio_explicit_to_postgres": 1.0159082817643197
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "holdout_008",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 748.7035839999407,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_008",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 771.0879169999316,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 720.2849999998762,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 1033.5411259998182,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 706.9354590000785,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 749.0881259998332,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 787.6395840000896,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 712.2082920000139,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 792.136249999885,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 721.3437919999706,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 737.9777090000061,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 943.7449170000036,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 1131.6320839998752,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 714.6495829999822,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 715.9822919998078,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 901.5582500001074,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 722.0870839998952,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 708.6450009999226,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 719.0248750000592,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 747.8101259998766,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 717.637459000116,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 715.7927079999808,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 739.5215840001583,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 754.6027089999825,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 688.686749999988,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 737.2292500001549,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 750.6900420000875,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 733.393666999973,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 728.0655000001843,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 705.7719169999928,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 759.8762919999444,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 726.6842920000727,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 728.5247499999059,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 929.0877089999867,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 901.2677499999882,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 745.5654170000798,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 755.4580010000791,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 747.2931669999525,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 742.4180840000645,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 864.1379170001073,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 865.6355010000425,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 722.8493760001129,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 751.508708999836,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 743.7044169998899,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 729.3592510000053,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 813.6587920000693,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 739.975000999948,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 918.7090840000565,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 779.3856250000317,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 751.1409169999297,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 739.7625839998909,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 718.4738330001892,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 728.5133749999204,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 720.1450840000234,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 843.2039589999931,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 751.3031670000601,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 771.0024579998844,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 765.719375000117,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 749.56700000007,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 762.212166999916,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 729.8397079998722,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 740.6544999998914,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 728.3443339999849,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 749.250333999953,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 809.8903339998742,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 765.4524590000165,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 753.7933339999654,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 800.858708000078,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 759.3990840000515,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 763.0989589999899,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 771.2331259999701,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 751.7936670001291,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 742.2782090000055,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 749.5808749999924,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 716.0277919999771,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 728.8070419999713,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 751.3604170001145,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 758.4795420000319,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 867.4750010000025,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 763.1165010000132,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 714.9587080000401,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 740.4718760001288,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 975.5434589999368,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 727.4641249998695,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 753.5855000000993,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 844.7478339999179,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 862.0099590000336,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 784.5384580000427,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 748.58858399989,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 782.1818759998678,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 717.7083760000187,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 715.152499999931,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 738.4040840001944,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 829.4656260000011,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 773.3539169998949,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 773.732500000051,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 864.4675000000461,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 759.4624169998951,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 765.1820419998785,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 782.8678339999442,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 767.8818340000362,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 745.0081670001509,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 727.2117510001408,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 753.27591700011,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 751.0379999998804,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 796.5305000000171,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 754.4932499999959,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 748.5267090000889,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 753.5820420000618,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 730.8298750001541,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "explicit_join",
+      "repeat": 1,
+      "wall_ms": 760.0992509999287,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 803.6022919998231,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 808.5029589999522,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 813.1964589999825,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 758.8041670001076,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 1120.8533750000242,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 779.8225420001472,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 731.6120010000304,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 731.7326669999602,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 796.226999999817,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 853.7747499999568,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 824.5977510000557,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 840.1624579998952,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 754.1396260000965,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 749.5414999998502,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 746.6384170002129,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 988.5154999999486,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 731.9397500000377,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 940.7896670002174,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 752.1312510000371,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 708.8696669998171,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 733.3142090001274,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 742.0895839998138,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 711.6775829999824,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 738.6250829999881,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 923.2915420000154,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 755.0612919999367,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 1113.1097920001594,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 733.5319590001745,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 721.2001249999958,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 771.9003759998486,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 766.5737919999174,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 735.1287089998095,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 768.3170000000246,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 731.9932919999701,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 800.1614170000266,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 717.3911259999386,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 733.2806670001446,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 822.7734590000182,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 765.1435420000325,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 738.5476669999207,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 756.5439580000657,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 750.870624999834,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 781.9137090000368,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 753.8280009998743,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 761.0969170000317,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 719.7188760001154,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 775.6518749999941,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 766.868125000201,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 823.9429590000782,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 757.2335419999945,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 758.5343339999326,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 744.16558300004,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 741.8700840000838,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 759.0344170000662,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 877.8590839999652,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 764.4524999998339,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 750.4560840000067,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 744.3232509999689,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 792.2724170000492,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 825.3699169999891,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 787.8567090001525,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 777.9999580000094,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 763.5957910001707,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 763.2045419998121,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 742.157041999917,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 762.8341249999266,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 818.0956260000585,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 734.432624999954,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 763.7760420000177,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 744.1911249998157,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 714.4679169998653,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 811.296332999973,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 752.5341670000216,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 760.0134169999819,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 822.2960420000618,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_008",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 751.2675010000294,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_008",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 759.1747920000671,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 836.5787919999548,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 753.081333999944,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 774.1119170000275,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 764.7521669998696,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 762.942958999929,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 758.5040419999132,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 785.2111669999431,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 784.6927499999765,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 775.6673339999907,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 783.2821670001522,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 740.0872919999983,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 769.2099169998983,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 1321.5786250000292,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 724.2399589999877,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 741.5226670000266,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 739.0100840000287,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 708.7816669998119,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 713.820209000005,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 758.0935000000864,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 789.7526670001298,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 731.0838340001737,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 771.3740420001614,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 822.4772089999988,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 757.2373749999315,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 747.6814999999988,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 747.9800000000978,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 748.8850839999941,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 800.5266669999855,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 745.5541249998987,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 805.5538339999657,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 876.9117919998735,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 748.6431669999547,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 801.665666999952,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 781.0043750000659,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 778.3696670001063,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "explicit_join",
+      "repeat": 2,
+      "wall_ms": 747.7039170000808,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 751.9357500000297,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 900.9876669999812,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 772.9909590000261,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 780.274499999905,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 834.3683340001462,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 783.797001000039,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 755.1931250000052,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 763.1520840000121,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 772.2840839999208,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 1011.1344590000044,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 939.6522919998915,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 768.7327920000371,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 783.4240829999999,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 820.9721260000151,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 823.7672089999251,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 822.927959000026,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 787.4911260000772,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 797.2622500001307,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 932.226541999853,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 747.9249580001124,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 769.2112090001046,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 775.2420420001727,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 961.5527920000204,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 721.0557920000156,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 759.2298750000737,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 851.4502909999919,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 794.2991670001902,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 1215.8359579998432,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 811.3685010000609,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 755.8034999999563,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 783.9337080001769,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 758.0192919999718,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 753.4727079998902,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 775.6293340000866,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 749.588501000062,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 733.4154169998328,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 749.5944170000257,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 831.335916999933,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 849.6194589999959,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 749.5082919999732,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 776.8579999999474,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 787.2078749999218,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 776.2756249999256,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 830.427249999957,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 732.2181250001449,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 767.1590009999818,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 767.6604169998882,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 858.0753339999774,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 783.9034170001469,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 773.2231249999586,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 794.2444169998453,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 832.8762920000372,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 743.0717090001053,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 789.6666669998922,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 889.9090009999782,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 750.2778329999273,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 763.2028749999336,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 784.6507920000931,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 841.8454170000587,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 776.8503340000734,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 763.7731669999539,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 773.3588759999748,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 895.4919170000721,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 767.9433749999589,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 790.4945419998057,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 1121.5609170001244,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 742.098833,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 791.0897090000617,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 744.8342919999504,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 742.1018340000956,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 790.0067500002024,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 773.4700840001096,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 773.7314589999187,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 790.8023339998635,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 766.1725840000599,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 751.9497499999943,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 780.4867919999197,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 753.2547510002132,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 770.663291999881,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 781.354416999875,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 772.9843750000782,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 801.8344170000091,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 762.6300829999764,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 740.9894590000476,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 755.9805839998717,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 759.6975839999232,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 784.9938760000441,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 766.2051669999528,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_008",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 772.3320000000058,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_008",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 786.7786249998971,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 733.1140419998974,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 780.964375999929,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 844.3126250001569,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 774.2024589999801,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 1010.4065419998278,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 730.6471250001323,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 770.2857500000846,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 747.8368749998481,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 809.481999999889,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 783.2551249998687,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 879.5664159999887,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 789.4959170000675,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 761.230876000127,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 765.8397090001472,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 761.5112080000017,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 770.9889590000785,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 765.5098759998964,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 768.3005419999063,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 787.096333999898,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 761.3243329999477,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "explicit_join",
+      "repeat": 3,
+      "wall_ms": 788.0797079999411,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "postgres_default",
+      "repeat": 3,
+      "wall_ms": 757.5657509999019,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 808.4142499999416,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_016",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 773.3501259999684,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 805.5128339999555,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_010",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 776.3732919997892,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 797.9736249999405,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_018",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 909.3034589998297,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 781.156583999973,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_033",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 754.9732499999209,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 763.6202510000203,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_042",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 804.9179590000222,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_008",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 800.0476669999443,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_008",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 812.2835010001381,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 1129.160167000009,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_027",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 747.0701249999365,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 810.0045839998984,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_047",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 752.9889170000388,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 766.3112919999548,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_028",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 776.493875999904,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 780.3416670001297,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_006",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 731.0371250000571,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 1311.1344169999484,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_051",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 748.9494589999595,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 749.2687080000451,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_020",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 749.1757089999282,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 767.5997919998281,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_005",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 762.0220840001366,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 779.5546249999461,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_040",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 817.9046669999934,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 821.6040830000111,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_031",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 1113.9954580000904,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 759.6477500001129,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_034",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 792.8995419999865,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 765.9123749999708,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_035",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 868.340791999799,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 800.5476670000462,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_011",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 751.3237499997558,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 764.3062499996631,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_009",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 801.5459169996575,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 825.7680839997192,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_045",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 772.0899589999135,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 763.5277919998771,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_048",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 798.0673330002901,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 755.9594589997687,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_056",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 784.4007089997831,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 771.3862919999883,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_013",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 753.9462090003326,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 776.0840829996596,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_036",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 777.5477499999397,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 920.6880419997105,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_050",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 791.1032090000845,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 858.6460000001352,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_015",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 784.5173330001671,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 745.9772920001342,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_021",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 796.8942499996956,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 772.3072509998019,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_001",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 975.3609170002164,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 735.9585010003684,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_014",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 768.5116259999631,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 728.9865839998129,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_003",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 823.6820829997669,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 772.8060419999565,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_023",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 761.7123340000944,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 783.9672499999324,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_007",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 852.7290829997582,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 787.2299169998769,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_017",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 768.3020419999593,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 887.9096670002582,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_049",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 795.2246249997188,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 760.3536259998691,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_002",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 818.2760839999901,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 791.9319580000774,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_019",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 769.4168339999123,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 948.0029169999398,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_053",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 785.3972090001662,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 802.7782080002908,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_024",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 783.7311250000312,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 928.6041669997758,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_032",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 776.0212089997367,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 795.8067919998939,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_039",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 801.7259589996684,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 796.5024999998604,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_012",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 793.4210829998847,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 804.8956669999825,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_029",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 856.4029579997623,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 807.7799170000617,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_052",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 796.8924169999809,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 840.8008749997862,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_026",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 804.2833749996134,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 794.8839579999003,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_030",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 898.6426259998552,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 743.4012090002398,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_025",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 798.964167000122,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 784.5425430000432,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_037",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 841.3832920000459,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 774.3703750002169,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_038",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 776.5905000001112,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 782.2239580000314,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_041",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 854.5274170000994,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 756.264500999805,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_054",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 825.2966670002024,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 776.0936660001789,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_004",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 744.663916999798,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 789.4453339999927,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_055",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 777.4644169999192,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 855.6321250002838,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_046",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 790.6458340003155,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 755.4381259997172,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_043",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 823.6119580001287,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 831.4368330002253,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_022",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 797.0728329996746,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "postgres_default",
+      "repeat": 4,
+      "wall_ms": 1212.023918000341,
+      "status": "ok"
+    },
+    {
+      "id": "holdout_044",
+      "arm": "explicit_join",
+      "repeat": 4,
+      "wall_ms": 760.7023759996991,
+      "status": "ok"
+    }
+  ],
+  "untimed_explain_diagnostics": [
+    {
+      "id": "holdout_001",
+      "arm": "postgres_default",
+      "planning_ms": 21.977,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_001",
+      "arm": "explicit_join",
+      "planning_ms": 0.602,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_002",
+      "arm": "postgres_default",
+      "planning_ms": 21.205,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_002",
+      "arm": "explicit_join",
+      "planning_ms": 0.619,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_003",
+      "arm": "postgres_default",
+      "planning_ms": 19.797,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_003",
+      "arm": "explicit_join",
+      "planning_ms": 0.585,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_004",
+      "arm": "postgres_default",
+      "planning_ms": 20.505,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_004",
+      "arm": "explicit_join",
+      "planning_ms": 0.559,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_005",
+      "arm": "postgres_default",
+      "planning_ms": 19.762,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_005",
+      "arm": "explicit_join",
+      "planning_ms": 0.606,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_006",
+      "arm": "postgres_default",
+      "planning_ms": 19.049,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_006",
+      "arm": "explicit_join",
+      "planning_ms": 0.533,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_007",
+      "arm": "postgres_default",
+      "planning_ms": 18.959,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_007",
+      "arm": "explicit_join",
+      "planning_ms": 0.535,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_008",
+      "arm": "postgres_default",
+      "planning_ms": 19.555,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_008",
+      "arm": "explicit_join",
+      "planning_ms": 0.526,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_009",
+      "arm": "postgres_default",
+      "planning_ms": 18.181,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_009",
+      "arm": "explicit_join",
+      "planning_ms": 0.554,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_010",
+      "arm": "postgres_default",
+      "planning_ms": 20.01,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_010",
+      "arm": "explicit_join",
+      "planning_ms": 0.51,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_011",
+      "arm": "postgres_default",
+      "planning_ms": 18.361,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_011",
+      "arm": "explicit_join",
+      "planning_ms": 0.521,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_012",
+      "arm": "postgres_default",
+      "planning_ms": 18.461,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_012",
+      "arm": "explicit_join",
+      "planning_ms": 0.522,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_013",
+      "arm": "postgres_default",
+      "planning_ms": 18.248,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_013",
+      "arm": "explicit_join",
+      "planning_ms": 0.528,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_014",
+      "arm": "postgres_default",
+      "planning_ms": 18.08,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_014",
+      "arm": "explicit_join",
+      "planning_ms": 0.468,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_015",
+      "arm": "postgres_default",
+      "planning_ms": 18.597,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_015",
+      "arm": "explicit_join",
+      "planning_ms": 0.479,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_016",
+      "arm": "postgres_default",
+      "planning_ms": 20.108,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_016",
+      "arm": "explicit_join",
+      "planning_ms": 0.507,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_017",
+      "arm": "postgres_default",
+      "planning_ms": 17.675,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_017",
+      "arm": "explicit_join",
+      "planning_ms": 0.471,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_018",
+      "arm": "postgres_default",
+      "planning_ms": 17.882,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_018",
+      "arm": "explicit_join",
+      "planning_ms": 0.479,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_019",
+      "arm": "postgres_default",
+      "planning_ms": 17.269,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_019",
+      "arm": "explicit_join",
+      "planning_ms": 0.498,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_020",
+      "arm": "postgres_default",
+      "planning_ms": 18.134,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_020",
+      "arm": "explicit_join",
+      "planning_ms": 0.508,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_021",
+      "arm": "postgres_default",
+      "planning_ms": 18.299,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_021",
+      "arm": "explicit_join",
+      "planning_ms": 0.467,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_022",
+      "arm": "postgres_default",
+      "planning_ms": 17.719,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_022",
+      "arm": "explicit_join",
+      "planning_ms": 0.498,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_023",
+      "arm": "postgres_default",
+      "planning_ms": 17.236,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_023",
+      "arm": "explicit_join",
+      "planning_ms": 0.501,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_024",
+      "arm": "postgres_default",
+      "planning_ms": 21.169,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_024",
+      "arm": "explicit_join",
+      "planning_ms": 0.465,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_025",
+      "arm": "postgres_default",
+      "planning_ms": 17.957,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_025",
+      "arm": "explicit_join",
+      "planning_ms": 0.471,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_026",
+      "arm": "postgres_default",
+      "planning_ms": 17.305,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_026",
+      "arm": "explicit_join",
+      "planning_ms": 0.452,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_027",
+      "arm": "postgres_default",
+      "planning_ms": 17.457,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_027",
+      "arm": "explicit_join",
+      "planning_ms": 0.487,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_028",
+      "arm": "postgres_default",
+      "planning_ms": 21.246,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_028",
+      "arm": "explicit_join",
+      "planning_ms": 0.462,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_029",
+      "arm": "postgres_default",
+      "planning_ms": 17.853,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_029",
+      "arm": "explicit_join",
+      "planning_ms": 0.47,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_030",
+      "arm": "postgres_default",
+      "planning_ms": 17.422,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_030",
+      "arm": "explicit_join",
+      "planning_ms": 0.494,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_031",
+      "arm": "postgres_default",
+      "planning_ms": 16.54,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_031",
+      "arm": "explicit_join",
+      "planning_ms": 0.47,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_032",
+      "arm": "postgres_default",
+      "planning_ms": 17.407,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_032",
+      "arm": "explicit_join",
+      "planning_ms": 0.502,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_033",
+      "arm": "postgres_default",
+      "planning_ms": 18.194,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_033",
+      "arm": "explicit_join",
+      "planning_ms": 0.463,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_034",
+      "arm": "postgres_default",
+      "planning_ms": 17.861,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_034",
+      "arm": "explicit_join",
+      "planning_ms": 0.501,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_035",
+      "arm": "postgres_default",
+      "planning_ms": 17.152,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_035",
+      "arm": "explicit_join",
+      "planning_ms": 0.47,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_036",
+      "arm": "postgres_default",
+      "planning_ms": 17.727,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_036",
+      "arm": "explicit_join",
+      "planning_ms": 0.536,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_037",
+      "arm": "postgres_default",
+      "planning_ms": 17.344,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_037",
+      "arm": "explicit_join",
+      "planning_ms": 0.475,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_038",
+      "arm": "postgres_default",
+      "planning_ms": 17.328,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_038",
+      "arm": "explicit_join",
+      "planning_ms": 0.479,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_039",
+      "arm": "postgres_default",
+      "planning_ms": 18.034,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_039",
+      "arm": "explicit_join",
+      "planning_ms": 0.463,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_040",
+      "arm": "postgres_default",
+      "planning_ms": 17.601,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_040",
+      "arm": "explicit_join",
+      "planning_ms": 0.466,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_041",
+      "arm": "postgres_default",
+      "planning_ms": 17.656,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_041",
+      "arm": "explicit_join",
+      "planning_ms": 0.517,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_042",
+      "arm": "postgres_default",
+      "planning_ms": 17.299,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_042",
+      "arm": "explicit_join",
+      "planning_ms": 0.493,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_043",
+      "arm": "postgres_default",
+      "planning_ms": 17.317,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_043",
+      "arm": "explicit_join",
+      "planning_ms": 0.458,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_044",
+      "arm": "postgres_default",
+      "planning_ms": 18.277,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_044",
+      "arm": "explicit_join",
+      "planning_ms": 0.468,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_045",
+      "arm": "postgres_default",
+      "planning_ms": 17.379,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_045",
+      "arm": "explicit_join",
+      "planning_ms": 0.753,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_046",
+      "arm": "postgres_default",
+      "planning_ms": 18.551,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_046",
+      "arm": "explicit_join",
+      "planning_ms": 0.449,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_047",
+      "arm": "postgres_default",
+      "planning_ms": 18.377,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_047",
+      "arm": "explicit_join",
+      "planning_ms": 0.502,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_048",
+      "arm": "postgres_default",
+      "planning_ms": 17.511,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_048",
+      "arm": "explicit_join",
+      "planning_ms": 0.476,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_049",
+      "arm": "postgres_default",
+      "planning_ms": 17.616,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_049",
+      "arm": "explicit_join",
+      "planning_ms": 0.498,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_050",
+      "arm": "postgres_default",
+      "planning_ms": 17.042,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_050",
+      "arm": "explicit_join",
+      "planning_ms": 0.495,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_051",
+      "arm": "postgres_default",
+      "planning_ms": 17.206,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_051",
+      "arm": "explicit_join",
+      "planning_ms": 0.458,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_052",
+      "arm": "postgres_default",
+      "planning_ms": 17.49,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_052",
+      "arm": "explicit_join",
+      "planning_ms": 0.517,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_053",
+      "arm": "postgres_default",
+      "planning_ms": 16.7,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_053",
+      "arm": "explicit_join",
+      "planning_ms": 0.469,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_054",
+      "arm": "postgres_default",
+      "planning_ms": 17.339,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_054",
+      "arm": "explicit_join",
+      "planning_ms": 0.735,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_055",
+      "arm": "postgres_default",
+      "planning_ms": 18.674,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_055",
+      "arm": "explicit_join",
+      "planning_ms": 0.449,
+      "join_grouping_matched": true
+    },
+    {
+      "id": "holdout_056",
+      "arm": "postgres_default",
+      "planning_ms": 18.034,
+      "join_grouping_matched": false
+    },
+    {
+      "id": "holdout_056",
+      "arm": "explicit_join",
+      "planning_ms": 0.449,
+      "join_grouping_matched": true
+    }
+  ]
+}

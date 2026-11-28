@@ -1,0 +1,328 @@
+{
+  "workload": "JOB",
+  "queries": [
+    "29a",
+    "29b",
+    "29c"
+  ],
+  "frozen_hint": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+  "repeats": 3,
+  "summary": {
+    "postgres_default": {
+      "wall_ms": 2882.5729609998234,
+      "planning_ms": 59.515,
+      "execution_ms": 2822.486,
+      "p95_wall_ms": 1214.0505509999232,
+      "queries_faster_than_default": 0,
+      "directed_matches": 0,
+      "unordered_matches": 0
+    },
+    "leading_geqo20": {
+      "wall_ms": 3092.257626000219,
+      "planning_ms": 757.739,
+      "execution_ms": 2328.353,
+      "p95_wall_ms": 1072.4297042000671,
+      "queries_faster_than_default": 1,
+      "directed_matches": 9,
+      "unordered_matches": 9
+    },
+    "explicit_join_geqo12": {
+      "wall_ms": 2486.0304589999487,
+      "planning_ms": 2.09,
+      "execution_ms": 2479.656,
+      "p95_wall_ms": 949.8506416999817,
+      "queries_faster_than_default": 3,
+      "directed_matches": 0,
+      "unordered_matches": 9
+    }
+  },
+  "result_checks": [
+    {
+      "query": "29a",
+      "equal": true,
+      "nonempty_min": true
+    },
+    {
+      "query": "29b",
+      "equal": true,
+      "nonempty_min": true
+    },
+    {
+      "query": "29c",
+      "equal": true,
+      "nonempty_min": true
+    }
+  ],
+  "measurements": [
+    {
+      "query": "29a",
+      "arm": "explicit_join_geqo12",
+      "repeat": 0,
+      "wall_ms": 794.3127920000279,
+      "planning_ms": 2.357,
+      "execution_ms": 790.599,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29a",
+      "arm": "leading_geqo20",
+      "repeat": 0,
+      "wall_ms": 1138.4152509999694,
+      "planning_ms": 284.409,
+      "execution_ms": 849.624,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29a",
+      "arm": "postgres_default",
+      "repeat": 0,
+      "wall_ms": 891.902875000028,
+      "planning_ms": 19.623,
+      "execution_ms": 871.219,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29a",
+      "arm": "leading_geqo20",
+      "repeat": 1,
+      "wall_ms": 1039.6974170000703,
+      "planning_ms": 249.29,
+      "execution_ms": 786.721,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29a",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 876.2146259999781,
+      "planning_ms": 18.71,
+      "execution_ms": 856.954,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29a",
+      "arm": "explicit_join_geqo12",
+      "repeat": 1,
+      "wall_ms": 759.0040009999939,
+      "planning_ms": 0.765,
+      "execution_ms": 757.577,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29a",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 872.4507089999634,
+      "planning_ms": 20.05,
+      "execution_ms": 851.838,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29a",
+      "arm": "explicit_join_geqo12",
+      "repeat": 2,
+      "wall_ms": 802.104958999962,
+      "planning_ms": 0.76,
+      "execution_ms": 800.592,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29a",
+      "arm": "leading_geqo20",
+      "repeat": 2,
+      "wall_ms": 1021.5723759999946,
+      "planning_ms": 254.781,
+      "execution_ms": 763.116,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29b",
+      "arm": "explicit_join_geqo12",
+      "repeat": 0,
+      "wall_ms": 730.3882089998979,
+      "planning_ms": 0.617,
+      "execution_ms": 729.139,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29b",
+      "arm": "leading_geqo20",
+      "repeat": 0,
+      "wall_ms": 990.1775419999694,
+      "planning_ms": 263.909,
+      "execution_ms": 722.688,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29b",
+      "arm": "postgres_default",
+      "repeat": 0,
+      "wall_ms": 754.7704589999285,
+      "planning_ms": 19.564,
+      "execution_ms": 734.501,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29b",
+      "arm": "leading_geqo20",
+      "repeat": 1,
+      "wall_ms": 942.8696249999575,
+      "planning_ms": 250.371,
+      "execution_ms": 689.02,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29b",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 732.5875840000435,
+      "planning_ms": 19.213,
+      "execution_ms": 712.793,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29b",
+      "arm": "explicit_join_geqo12",
+      "repeat": 1,
+      "wall_ms": 724.5850419999442,
+      "planning_ms": 0.668,
+      "execution_ms": 723.246,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29b",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 759.089916999983,
+      "planning_ms": 20.216,
+      "execution_ms": 738.263,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29b",
+      "arm": "explicit_join_geqo12",
+      "repeat": 2,
+      "wall_ms": 723.8450010000861,
+      "planning_ms": 0.624,
+      "execution_ms": 722.573,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29b",
+      "arm": "leading_geqo20",
+      "repeat": 2,
+      "wall_ms": 976.4935840000817,
+      "planning_ms": 249.526,
+      "execution_ms": 723.448,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29c",
+      "arm": "explicit_join_geqo12",
+      "repeat": 0,
+      "wall_ms": 1676.6932509999606,
+      "planning_ms": 0.706,
+      "execution_ms": 1675.336,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29c",
+      "arm": "leading_geqo20",
+      "repeat": 0,
+      "wall_ms": 1138.2317919999423,
+      "planning_ms": 250.198,
+      "execution_ms": 883.43,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29c",
+      "arm": "postgres_default",
+      "repeat": 0,
+      "wall_ms": 1244.8665839999649,
+      "planning_ms": 20.576,
+      "execution_ms": 1223.743,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29c",
+      "arm": "leading_geqo20",
+      "repeat": 1,
+      "wall_ms": 1044.982042000015,
+      "planning_ms": 267.739,
+      "execution_ms": 772.825,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29c",
+      "arm": "postgres_default",
+      "repeat": 1,
+      "wall_ms": 1252.4030420000827,
+      "planning_ms": 20.328,
+      "execution_ms": 1231.567,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29c",
+      "arm": "explicit_join_geqo12",
+      "repeat": 1,
+      "wall_ms": 818.8524170000164,
+      "planning_ms": 0.663,
+      "execution_ms": 817.542,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29c",
+      "arm": "postgres_default",
+      "repeat": 2,
+      "wall_ms": 1251.5878759999168,
+      "planning_ms": 20.005,
+      "execution_ms": 1231.031,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": false
+    },
+    {
+      "query": "29c",
+      "arm": "explicit_join_geqo12",
+      "repeat": 2,
+      "wall_ms": 967.1326249999765,
+      "planning_ms": 0.701,
+      "execution_ms": 965.811,
+      "directed_tree_matches": false,
+      "unordered_tree_matches": true
+    },
+    {
+      "query": "29c",
+      "arm": "leading_geqo20",
+      "repeat": 2,
+      "wall_ms": 1076.0666250000668,
+      "planning_ms": 252.587,
+      "execution_ms": 818.944,
+      "directed_tree_matches": true,
+      "unordered_tree_matches": true
+    }
+  ]
+}

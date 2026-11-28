@@ -1,0 +1,3544 @@
+{
+  "training_count": 113,
+  "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f",
+  "shortlist_size": 2,
+  "training_measurements_per_arm": 1,
+  "training_timeout": "35s",
+  "penalty_fraction": 0.2,
+  "families": {
+    "0": {
+      "family": 0,
+      "training_queries": [
+        "1a",
+        "1b",
+        "1c",
+        "1d"
+      ],
+      "canonical_relations": {
+        "ct": "company_type",
+        "it": "info_type",
+        "mc": "movie_companies",
+        "mi_idx": "movie_info_idx",
+        "t": "title"
+      },
+      "chosen_tree": "(((mc (mi_idx it)) ct) t)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "1a": {
+          "status": "ok",
+          "wall_ms": 125.21254100010992
+        },
+        "1b": {
+          "status": "ok",
+          "wall_ms": 48.230750000129774
+        },
+        "1c": {
+          "status": "ok",
+          "wall_ms": 58.875166999769135
+        },
+        "1d": {
+          "status": "ok",
+          "wall_ms": 48.57387499987453
+        }
+      },
+      "candidate_evaluations": {
+        "(((mc (mi_idx it)) ct) t)": [
+          {
+            "query": "1a",
+            "status": "ok",
+            "wall_ms": 80.75049999979456
+          },
+          {
+            "query": "1b",
+            "status": "ok",
+            "wall_ms": 49.59179200022845
+          },
+          {
+            "query": "1c",
+            "status": "ok",
+            "wall_ms": 59.49845800023468
+          },
+          {
+            "query": "1d",
+            "status": "ok",
+            "wall_ms": 49.515665999933844
+          }
+        ],
+        "(((mi_idx it) t) (mc ct))": [
+          {
+            "query": "1a",
+            "status": "ok",
+            "wall_ms": 81.28754200015464
+          },
+          {
+            "query": "1b",
+            "status": "ok",
+            "wall_ms": 51.51974999989761
+          },
+          {
+            "query": "1c",
+            "status": "ok",
+            "wall_ms": 56.871582999974635
+          },
+          {
+            "query": "1d",
+            "status": "ok",
+            "wall_ms": 56.20241700034967
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mc (mi_idx it)) ct) t)",
+          "archive_ratios": {
+            "1a": 1.0,
+            "1b": 1.0,
+            "1c": 1.0,
+            "1d": 1.0
+          },
+          "support": 4,
+          "mean_ratio": 1.0,
+          "worst_ratio": 1.0,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 239.35641600019153,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((mi_idx it) t) (mc ct))",
+          "archive_ratios": {
+            "1a": 1.0984390744507202,
+            "1b": 1.0739932061065323,
+            "1c": 1.0695232882756749,
+            "1d": 1.098811932807267
+          },
+          "support": 4,
+          "mean_ratio": 1.0851918754100485,
+          "worst_ratio": 1.098811932807267,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 245.88129200037656,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "1": {
+      "family": 1,
+      "training_queries": [
+        "2a",
+        "2b",
+        "2c",
+        "2d"
+      ],
+      "canonical_relations": {
+        "cn": "company_name",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "(((mc (mk k)) cn) t)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "2a": {
+          "status": "ok",
+          "wall_ms": 165.76166699996975
+        },
+        "2b": {
+          "status": "ok",
+          "wall_ms": 122.16720800006442
+        },
+        "2c": {
+          "status": "ok",
+          "wall_ms": 123.7789580000026
+        },
+        "2d": {
+          "status": "ok",
+          "wall_ms": 137.31962499969086
+        }
+      },
+      "candidate_evaluations": {
+        "((mc cn) ((mk k) t))": [
+          {
+            "query": "2a",
+            "status": "ok",
+            "wall_ms": 270.1269579997643
+          },
+          {
+            "query": "2b",
+            "status": "ok",
+            "wall_ms": 98.56054200008657
+          },
+          {
+            "query": "2c",
+            "status": "ok",
+            "wall_ms": 98.63429200004248
+          },
+          {
+            "query": "2d",
+            "status": "ok",
+            "wall_ms": 125.13766699976259
+          }
+        ],
+        "(((mc (mk k)) cn) t)": [
+          {
+            "query": "2a",
+            "status": "ok",
+            "wall_ms": 119.30229199970199
+          },
+          {
+            "query": "2b",
+            "status": "ok",
+            "wall_ms": 118.7345829998776
+          },
+          {
+            "query": "2c",
+            "status": "ok",
+            "wall_ms": 123.71716599955107
+          },
+          {
+            "query": "2d",
+            "status": "ok",
+            "wall_ms": 141.55062500003623
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((mc cn) ((mk k) t))",
+          "archive_ratios": {
+            "2a": 0.9045258451386524,
+            "2b": 0.8544052397291867,
+            "2c": 0.7546227378091573,
+            "2d": 1.0999092435513123
+          },
+          "support": 4,
+          "mean_ratio": 0.9033657665570771,
+          "worst_ratio": 1.0999092435513123,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 592.4594589996559,
+          "training_penalty_ms": 150.82466600006228
+        },
+        {
+          "tree": "(((mc (mk k)) cn) t)",
+          "archive_ratios": {
+            "2a": 1.0,
+            "2b": 1.0470812313580644,
+            "2c": 0.954173135132453,
+            "2d": 1.0109728333826626
+          },
+          "support": 4,
+          "mean_ratio": 1.003056799968295,
+          "worst_ratio": 1.0470812313580644,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 503.3046659991669,
+          "training_penalty_ms": 45.256914999299624
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "2": {
+      "family": 2,
+      "training_queries": [
+        "3a",
+        "3b",
+        "3c"
+      ],
+      "canonical_relations": {
+        "k": "keyword",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "((mi (mk k)) t)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "3a": {
+          "status": "ok",
+          "wall_ms": 390.44354199995723
+        },
+        "3b": {
+          "status": "ok",
+          "wall_ms": 174.7427080003945
+        },
+        "3c": {
+          "status": "ok",
+          "wall_ms": 279.5197919999737
+        }
+      },
+      "candidate_evaluations": {
+        "((mi (mk k)) t)": [
+          {
+            "query": "3a",
+            "status": "ok",
+            "wall_ms": 327.2686660002364
+          },
+          {
+            "query": "3b",
+            "status": "ok",
+            "wall_ms": 172.4167090001174
+          },
+          {
+            "query": "3c",
+            "status": "ok",
+            "wall_ms": 277.59195900034683
+          }
+        ],
+        "(((mk k) t) mi)": [
+          {
+            "query": "3a",
+            "status": "ok",
+            "wall_ms": 337.5912079995942
+          },
+          {
+            "query": "3b",
+            "status": "ok",
+            "wall_ms": 174.9982500000442
+          },
+          {
+            "query": "3c",
+            "status": "ok",
+            "wall_ms": 279.5835420001822
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((mi (mk k)) t)",
+          "archive_ratios": {
+            "3a": 1.0,
+            "3b": 1.0,
+            "3c": 1.0
+          },
+          "support": 3,
+          "mean_ratio": 1.0,
+          "worst_ratio": 1.0,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 777.2773340007006,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((mk k) t) mi)",
+          "archive_ratios": {
+            "3a": 1.24251368996654,
+            "3b": 1.288136099870342,
+            "3c": 1.334887803847773
+          },
+          "support": 3,
+          "mean_ratio": 1.2885125312282184,
+          "worst_ratio": 1.334887803847773,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 792.1729999998206,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "3": {
+      "family": 3,
+      "training_queries": [
+        "4a",
+        "4b",
+        "4c"
+      ],
+      "canonical_relations": {
+        "it": "info_type",
+        "k": "keyword",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "(((mk k) t) (mi_idx it))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "4a": {
+          "status": "ok",
+          "wall_ms": 82.51887500000521
+        },
+        "4b": {
+          "status": "ok",
+          "wall_ms": 60.571916999833775
+        },
+        "4c": {
+          "status": "ok",
+          "wall_ms": 98.03816600015125
+        }
+      },
+      "candidate_evaluations": {
+        "(((mk k) t) (mi_idx it))": [
+          {
+            "query": "4a",
+            "status": "ok",
+            "wall_ms": 97.89787499994418
+          },
+          {
+            "query": "4b",
+            "status": "ok",
+            "wall_ms": 68.63004100023318
+          },
+          {
+            "query": "4c",
+            "status": "ok",
+            "wall_ms": 106.26916600040204
+          }
+        ],
+        "((mk k) ((mi_idx it) t))": [
+          {
+            "query": "4a",
+            "status": "ok",
+            "wall_ms": 243.09120899988557
+          },
+          {
+            "query": "4b",
+            "status": "ok",
+            "wall_ms": 63.69445900008941
+          },
+          {
+            "query": "4c",
+            "status": "ok",
+            "wall_ms": 198.376584000016
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mk k) t) (mi_idx it))",
+          "archive_ratios": {
+            "4a": 1.0988726350073155,
+            "4b": 1.3500964622795903,
+            "4c": 0.9328691295476552
+          },
+          "support": 3,
+          "mean_ratio": 1.1272794089448537,
+          "worst_ratio": 1.3500964622795903,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 272.7970820005794,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((mk k) ((mi_idx it) t))",
+          "archive_ratios": {
+            "4a": 2.5041102124293246,
+            "4b": 1.1817341645904493,
+            "4c": 2.375067004426615
+          },
+          "support": 3,
+          "mean_ratio": 2.020303793815463,
+          "worst_ratio": 2.5041102124293246,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 505.162251999991,
+          "training_penalty_ms": 260.9107519997451
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "4": {
+      "family": 4,
+      "training_queries": [
+        "5a",
+        "5b",
+        "5c"
+      ],
+      "canonical_relations": {
+        "ct": "company_type",
+        "it": "info_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "t": "title"
+      },
+      "chosen_tree": "(t ((mi (mc ct)) it))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "5a": {
+          "status": "ok",
+          "wall_ms": 30.793207999977312
+        },
+        "5b": {
+          "status": "ok",
+          "wall_ms": 31.30079199991087
+        },
+        "5c": {
+          "status": "ok",
+          "wall_ms": 258.841584000038
+        }
+      },
+      "candidate_evaluations": {
+        "(t ((mi (mc ct)) it))": [
+          {
+            "query": "5a",
+            "status": "ok",
+            "wall_ms": 31.835750000027474
+          },
+          {
+            "query": "5b",
+            "status": "ok",
+            "wall_ms": 29.62766600012401
+          },
+          {
+            "query": "5c",
+            "status": "ok",
+            "wall_ms": 266.02433399966685
+          }
+        ],
+        "((mi it) ((mc ct) t))": [
+          {
+            "query": "5a",
+            "status": "ok",
+            "wall_ms": 32.81474999994316
+          },
+          {
+            "query": "5b",
+            "status": "ok",
+            "wall_ms": 30.13429200018436
+          },
+          {
+            "query": "5c",
+            "status": "ok",
+            "wall_ms": 284.89587600006416
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(t ((mi (mc ct)) it))",
+          "archive_ratios": {
+            "5a": 0.9312887445489546,
+            "5b": 0.9149803780530373,
+            "5c": 1.0990506055723877
+          },
+          "support": 3,
+          "mean_ratio": 0.9817732427247932,
+          "worst_ratio": 1.0990506055723877,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 327.48774999981833,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((mi it) ((mc ct) t))",
+          "archive_ratios": {
+            "5a": 6.76348846472012,
+            "5b": 5.317018733405968,
+            "5c": 1.2438522012340307
+          },
+          "support": 3,
+          "mean_ratio": 4.4414531331200395,
+          "worst_ratio": 6.76348846472012,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 347.8449180001917,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "5": {
+      "family": 5,
+      "training_queries": [
+        "6a",
+        "6b",
+        "6c",
+        "6d",
+        "6e",
+        "6f"
+      ],
+      "canonical_relations": {
+        "ci": "cast_info",
+        "k": "keyword",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "((ci ((mk k) t)) n)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "6a": {
+          "status": "ok",
+          "wall_ms": 372.21325000018624
+        },
+        "6b": {
+          "status": "ok",
+          "wall_ms": 385.6364160001249
+        },
+        "6c": {
+          "status": "ok",
+          "wall_ms": 346.57479099996635
+        },
+        "6d": {
+          "status": "ok",
+          "wall_ms": 754.9997090000033
+        },
+        "6e": {
+          "status": "ok",
+          "wall_ms": 356.3984590000473
+        },
+        "6f": {
+          "status": "ok",
+          "wall_ms": 716.6583339999306
+        }
+      },
+      "candidate_evaluations": {
+        "((ci ((mk k) t)) n)": [
+          {
+            "query": "6a",
+            "status": "ok",
+            "wall_ms": 345.3970830000799
+          },
+          {
+            "query": "6b",
+            "status": "ok",
+            "wall_ms": 365.15579199976855
+          },
+          {
+            "query": "6c",
+            "status": "ok",
+            "wall_ms": 346.3667500000156
+          },
+          {
+            "query": "6d",
+            "status": "ok",
+            "wall_ms": 694.7947500002556
+          },
+          {
+            "query": "6e",
+            "status": "ok",
+            "wall_ms": 355.44408299983843
+          },
+          {
+            "query": "6f",
+            "status": "ok",
+            "wall_ms": 732.2130420002395
+          }
+        ],
+        "((ci n) ((mk k) t))": [
+          {
+            "query": "6a",
+            "status": "ok",
+            "wall_ms": 467.0079170000463
+          },
+          {
+            "query": "6b",
+            "status": "ok",
+            "wall_ms": 424.3308749996686
+          },
+          {
+            "query": "6c",
+            "status": "ok",
+            "wall_ms": 424.3655000000217
+          },
+          {
+            "query": "6d",
+            "status": "ok",
+            "wall_ms": 439.69966699978613
+          },
+          {
+            "query": "6e",
+            "status": "ok",
+            "wall_ms": 398.2863749997705
+          },
+          {
+            "query": "6f",
+            "status": "ok",
+            "wall_ms": 1345.1139589997183
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((ci ((mk k) t)) n)",
+          "archive_ratios": {
+            "6a": 1.0,
+            "6b": 1.0,
+            "6c": 1.008037002704485,
+            "6d": 1.0216675774491109,
+            "6e": 1.0268018278665194,
+            "6f": 1.033446152874688
+          },
+          "support": 6,
+          "mean_ratio": 1.0149920934824672,
+          "worst_ratio": 1.033446152874688,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2839.3715000001976,
+          "training_penalty_ms": 255.09508300046946
+        },
+        {
+          "tree": "((ci n) ((mk k) t))",
+          "archive_ratios": {
+            "6a": 1.6772318543094145,
+            "6b": 1.6672256644510028,
+            "6c": 1.7275621728895305,
+            "6d": 0.7776443506037036,
+            "6e": 1.7049679873137809,
+            "6f": 2.311674296719603
+          },
+          "support": 6,
+          "mean_ratio": 1.644384387714506,
+          "worst_ratio": 2.311674296719603,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 3498.8042929990115,
+          "training_penalty_ms": 828.0652089997602
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "6": {
+      "family": 6,
+      "training_queries": [
+        "7a",
+        "7b",
+        "7c"
+      ],
+      "canonical_relations": {
+        "an": "aka_name",
+        "ci": "cast_info",
+        "it": "info_type",
+        "lt": "link_type",
+        "ml": "movie_link",
+        "n": "name",
+        "pi": "person_info",
+        "t": "title"
+      },
+      "chosen_tree": "(((pi it) n) (an (ci ((ml lt) t))))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "7a": {
+          "status": "ok",
+          "wall_ms": 3326.113794000321
+        },
+        "7b": {
+          "status": "ok",
+          "wall_ms": 688.0627509999613
+        },
+        "7c": {
+          "status": "ok",
+          "wall_ms": 865.2936250000494
+        }
+      },
+      "candidate_evaluations": {
+        "((an (pi it)) ((ci ((ml lt) t)) n))": [
+          {
+            "query": "7a",
+            "status": "ok",
+            "wall_ms": 430.90799999981755
+          },
+          {
+            "query": "7b",
+            "status": "ok",
+            "wall_ms": 406.64545799972984
+          },
+          {
+            "query": "7c",
+            "status": "ok",
+            "wall_ms": 799.3530419998933
+          }
+        ],
+        "(((pi it) n) (an (ci ((ml lt) t))))": [
+          {
+            "query": "7a",
+            "status": "ok",
+            "wall_ms": 430.5487510000603
+          },
+          {
+            "query": "7b",
+            "status": "ok",
+            "wall_ms": 415.1266260000739
+          },
+          {
+            "query": "7c",
+            "status": "ok",
+            "wall_ms": 670.9602089999862
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((an (pi it)) ((ci ((ml lt) t)) n))",
+          "archive_ratios": {
+            "7a": 0.20059948190749993,
+            "7b": 0.8753988647938159,
+            "7c": 0.600915192700184
+          },
+          "support": 3,
+          "mean_ratio": 0.5589711798004999,
+          "worst_ratio": 0.8753988647938159,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1636.9064999994407,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((pi it) n) (an (ci ((ml lt) t))))",
+          "archive_ratios": {
+            "7a": 0.18220410772815815,
+            "7b": 1.085196815562102,
+            "7c": 0.5644577885384701
+          },
+          "support": 3,
+          "mean_ratio": 0.6106195706095767,
+          "worst_ratio": 1.085196815562102,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1516.6355860001204,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "7": {
+      "family": 7,
+      "training_queries": [
+        "8a",
+        "8b",
+        "8c",
+        "8d"
+      ],
+      "canonical_relations": {
+        "an1": "aka_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "mc": "movie_companies",
+        "n1": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "chosen_tree": "(((mc cn) t) (an1 ((ci rt) n1)))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "8a": {
+          "status": "ok",
+          "wall_ms": 389.1739579999012
+        },
+        "8b": {
+          "status": "ok",
+          "wall_ms": 410.54458300004626
+        },
+        "8c": {
+          "status": "ok",
+          "wall_ms": 1141.4860840000074
+        },
+        "8d": {
+          "status": "ok",
+          "wall_ms": 880.2645420000772
+        }
+      },
+      "candidate_evaluations": {
+        "(((mc cn) t) (an1 ((ci rt) n1)))": [
+          {
+            "query": "8a",
+            "status": "ok",
+            "wall_ms": 420.8337919999394
+          },
+          {
+            "query": "8b",
+            "status": "ok",
+            "wall_ms": 370.56616700010636
+          },
+          {
+            "query": "8c",
+            "status": "ok",
+            "wall_ms": 1113.4093760001633
+          },
+          {
+            "query": "8d",
+            "status": "ok",
+            "wall_ms": 892.9419169999164
+          }
+        ],
+        "((((mc cn) t) (ci rt)) (an1 n1))": [
+          {
+            "query": "8a",
+            "status": "ok",
+            "wall_ms": 474.97258300018075
+          },
+          {
+            "query": "8b",
+            "status": "ok",
+            "wall_ms": 424.39812499969776
+          },
+          {
+            "query": "8c",
+            "status": "ok",
+            "wall_ms": 974.2215010001019
+          },
+          {
+            "query": "8d",
+            "status": "ok",
+            "wall_ms": 866.1141669999779
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mc cn) t) (an1 ((ci rt) n1)))",
+          "archive_ratios": {
+            "8a": 0.8692460537576467,
+            "8b": 0.8311613082059071,
+            "8c": 1.0143778026667483,
+            "8d": 1.0541420981189686
+          },
+          "support": 4,
+          "mean_ratio": 0.9422318156873177,
+          "worst_ratio": 1.0541420981189686,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2797.7512520001255,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((((mc cn) t) (ci rt)) (an1 n1))",
+          "archive_ratios": {
+            "8b": 1.099716034183733,
+            "8c": 0.632777753682533,
+            "8d": 0.7310828083575269
+          },
+          "support": 3,
+          "mean_ratio": 0.8211921987412644,
+          "worst_ratio": 1.099716034183733,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2739.7063759999583,
+          "training_penalty_ms": 85.79862500027957
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "8": {
+      "family": 8,
+      "training_queries": [
+        "9a",
+        "9b",
+        "9c",
+        "9d"
+      ],
+      "canonical_relations": {
+        "an": "aka_name",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "mc": "movie_companies",
+        "n": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "chosen_tree": "((an n) ((((ci rt) (mc cn)) chn) t))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "9a": {
+          "status": "ok",
+          "wall_ms": 536.4895419997993
+        },
+        "9b": {
+          "status": "ok",
+          "wall_ms": 440.3815420000683
+        },
+        "9c": {
+          "status": "ok",
+          "wall_ms": 622.5765419999334
+        },
+        "9d": {
+          "status": "ok",
+          "wall_ms": 701.5028340001663
+        }
+      },
+      "candidate_evaluations": {
+        "((((((ci rt) (mc cn)) chn) t) an) n)": [
+          {
+            "query": "9a",
+            "status": "ok",
+            "wall_ms": 925.8118760003526
+          },
+          {
+            "query": "9b",
+            "status": "ok",
+            "wall_ms": 430.6142919999729
+          },
+          {
+            "query": "9c",
+            "status": "ok",
+            "wall_ms": 670.9221669998442
+          },
+          {
+            "query": "9d",
+            "status": "ok",
+            "wall_ms": 749.1715000001022
+          }
+        ],
+        "((an n) ((((ci rt) (mc cn)) chn) t))": [
+          {
+            "query": "9a",
+            "status": "ok",
+            "wall_ms": 592.8236259996993
+          },
+          {
+            "query": "9b",
+            "status": "ok",
+            "wall_ms": 454.14141700030086
+          },
+          {
+            "query": "9c",
+            "status": "ok",
+            "wall_ms": 709.7581670000181
+          },
+          {
+            "query": "9d",
+            "status": "ok",
+            "wall_ms": 695.6851670001925
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((((((ci rt) (mc cn)) chn) t) an) n)",
+          "archive_ratios": {
+            "9c": 0.8292894466481926,
+            "9d": 0.5454930658163131
+          },
+          "support": 2,
+          "mean_ratio": 0.6873912562322528,
+          "worst_ratio": 0.8292894466481926,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2776.519835000272,
+          "training_penalty_ms": 389.3223340005534
+        },
+        {
+          "tree": "((an n) ((((ci rt) (mc cn)) chn) t))",
+          "archive_ratios": {
+            "9c": 0.9408205087048177,
+            "9d": 0.6775889067102258
+          },
+          "support": 2,
+          "mean_ratio": 0.8092047077075217,
+          "worst_ratio": 0.9408205087048177,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2452.4083770002107,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "9": {
+      "family": 9,
+      "training_queries": [
+        "10a",
+        "10b",
+        "10c"
+      ],
+      "canonical_relations": {
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "ct": "company_type",
+        "mc": "movie_companies",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "chosen_tree": "(((((ci (mc cn)) rt) chn) ct) t)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "10a": {
+          "status": "ok",
+          "wall_ms": 512.3440420002225
+        },
+        "10b": {
+          "status": "ok",
+          "wall_ms": 437.3683339999843
+        },
+        "10c": {
+          "status": "ok",
+          "wall_ms": 684.9356259999695
+        }
+      },
+      "candidate_evaluations": {
+        "(rt ((((ci (mc cn)) t) chn) ct))": [
+          {
+            "query": "10a",
+            "status": "ok",
+            "wall_ms": 411.43312599979254
+          },
+          {
+            "query": "10b",
+            "status": "ok",
+            "wall_ms": 428.9580009999554
+          },
+          {
+            "query": "10c",
+            "status": "ok",
+            "wall_ms": 653.0605829998422
+          }
+        ],
+        "(((((ci (mc cn)) rt) chn) ct) t)": [
+          {
+            "query": "10a",
+            "status": "ok",
+            "wall_ms": 395.3182919999563
+          },
+          {
+            "query": "10b",
+            "status": "ok",
+            "wall_ms": 420.458165999662
+          },
+          {
+            "query": "10c",
+            "status": "ok",
+            "wall_ms": 621.3200000001962
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(rt ((((ci (mc cn)) t) chn) ct))",
+          "archive_ratios": {
+            "10a": 0.27331528490011026,
+            "10b": 0.9921592124714216
+          },
+          "support": 2,
+          "mean_ratio": 0.6327372486857659,
+          "worst_ratio": 0.9921592124714216,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1493.45170999959,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((((ci (mc cn)) rt) chn) ct) t)",
+          "archive_ratios": {
+            "10a": 0.3522604633316923,
+            "10b": 1.235723699241795
+          },
+          "support": 2,
+          "mean_ratio": 0.7939920812867437,
+          "worst_ratio": 1.235723699241795,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1437.0964579998144,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "10": {
+      "family": 10,
+      "training_queries": [
+        "11a",
+        "11b",
+        "11c",
+        "11d"
+      ],
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "k": "keyword",
+        "lt": "link_type",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t": "title"
+      },
+      "chosen_tree": "(((ml lt) t) (((mc (mk k)) ct) cn))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "11a": {
+          "status": "ok",
+          "wall_ms": 1216.3386670004002
+        },
+        "11b": {
+          "status": "ok",
+          "wall_ms": 84.10762499988778
+        },
+        "11c": {
+          "status": "ok",
+          "wall_ms": 2595.4600430000028
+        },
+        "11d": {
+          "status": "ok",
+          "wall_ms": 78.77525000003516
+        }
+      },
+      "candidate_evaluations": {
+        "(((((mc (mk k)) ct) cn) t) (ml lt))": [
+          {
+            "query": "11a",
+            "status": "ok",
+            "wall_ms": 1188.647334000052
+          },
+          {
+            "query": "11b",
+            "status": "ok",
+            "wall_ms": 82.41341599978114
+          },
+          {
+            "query": "11c",
+            "status": "ok",
+            "wall_ms": 6167.6312109998435
+          },
+          {
+            "query": "11d",
+            "status": "ok",
+            "wall_ms": 151.37791600000128
+          }
+        ],
+        "(((ml lt) t) (((mc (mk k)) ct) cn))": [
+          {
+            "query": "11a",
+            "status": "ok",
+            "wall_ms": 91.1343749999105
+          },
+          {
+            "query": "11b",
+            "status": "ok",
+            "wall_ms": 152.19549999983428
+          },
+          {
+            "query": "11c",
+            "status": "ok",
+            "wall_ms": 156.08500000007552
+          },
+          {
+            "query": "11d",
+            "status": "ok",
+            "wall_ms": 144.69645799999853
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((((mc (mk k)) ct) cn) t) (ml lt))",
+          "archive_ratios": {
+            "11a": 1.0,
+            "11b": 0.06606680867606539,
+            "11c": 1.6731756180739503
+          },
+          "support": 3,
+          "mean_ratio": 0.9130808089166719,
+          "worst_ratio": 1.6731756180739503,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 7590.069876999678,
+          "training_penalty_ms": 7181.661835999876
+        },
+        {
+          "tree": "(((ml lt) t) (((mc (mk k)) ct) cn))",
+          "archive_ratios": {
+            "11a": 0.7820040110545213,
+            "11b": 0.4902365870291754,
+            "11d": 1.6304353735332757
+          },
+          "support": 3,
+          "mean_ratio": 0.9675586572056575,
+          "worst_ratio": 1.6304353735332757,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 544.1113329998188,
+          "training_penalty_ms": 135.70329200001652
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "11": {
+      "family": 11,
+      "training_queries": [
+        "12a",
+        "12b",
+        "12c"
+      ],
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "it2": "info_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "t": "title"
+      },
+      "chosen_tree": "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "12a": {
+          "status": "ok",
+          "wall_ms": 310.0426669998342
+        },
+        "12b": {
+          "status": "ok",
+          "wall_ms": 193.5105420002401
+        },
+        "12c": {
+          "status": "ok",
+          "wall_ms": 363.59008400040693
+        }
+      },
+      "candidate_evaluations": {
+        "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))": [
+          {
+            "query": "12a",
+            "status": "ok",
+            "wall_ms": 307.00395800022307
+          },
+          {
+            "query": "12b",
+            "status": "ok",
+            "wall_ms": 248.1036670001231
+          },
+          {
+            "query": "12c",
+            "status": "ok",
+            "wall_ms": 362.0094580001023
+          }
+        ],
+        "(((mi it1) t) (((mc (mi_idx it2)) ct) cn))": [
+          {
+            "query": "12a",
+            "status": "ok",
+            "wall_ms": 330.7883750003384
+          },
+          {
+            "query": "12b",
+            "status": "ok",
+            "wall_ms": 256.3964589999159
+          },
+          {
+            "query": "12c",
+            "status": "ok",
+            "wall_ms": 427.8260420001061
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((((mi it1) (mi_idx it2)) t) ((mc cn) ct))",
+          "archive_ratios": {
+            "12a": 0.9092706937190923,
+            "12b": 1.0317148411088573,
+            "12c": 0.893534895775791
+          },
+          "support": 3,
+          "mean_ratio": 0.9448401435345802,
+          "worst_ratio": 1.0317148411088573,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 917.1170830004485,
+          "training_penalty_ms": 54.593124999883
+        },
+        {
+          "tree": "(((mi it1) t) (((mc (mi_idx it2)) ct) cn))",
+          "archive_ratios": {
+            "12a": 1.1057429403336876,
+            "12b": 1.083153148711592,
+            "12c": 1.037737022437441
+          },
+          "support": 3,
+          "mean_ratio": 1.0755443704942402,
+          "worst_ratio": 1.1057429403336876,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1015.0108760003604,
+          "training_penalty_ms": 62.88591699967583
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "12": {
+      "family": 12,
+      "training_queries": [
+        "13a",
+        "13b",
+        "13c",
+        "13d"
+      ],
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "it": "info_type",
+        "it2": "info_type",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "miidx": "movie_info_idx",
+        "t": "title"
+      },
+      "chosen_tree": "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "13a": {
+          "status": "ok",
+          "wall_ms": 1163.0645009995533
+        },
+        "13b": {
+          "status": "ok",
+          "wall_ms": 580.1045840003098
+        },
+        "13c": {
+          "status": "ok",
+          "wall_ms": 583.6252499998409
+        },
+        "13d": {
+          "status": "ok",
+          "wall_ms": 1211.0301249999793
+        }
+      },
+      "candidate_evaluations": {
+        "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))": [
+          {
+            "query": "13a",
+            "status": "ok",
+            "wall_ms": 348.6815410001327
+          },
+          {
+            "query": "13b",
+            "status": "ok",
+            "wall_ms": 472.9807920002713
+          },
+          {
+            "query": "13c",
+            "status": "ok",
+            "wall_ms": 487.0018749998053
+          },
+          {
+            "query": "13d",
+            "status": "ok",
+            "wall_ms": 524.5370839998031
+          }
+        ],
+        "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))": [
+          {
+            "query": "13a",
+            "status": "ok",
+            "wall_ms": 622.9933750000782
+          },
+          {
+            "query": "13b",
+            "status": "ok",
+            "wall_ms": 614.2190840000694
+          },
+          {
+            "query": "13c",
+            "status": "ok",
+            "wall_ms": 627.1519170004467
+          },
+          {
+            "query": "13d",
+            "status": "ok",
+            "wall_ms": 662.6879579998786
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((((mc cn) ct) t) kt) ((mi it2) (miidx it)))",
+          "archive_ratios": {
+            "13a": 0.3469988633942196,
+            "13b": 0.8057519997761055,
+            "13c": 0.7918980657318455,
+            "13d": 0.4808070418750021
+          },
+          "support": 4,
+          "mean_ratio": 0.6063639926942932,
+          "worst_ratio": 0.8057519997761055,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1833.2012920000125,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((mc cn) ct) ((((mi it2) (miidx it)) t) kt))",
+          "archive_ratios": {
+            "13a": 0.4985988579062701,
+            "13b": 0.9067031966854152,
+            "13c": 0.8778760986273086,
+            "13d": 0.5480735817985359
+          },
+          "support": 4,
+          "mean_ratio": 0.7078129337543825,
+          "worst_ratio": 0.9067031966854152,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2527.052334000473,
+          "training_penalty_ms": 693.8510420004604
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "13": {
+      "family": 13,
+      "training_queries": [
+        "14a",
+        "14b",
+        "14c"
+      ],
+      "canonical_relations": {
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "14a": {
+          "status": "ok",
+          "wall_ms": 611.9162509999114
+        },
+        "14b": {
+          "status": "ok",
+          "wall_ms": 540.7707090002987
+        },
+        "14c": {
+          "status": "ok",
+          "wall_ms": 988.5754580000139
+        }
+      },
+      "candidate_evaluations": {
+        "(((mi it1) (mi_idx it2)) (((mk k) t) kt))": [
+          {
+            "query": "14a",
+            "status": "ok",
+            "wall_ms": 501.0634589998517
+          },
+          {
+            "query": "14b",
+            "status": "ok",
+            "wall_ms": 453.3852919998935
+          },
+          {
+            "query": "14c",
+            "status": "ok",
+            "wall_ms": 509.2651259997183
+          }
+        ],
+        "((t kt) ((mk k) ((mi it1) (mi_idx it2))))": [
+          {
+            "query": "14a",
+            "status": "ok",
+            "wall_ms": 1048.7394159999894
+          },
+          {
+            "query": "14b",
+            "status": "ok",
+            "wall_ms": 1421.5538339999512
+          },
+          {
+            "query": "14c",
+            "status": "ok",
+            "wall_ms": 524.3498760000875
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mi it1) (mi_idx it2)) (((mk k) t) kt))",
+          "archive_ratios": {
+            "14a": 0.6444170037256702,
+            "14b": 0.7191505612914144,
+            "14c": 0.5899589292288775
+          },
+          "support": 3,
+          "mean_ratio": 0.6511754980819874,
+          "worst_ratio": 0.7191505612914144,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1463.7138769994635,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((t kt) ((mk k) ((mi it1) (mi_idx it2))))",
+          "archive_ratios": {
+            "14a": 0.7826954085697817,
+            "14b": 0.8819340048945188,
+            "14c": 0.7531900443592925
+          },
+          "support": 3,
+          "mean_ratio": 0.805939819274531,
+          "worst_ratio": 0.8819340048945188,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2994.643126000028,
+          "training_penalty_ms": 1515.8444990001954
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "14": {
+      "family": 14,
+      "training_queries": [
+        "15a",
+        "15b",
+        "15c",
+        "15d"
+      ],
+      "canonical_relations": {
+        "at": "aka_title",
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "15a": {
+          "status": "ok",
+          "wall_ms": 358.0951260000802
+        },
+        "15b": {
+          "status": "ok",
+          "wall_ms": 309.6237919999112
+        },
+        "15c": {
+          "status": "ok",
+          "wall_ms": 333.092041999862
+        },
+        "15d": {
+          "status": "ok",
+          "wall_ms": 343.1827509998584
+        }
+      },
+      "candidate_evaluations": {
+        "(t ((mk (((mc (at (mi it1))) cn) ct)) k))": [
+          {
+            "query": "15a",
+            "status": "ok",
+            "wall_ms": 241.63875000022017
+          },
+          {
+            "query": "15b",
+            "status": "ok",
+            "wall_ms": 249.17416700009198
+          },
+          {
+            "query": "15c",
+            "status": "ok",
+            "wall_ms": 241.79179200018552
+          },
+          {
+            "query": "15d",
+            "status": "ok",
+            "wall_ms": 249.50570800001515
+          }
+        ],
+        "((((mc (at (mi it1))) cn) ct) ((mk t) k))": [
+          {
+            "query": "15a",
+            "status": "ok",
+            "wall_ms": 405.23158299993156
+          },
+          {
+            "query": "15b",
+            "status": "ok",
+            "wall_ms": 351.6253749999123
+          },
+          {
+            "query": "15c",
+            "status": "ok",
+            "wall_ms": 440.3229999998075
+          },
+          {
+            "query": "15d",
+            "status": "ok",
+            "wall_ms": 441.9522510002025
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(t ((mk (((mc (at (mi it1))) cn) ct)) k))",
+          "archive_ratios": {
+            "15a": 0.48676043782499334,
+            "15b": 0.6184658128001591,
+            "15c": 0.44178196193453667,
+            "15d": 0.5452777565581023
+          },
+          "support": 4,
+          "mean_ratio": 0.5230714922794478,
+          "worst_ratio": 0.6184658128001591,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 982.1104170005128,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((((mc (at (mi it1))) cn) ct) ((mk t) k))",
+          "archive_ratios": {
+            "15a": 1.2485580520849064,
+            "15b": 1.3344990713530376,
+            "15c": 1.225149580876965,
+            "15d": 1.2781607718408217
+          },
+          "support": 4,
+          "mean_ratio": 1.2715918690389327,
+          "worst_ratio": 1.3344990713530376,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1639.132208999854,
+          "training_penalty_ms": 657.0217919993411
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "15": {
+      "family": 15,
+      "training_queries": [
+        "16a",
+        "16b",
+        "16c",
+        "16d"
+      ],
+      "canonical_relations": {
+        "an": "aka_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "(an ((ci ((mc ((mk k) t)) cn)) n))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "16a": {
+          "status": "ok",
+          "wall_ms": 485.1400840002498
+        },
+        "16b": {
+          "status": "ok",
+          "wall_ms": 1428.484916999878
+        },
+        "16c": {
+          "status": "ok",
+          "wall_ms": 722.4942089997057
+        },
+        "16d": {
+          "status": "ok",
+          "wall_ms": 749.5727919999808
+        }
+      },
+      "candidate_evaluations": {
+        "(n (an (ci ((mc ((mk k) t)) cn))))": [
+          {
+            "query": "16a",
+            "status": "ok",
+            "wall_ms": 477.59366700029204
+          },
+          {
+            "query": "16b",
+            "status": "ok",
+            "wall_ms": 1671.5363339999385
+          },
+          {
+            "query": "16c",
+            "status": "ok",
+            "wall_ms": 826.792000000296
+          },
+          {
+            "query": "16d",
+            "status": "ok",
+            "wall_ms": 725.4166669999904
+          }
+        ],
+        "(an ((ci ((mc ((mk k) t)) cn)) n))": [
+          {
+            "query": "16a",
+            "status": "ok",
+            "wall_ms": 519.5564579998972
+          },
+          {
+            "query": "16b",
+            "status": "ok",
+            "wall_ms": 1413.098251000065
+          },
+          {
+            "query": "16c",
+            "status": "ok",
+            "wall_ms": 739.7644589996162
+          },
+          {
+            "query": "16d",
+            "status": "ok",
+            "wall_ms": 743.1882090004365
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(n (an (ci ((mc ((mk k) t)) cn))))",
+          "archive_ratios": {
+            "16a": 0.9434541653944004,
+            "16b": 0.9805647926426369,
+            "16c": 0.9911712554362851,
+            "16d": 1.0412768733610882
+          },
+          "support": 4,
+          "mean_ratio": 0.9891167717086027,
+          "worst_ratio": 1.0412768733610882,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 3701.338668000517,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(an ((ci ((mc ((mk k) t)) cn)) n))",
+          "archive_ratios": {
+            "16a": 1.0,
+            "16b": 1.0,
+            "16c": 1.0,
+            "16d": 1.0
+          },
+          "support": 4,
+          "mean_ratio": 1.0,
+          "worst_ratio": 1.0,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 3415.607377000015,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "16": {
+      "family": 16,
+      "training_queries": [
+        "17a",
+        "17b",
+        "17c",
+        "17d",
+        "17e",
+        "17f"
+      ],
+      "canonical_relations": {
+        "ci": "cast_info",
+        "cn": "company_name",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "((ci n) ((mc ((mk k) t)) cn))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "17a": {
+          "status": "ok",
+          "wall_ms": 1318.0596669999431
+        },
+        "17b": {
+          "status": "ok",
+          "wall_ms": 1558.6799170000631
+        },
+        "17c": {
+          "status": "ok",
+          "wall_ms": 902.8786670000954
+        },
+        "17d": {
+          "status": "ok",
+          "wall_ms": 922.2034999997959
+        },
+        "17e": {
+          "status": "ok",
+          "wall_ms": 1315.3238340000826
+        },
+        "17f": {
+          "status": "ok",
+          "wall_ms": 1222.6047499998458
+        }
+      },
+      "candidate_evaluations": {
+        "((ci n) ((mc ((mk k) t)) cn))": [
+          {
+            "query": "17a",
+            "status": "ok",
+            "wall_ms": 693.872249999913
+          },
+          {
+            "query": "17b",
+            "status": "ok",
+            "wall_ms": 631.7008759997407
+          },
+          {
+            "query": "17c",
+            "status": "ok",
+            "wall_ms": 557.1447920001447
+          },
+          {
+            "query": "17d",
+            "status": "ok",
+            "wall_ms": 572.4149580000812
+          },
+          {
+            "query": "17e",
+            "status": "ok",
+            "wall_ms": 1515.7925009998507
+          },
+          {
+            "query": "17f",
+            "status": "ok",
+            "wall_ms": 797.1267500001886
+          }
+        ],
+        "((ci ((mc ((mk k) t)) cn)) n)": [
+          {
+            "query": "17a",
+            "status": "ok",
+            "wall_ms": 1308.1885010001315
+          },
+          {
+            "query": "17b",
+            "status": "ok",
+            "wall_ms": 2700.90112600019
+          },
+          {
+            "query": "17c",
+            "status": "ok",
+            "wall_ms": 2705.3430840001056
+          },
+          {
+            "query": "17d",
+            "status": "ok",
+            "wall_ms": 2772.8281260001495
+          },
+          {
+            "query": "17e",
+            "status": "ok",
+            "wall_ms": 1318.3859179998763
+          },
+          {
+            "query": "17f",
+            "status": "ok",
+            "wall_ms": 2811.7705849999766
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((ci n) ((mc ((mk k) t)) cn))",
+          "archive_ratios": {
+            "17a": 1.246550944324842,
+            "17b": 0.3120156477537611,
+            "17c": 0.48986356112216256,
+            "17d": 0.6636893505000228,
+            "17e": 1.5373906665430388,
+            "17f": 0.829181501990061
+          },
+          "support": 6,
+          "mean_ratio": 0.8464486120389814,
+          "worst_ratio": 1.5373906665430388,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 4768.052126999919,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((ci ((mc ((mk k) t)) cn)) n)",
+          "archive_ratios": {
+            "17a": 1.0,
+            "17b": 0.6453380572108766,
+            "17c": 1.1773397183204495,
+            "17d": 1.1337956498998225,
+            "17e": 1.012931557614011,
+            "17f": 0.9280004707997918
+          },
+          "support": 6,
+          "mean_ratio": 0.9829009089741585,
+          "worst_ratio": 1.1773397183204495,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 13617.41734000043,
+          "training_penalty_ms": 9046.771796000485
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "17": {
+      "family": 17,
+      "training_queries": [
+        "18a",
+        "18b",
+        "18c"
+      ],
+      "canonical_relations": {
+        "ci": "cast_info",
+        "it1": "info_type",
+        "it2": "info_type",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "(((ci ((mi it1) (mi_idx it2))) n) t)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "18a": {
+          "status": "ok",
+          "wall_ms": 652.6292499997908
+        },
+        "18b": {
+          "status": "ok",
+          "wall_ms": 669.8459170002025
+        },
+        "18c": {
+          "status": "ok",
+          "wall_ms": 874.041166999632
+        }
+      },
+      "candidate_evaluations": {
+        "(((ci ((mi it1) (mi_idx it2))) n) t)": [
+          {
+            "query": "18a",
+            "status": "ok",
+            "wall_ms": 749.9957929999255
+          },
+          {
+            "query": "18b",
+            "status": "ok",
+            "wall_ms": 703.1755840002916
+          },
+          {
+            "query": "18c",
+            "status": "ok",
+            "wall_ms": 855.5597510003281
+          }
+        ],
+        "(((mi it1) t) ((ci (mi_idx it2)) n))": [
+          {
+            "query": "18a",
+            "status": "ok",
+            "wall_ms": 914.5603339998161
+          },
+          {
+            "query": "18b",
+            "status": "ok",
+            "wall_ms": 706.372083000133
+          },
+          {
+            "query": "18c",
+            "status": "ok",
+            "wall_ms": 939.2964590001611
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((ci ((mi it1) (mi_idx it2))) n) t)",
+          "archive_ratios": {
+            "18a": 1.0103072255290295,
+            "18b": 0.9756051132175285,
+            "18c": 1.0
+          },
+          "support": 3,
+          "mean_ratio": 0.9953041129155193,
+          "worst_ratio": 1.0103072255290295,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2308.731128000545,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((mi it1) t) ((ci (mi_idx it2)) n))",
+          "archive_ratios": {
+            "18a": 1.7240218692735847,
+            "18b": 1.1715061270152374,
+            "18c": 1.260599433561032
+          },
+          "support": 3,
+          "mean_ratio": 1.3853758099499514,
+          "worst_ratio": 1.7240218692735847,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2560.22887600011,
+          "training_penalty_ms": 261.9310840000253
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "18": {
+      "family": 18,
+      "training_queries": [
+        "19a",
+        "19b",
+        "19c",
+        "19d"
+      ],
+      "canonical_relations": {
+        "an": "aka_name",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it": "info_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "n": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "chosen_tree": "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "19a": {
+          "status": "ok",
+          "wall_ms": 1309.4954999996844
+        },
+        "19b": {
+          "status": "ok",
+          "wall_ms": 707.4875419998534
+        },
+        "19c": {
+          "status": "ok",
+          "wall_ms": 841.3204589996894
+        },
+        "19d": {
+          "status": "ok",
+          "wall_ms": 2000.0030430001061
+        }
+      },
+      "candidate_evaluations": {
+        "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))": [
+          {
+            "query": "19a",
+            "status": "ok",
+            "wall_ms": 976.6740000000027
+          },
+          {
+            "query": "19b",
+            "status": "ok",
+            "wall_ms": 753.3025419998012
+          },
+          {
+            "query": "19c",
+            "status": "ok",
+            "wall_ms": 1004.8898330001066
+          },
+          {
+            "query": "19d",
+            "status": "ok",
+            "wall_ms": 2006.4156260000345
+          }
+        ],
+        "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))": [
+          {
+            "query": "19a",
+            "status": "ok",
+            "wall_ms": 1005.9656250000444
+          },
+          {
+            "query": "19b",
+            "status": "ok",
+            "wall_ms": 756.4610419999553
+          },
+          {
+            "query": "19c",
+            "status": "ok",
+            "wall_ms": 970.5849590000071
+          },
+          {
+            "query": "19d",
+            "status": "ok",
+            "wall_ms": 1242.1410000001742
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((an n) ((mc ((((ci rt) (mi it)) chn) t)) cn))",
+          "archive_ratios": {
+            "19c": 0.9628582349450214,
+            "19d": 1.0031674254304461
+          },
+          "support": 2,
+          "mean_ratio": 0.9830128301877338,
+          "worst_ratio": 1.0031674254304461,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 4741.282000999945,
+          "training_penalty_ms": 764.2746259998603
+        },
+        {
+          "tree": "(((mc cn) t) (an ((((ci rt) (mi it)) chn) n)))",
+          "archive_ratios": {
+            "19b": 1.3021519425387256,
+            "19d": 0.7343817200048552
+          },
+          "support": 2,
+          "mean_ratio": 1.0182668312717904,
+          "worst_ratio": 1.3021519425387256,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 3975.152626000181,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "19": {
+      "family": 19,
+      "training_queries": [
+        "20a",
+        "20b",
+        "20c"
+      ],
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "20a": {
+          "status": "ok",
+          "wall_ms": 1206.2648340001942
+        },
+        "20b": {
+          "status": "ok",
+          "wall_ms": 717.6100000001497
+        },
+        "20c": {
+          "status": "ok",
+          "wall_ms": 638.0700830000023
+        }
+      },
+      "candidate_evaluations": {
+        "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)": [
+          {
+            "query": "20a",
+            "status": "ok",
+            "wall_ms": 787.4785839999277
+          },
+          {
+            "query": "20b",
+            "status": "ok",
+            "wall_ms": 623.9720829998987
+          },
+          {
+            "query": "20c",
+            "status": "ok",
+            "wall_ms": 659.6560010002577
+          }
+        ],
+        "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))": [
+          {
+            "query": "20a",
+            "status": "ok",
+            "wall_ms": 545.4886249999618
+          },
+          {
+            "query": "20b",
+            "status": "ok",
+            "wall_ms": 500.73158299983334
+          },
+          {
+            "query": "20c",
+            "status": "ok",
+            "wall_ms": 820.4023339999367
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n)",
+          "archive_ratios": {
+            "20a": 1.0410651719698905,
+            "20b": 1.0363142284889748,
+            "20c": 1.0249647821652916
+          },
+          "support": 3,
+          "mean_ratio": 1.0341147275413856,
+          "worst_ratio": 1.0410651719698905,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2071.106668000084,
+          "training_penalty_ms": 365.23045900003126
+        },
+        {
+          "tree": "(((ci chn) n) (((((cc (mk k)) cct1) cct2) t) kt))",
+          "archive_ratios": {
+            "20a": 0.6462415799654309,
+            "20b": 1.8933863231507149
+          },
+          "support": 2,
+          "mean_ratio": 1.2698139515580729,
+          "worst_ratio": 1.8933863231507149,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1866.6225419997318,
+          "training_penalty_ms": 182.33225099993433
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "20": {
+      "family": 20,
+      "training_queries": [
+        "21a",
+        "21b",
+        "21c"
+      ],
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "k": "keyword",
+        "lt": "link_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t": "title"
+      },
+      "chosen_tree": "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "21a": {
+          "status": "ok",
+          "wall_ms": 1125.324042000102
+        },
+        "21b": {
+          "status": "ok",
+          "wall_ms": 456.91054200005965
+        },
+        "21c": {
+          "status": "ok",
+          "wall_ms": 914.0594590003275
+        }
+      },
+      "candidate_evaluations": {
+        "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))": [
+          {
+            "query": "21a",
+            "status": "ok",
+            "wall_ms": 423.1679169997733
+          },
+          {
+            "query": "21b",
+            "status": "ok",
+            "wall_ms": 298.17166699967856
+          },
+          {
+            "query": "21c",
+            "status": "ok",
+            "wall_ms": 383.62729199980095
+          }
+        ],
+        "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))": [
+          {
+            "query": "21a",
+            "status": "ok",
+            "wall_ms": 440.62587500002337
+          },
+          {
+            "query": "21b",
+            "status": "ok",
+            "wall_ms": 297.8950420001638
+          },
+          {
+            "query": "21c",
+            "status": "ok",
+            "wall_ms": 354.1302909998194
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((mi ((mc cn) ct)) (((mk k) (ml lt)) t))",
+          "archive_ratios": {
+            "21a": 0.3370227816498491,
+            "21b": 0.664923864296743,
+            "21c": 0.6450936172444537
+          },
+          "support": 3,
+          "mean_ratio": 0.5490134210636819,
+          "worst_ratio": 0.664923864296743,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1104.9668759992528,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((mi (ml lt)) ((((mc (mk k)) ct) cn) t))",
+          "archive_ratios": {
+            "21a": 0.4105024110495532,
+            "21b": 0.8303511682404584,
+            "21c": 0.5733388086132998
+          },
+          "support": 3,
+          "mean_ratio": 0.6047307959677705,
+          "worst_ratio": 0.8303511682404584,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1092.6512080000066,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "21": {
+      "family": 21,
+      "training_queries": [
+        "22a",
+        "22b",
+        "22c",
+        "22d"
+      ],
+      "canonical_relations": {
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "22a": {
+          "status": "ok",
+          "wall_ms": 537.0852919995741
+        },
+        "22b": {
+          "status": "ok",
+          "wall_ms": 458.06233299981614
+        },
+        "22c": {
+          "status": "ok",
+          "wall_ms": 1366.444834000049
+        },
+        "22d": {
+          "status": "ok",
+          "wall_ms": 858.6501249997127
+        }
+      },
+      "candidate_evaluations": {
+        "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))": [
+          {
+            "query": "22a",
+            "status": "ok",
+            "wall_ms": 518.3743759998833
+          },
+          {
+            "query": "22b",
+            "status": "ok",
+            "wall_ms": 520.5221670003084
+          },
+          {
+            "query": "22c",
+            "status": "ok",
+            "wall_ms": 735.44208300018
+          },
+          {
+            "query": "22d",
+            "status": "ok",
+            "wall_ms": 802.1396669996648
+          }
+        ],
+        "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))": [
+          {
+            "query": "22a",
+            "status": "ok",
+            "wall_ms": 569.8869170000762
+          },
+          {
+            "query": "22b",
+            "status": "ok",
+            "wall_ms": 585.2010420003353
+          },
+          {
+            "query": "22c",
+            "status": "ok",
+            "wall_ms": 751.3082919999761
+          },
+          {
+            "query": "22d",
+            "status": "ok",
+            "wall_ms": 825.1810419997128
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((((mi it1) (mi_idx it2)) t) kt) (((mc (mk k)) cn) ct))",
+          "archive_ratios": {
+            "22a": 0.7974355100817458,
+            "22b": 0.944508474690732,
+            "22c": 0.4907834642546186,
+            "22d": 0.6918188406643427
+          },
+          "support": 4,
+          "mean_ratio": 0.7311365724228598,
+          "worst_ratio": 0.944508474690732,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2576.4782930000365,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((((mc ((mi_idx it2) (mk k))) cn) ct) (((mi it1) t) kt))",
+          "archive_ratios": {
+            "22a": 0.9020200172497592,
+            "22b": 1.075836073065014,
+            "22c": 0.5373781727451576,
+            "22d": 0.739286247757115
+          },
+          "support": 4,
+          "mean_ratio": 0.8136301277042615,
+          "worst_ratio": 1.075836073065014,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2731.5772930001003,
+          "training_penalty_ms": 127.13870900051916
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "22": {
+      "family": 22,
+      "training_queries": [
+        "23a",
+        "23b",
+        "23c"
+      ],
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "23a": {
+          "status": "ok",
+          "wall_ms": 7087.405837000006
+        },
+        "23b": {
+          "status": "ok",
+          "wall_ms": 7270.085462000225
+        },
+        "23c": {
+          "status": "ok",
+          "wall_ms": 257.9719999998815
+        }
+      },
+      "candidate_evaluations": {
+        "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)": [
+          {
+            "query": "23a",
+            "status": "ok",
+            "wall_ms": 6884.928795000178
+          },
+          {
+            "query": "23b",
+            "status": "ok",
+            "wall_ms": 7350.860420000117
+          },
+          {
+            "query": "23c",
+            "status": "ok",
+            "wall_ms": 10814.246712000113
+          }
+        ],
+        "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)": [
+          {
+            "query": "23a",
+            "status": "ok",
+            "wall_ms": 7334.194337000099
+          },
+          {
+            "query": "23b",
+            "status": "ok",
+            "wall_ms": 7146.793879000143
+          },
+          {
+            "query": "23c",
+            "status": "ok",
+            "wall_ms": 10848.61221400024
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mk (((((mc (mi it1)) ct) cn) t) kt)) (cc cct1)) k)",
+          "archive_ratios": {
+            "23a": 0.992373942487814,
+            "23c": 1.0045128070173635
+          },
+          "support": 2,
+          "mean_ratio": 0.9984433747525887,
+          "worst_ratio": 1.0045128070173635,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 25050.03592700041,
+          "training_penalty_ms": 10556.274712000231
+        },
+        {
+          "tree": "((((mk ((((mc (mi it1)) cn) t) kt)) (cc cct1)) ct) k)",
+          "archive_ratios": {
+            "23b": 1.0072139779402254
+          },
+          "support": 1,
+          "mean_ratio": 1.0072139779402254,
+          "worst_ratio": 1.0072139779402254,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 25329.600430000482,
+          "training_penalty_ms": 10590.64021400036
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "23": {
+      "family": 23,
+      "training_queries": [
+        "24a",
+        "24b"
+      ],
+      "canonical_relations": {
+        "an": "aka_name",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "n": "name",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "chosen_tree": "(((mc ((mk k) t)) cn) ((an (((ci rt) (mi it)) n)) chn))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "24a": {
+          "status": "ok",
+          "wall_ms": 1065.4452500002662
+        },
+        "24b": {
+          "status": "ok",
+          "wall_ms": 902.2764589999497
+        }
+      },
+      "candidate_evaluations": {
+        "(((mc ((mk k) t)) cn) ((an (((ci rt) (mi it)) n)) chn))": [
+          {
+            "query": "24a",
+            "status": "ok",
+            "wall_ms": 921.2317920000714
+          },
+          {
+            "query": "24b",
+            "status": "ok",
+            "wall_ms": 841.5214999999989
+          }
+        ],
+        "((mc (an ((mk ((((ci ((mi it) t)) chn) rt) n)) k))) cn)": [
+          {
+            "query": "24a",
+            "status": "ok",
+            "wall_ms": 960.3055010002208
+          },
+          {
+            "query": "24b",
+            "status": "ok",
+            "wall_ms": 910.9327920000396
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mc ((mk k) t)) cn) ((an (((ci rt) (mi it)) n)) chn))",
+          "archive_ratios": {
+            "24a": 0.8072343893703406,
+            "24b": 1.0103718409154845
+          },
+          "support": 2,
+          "mean_ratio": 0.9088031151429126,
+          "worst_ratio": 1.0103718409154845,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1762.7532920000704,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((mc (an ((mk ((((ci ((mi it) t)) chn) rt) n)) k))) cn)",
+          "archive_ratios": {
+            "24a": 1.0,
+            "24b": 1.0
+          },
+          "support": 2,
+          "mean_ratio": 1.0,
+          "worst_ratio": 1.0,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1871.2382930002605,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "24": {
+      "family": 24,
+      "training_queries": [
+        "25a",
+        "25b",
+        "25c"
+      ],
+      "canonical_relations": {
+        "ci": "cast_info",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "25a": {
+          "status": "ok",
+          "wall_ms": 990.5407920000471
+        },
+        "25b": {
+          "status": "ok",
+          "wall_ms": 809.6408749997863
+        },
+        "25c": {
+          "status": "ok",
+          "wall_ms": 1281.6798759999983
+        }
+      },
+      "candidate_evaluations": {
+        "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))": [
+          {
+            "query": "25a",
+            "status": "ok",
+            "wall_ms": 739.0976669998963
+          },
+          {
+            "query": "25b",
+            "status": "ok",
+            "wall_ms": 746.096125999884
+          },
+          {
+            "query": "25c",
+            "status": "ok",
+            "wall_ms": 962.0929170000636
+          }
+        ],
+        "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))": [
+          {
+            "query": "25a",
+            "status": "ok",
+            "wall_ms": 722.788084000058
+          },
+          {
+            "query": "25b",
+            "status": "ok",
+            "wall_ms": 714.7633330000644
+          },
+          {
+            "query": "25c",
+            "status": "ok",
+            "wall_ms": 915.4139170000235
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((ci ((mi_idx it2) (mk k))) n) ((mi it1) t))",
+          "archive_ratios": {
+            "25a": 0.5829394216828364,
+            "25b": 0.6304900986255872,
+            "25c": 0.4801133877817105
+          },
+          "support": 3,
+          "mean_ratio": 0.5645143026967114,
+          "worst_ratio": 0.6304900986255872,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2447.286709999844,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((((mi (mi_idx it2)) it1) t) ((ci (mk k)) n))",
+          "archive_ratios": {
+            "25a": 0.6208138833475461,
+            "25b": 0.7013749189933576,
+            "25c": 0.47056773716181055
+          },
+          "support": 3,
+          "mean_ratio": 0.5975855131675714,
+          "worst_ratio": 0.7013749189933576,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2352.965334000146,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "25": {
+      "family": 25,
+      "training_queries": [
+        "26a",
+        "26b",
+        "26c"
+      ],
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "26a": {
+          "status": "ok",
+          "wall_ms": 561.9699169997148
+        },
+        "26b": {
+          "status": "ok",
+          "wall_ms": 864.8712919998616
+        },
+        "26c": {
+          "status": "ok",
+          "wall_ms": 10953.927171000032
+        }
+      },
+      "candidate_evaluations": {
+        "(((((ci (mk k)) chn) ((cc cct1) cct2)) n) (((mi_idx it2) t) kt))": [
+          {
+            "query": "26a",
+            "status": "ok",
+            "wall_ms": 1191.7517509996287
+          },
+          {
+            "query": "26b",
+            "status": "ok",
+            "wall_ms": 885.8464589998221
+          },
+          {
+            "query": "26c",
+            "status": "ok",
+            "wall_ms": 1245.5210430002808
+          }
+        ],
+        "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))": [
+          {
+            "query": "26a",
+            "status": "ok",
+            "wall_ms": 835.3958759998932
+          },
+          {
+            "query": "26b",
+            "status": "ok",
+            "wall_ms": 827.4750010000389
+          },
+          {
+            "query": "26c",
+            "status": "ok",
+            "wall_ms": 815.5943340002523
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((((ci (mk k)) chn) ((cc cct1) cct2)) n) (((mi_idx it2) t) kt))",
+          "archive_ratios": {
+            "26a": 0.17433095001034835,
+            "26b": 1.139938085977878,
+            "26c": 1.6050317362303095
+          },
+          "support": 3,
+          "mean_ratio": 0.9731002574061787,
+          "worst_ratio": 1.6050317362303095,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 3323.1192529997315,
+          "training_penalty_ms": 1059.7085429999424
+        },
+        {
+          "tree": "((mi_idx it2) ((((ci (((mk k) t) kt)) ((cc cct1) cct2)) chn) n))",
+          "archive_ratios": {
+            "26a": 0.3752103374185588,
+            "26b": 0.9728610340308852,
+            "26c": 3.177229824714614
+          },
+          "support": 3,
+          "mean_ratio": 1.508433732054686,
+          "worst_ratio": 3.177229824714614,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2478.4652110001844,
+          "training_penalty_ms": 273.4259590001784
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "26": {
+      "family": 26,
+      "training_queries": [
+        "27a",
+        "27b",
+        "27c"
+      ],
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "cn": "company_name",
+        "ct": "company_type",
+        "k": "keyword",
+        "lt": "link_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t": "title"
+      },
+      "chosen_tree": "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "27a": {
+          "status": "ok",
+          "wall_ms": 696.2575840002501
+        },
+        "27b": {
+          "status": "ok",
+          "wall_ms": 396.4844170000106
+        },
+        "27c": {
+          "status": "ok",
+          "wall_ms": 425.0137919998451
+        }
+      },
+      "candidate_evaluations": {
+        "(((mi ((mc cn) ct)) t) ((((ml lt) (cc (mk k))) cct1) cct2))": [
+          {
+            "query": "27a",
+            "status": "ok",
+            "wall_ms": 346.9453339998836
+          },
+          {
+            "query": "27b",
+            "status": "ok",
+            "wall_ms": 25086.927053999716
+          },
+          {
+            "query": "27c",
+            "status": "ok",
+            "wall_ms": 451.0858759999792
+          }
+        ],
+        "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))": [
+          {
+            "query": "27a",
+            "status": "ok",
+            "wall_ms": 356.10320799969486
+          },
+          {
+            "query": "27b",
+            "status": "ok",
+            "wall_ms": 367.63604199995825
+          },
+          {
+            "query": "27c",
+            "status": "ok",
+            "wall_ms": 419.0025410002818
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mi ((mc cn) ct)) t) ((((ml lt) (cc (mk k))) cct1) cct2))",
+          "archive_ratios": {
+            "27a": 0.17932902036582604,
+            "27c": 0.38933275820833774
+          },
+          "support": 2,
+          "mean_ratio": 0.2843308892870819,
+          "worst_ratio": 0.38933275820833774,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 25884.95826399958,
+          "training_penalty_ms": 24719.291011999758
+        },
+        {
+          "tree": "(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))",
+          "archive_ratios": {
+            "27a": 0.15986928296146247,
+            "27b": 0.716198322176454
+          },
+          "support": 2,
+          "mean_ratio": 0.4380338025689582,
+          "worst_ratio": 0.716198322176454,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1142.741790999935,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "27": {
+      "family": 27,
+      "training_queries": [
+        "28a",
+        "28b",
+        "28c"
+      ],
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "cn": "company_name",
+        "ct": "company_type",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "kt": "kind_type",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "t": "title"
+      },
+      "chosen_tree": "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "28a": {
+          "status": "ok",
+          "wall_ms": 900.112208000337
+        },
+        "28b": {
+          "status": "ok",
+          "wall_ms": 444.7754170000735
+        },
+        "28c": {
+          "status": "ok",
+          "wall_ms": 805.3097500001059
+        }
+      },
+      "candidate_evaluations": {
+        "(((((cc cct1) cct2) t) kt) ((mk k) ((((mi (mc (mi_idx it2))) ct) it1) cn)))": [
+          {
+            "query": "28a",
+            "status": "ok",
+            "wall_ms": 663.2317090002289
+          },
+          {
+            "query": "28b",
+            "status": "ok",
+            "wall_ms": 462.23041700022804
+          },
+          {
+            "query": "28c",
+            "status": "timeout",
+            "wall_ms": 35009.825140999965
+          }
+        ],
+        "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))": [
+          {
+            "query": "28a",
+            "status": "ok",
+            "wall_ms": 588.666541999828
+          },
+          {
+            "query": "28b",
+            "status": "ok",
+            "wall_ms": 419.69749999998385
+          },
+          {
+            "query": "28c",
+            "status": "ok",
+            "wall_ms": 652.5164999998196
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((((cc cct1) cct2) t) kt) ((mk k) ((((mi (mc (mi_idx it2))) ct) it1) cn)))",
+          "archive_ratios": {
+            "28a": 0.5955358332047246,
+            "28c": 0.8504390210594235
+          },
+          "support": 2,
+          "mean_ratio": 0.722987427132074,
+          "worst_ratio": 0.8504390210594235
+        },
+        {
+          "tree": "(((mi it1) (mi_idx it2)) ((((((mc ((mk k) (cc cct1))) cct2) cn) ct) t) kt))",
+          "archive_ratios": {
+            "28a": 0.5533401971624338,
+            "28b": 0.9452376797467641
+          },
+          "support": 2,
+          "mean_ratio": 0.7492889384545989,
+          "worst_ratio": 0.9452376797467641,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 1660.8805419996315,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "28": {
+      "family": 28,
+      "training_queries": [
+        "29a",
+        "29b",
+        "29c"
+      ],
+      "canonical_relations": {
+        "an": "aka_name",
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "chn": "char_name",
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it": "info_type",
+        "it3": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mk": "movie_keyword",
+        "n": "name",
+        "pi": "person_info",
+        "rt": "role_type",
+        "t": "title"
+      },
+      "chosen_tree": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "29a": {
+          "status": "ok",
+          "wall_ms": 1262.911583999994
+        },
+        "29b": {
+          "status": "ok",
+          "wall_ms": 837.1426670000801
+        },
+        "29c": {
+          "status": "ok",
+          "wall_ms": 1490.5185839998012
+        }
+      },
+      "candidate_evaluations": {
+        "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))": [
+          {
+            "query": "29a",
+            "status": "ok",
+            "wall_ms": 865.1568750001388
+          },
+          {
+            "query": "29b",
+            "status": "ok",
+            "wall_ms": 793.8333749998492
+          },
+          {
+            "query": "29c",
+            "status": "ok",
+            "wall_ms": 1201.965416999883
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((((((((ci rt) (mc ((cc cct1) cct2))) t) (mk k)) (mi it)) chn) cn) n) (an (pi it3)))",
+          "provenance": "prior policy, trained on 29a/29b and calibrated on 29c",
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2860.955666999871,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "29": {
+      "family": 29,
+      "training_queries": [
+        "30a",
+        "30b",
+        "30c"
+      ],
+      "canonical_relations": {
+        "cc": "complete_cast",
+        "cct1": "comp_cast_type",
+        "cct2": "comp_cast_type",
+        "ci": "cast_info",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "30a": {
+          "status": "ok",
+          "wall_ms": 789.7061670000767
+        },
+        "30b": {
+          "status": "ok",
+          "wall_ms": 863.8574169999629
+        },
+        "30c": {
+          "status": "ok",
+          "wall_ms": 1797.21870900039
+        }
+      },
+      "candidate_evaluations": {
+        "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)": [
+          {
+            "query": "30a",
+            "status": "ok",
+            "wall_ms": 829.1869170002428
+          },
+          {
+            "query": "30b",
+            "status": "ok",
+            "wall_ms": 772.4820829998862
+          },
+          {
+            "query": "30c",
+            "status": "ok",
+            "wall_ms": 1098.1870000000526
+          }
+        ],
+        "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))": [
+          {
+            "query": "30a",
+            "status": "ok",
+            "wall_ms": 872.1316260002823
+          },
+          {
+            "query": "30b",
+            "status": "ok",
+            "wall_ms": 798.2567920003021
+          },
+          {
+            "query": "30c",
+            "status": "ok",
+            "wall_ms": 1179.0878340002564
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "((ci ((mk (((((mi ((mi_idx it2) cc)) it1) t) cct2) cct1)) k)) n)",
+          "archive_ratios": {
+            "30a": 1.0,
+            "30b": 1.0
+          },
+          "support": 2,
+          "mean_ratio": 1.0,
+          "worst_ratio": 1.0,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2699.8560000001817,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "((((mi ((mi_idx it2) (cc cct2))) it1) cct1) (((ci (mk k)) t) n))",
+          "archive_ratios": {
+            "30a": 1.2595497881867868,
+            "30b": 1.2254254017981676
+          },
+          "support": 2,
+          "mean_ratio": 1.2424875949924772,
+          "worst_ratio": 1.2595497881867868,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2849.4762520008408,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "30": {
+      "family": 30,
+      "training_queries": [
+        "31a",
+        "31b",
+        "31c"
+      ],
+      "canonical_relations": {
+        "ci": "cast_info",
+        "cn": "company_name",
+        "it1": "info_type",
+        "it2": "info_type",
+        "k": "keyword",
+        "mc": "movie_companies",
+        "mi": "movie_info",
+        "mi_idx": "movie_info_idx",
+        "mk": "movie_keyword",
+        "n": "name",
+        "t": "title"
+      },
+      "chosen_tree": "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "31a": {
+          "status": "ok",
+          "wall_ms": 977.858666999964
+        },
+        "31b": {
+          "status": "ok",
+          "wall_ms": 882.3708340000849
+        },
+        "31c": {
+          "status": "ok",
+          "wall_ms": 1222.4031250002554
+        }
+      },
+      "candidate_evaluations": {
+        "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))": [
+          {
+            "query": "31a",
+            "status": "ok",
+            "wall_ms": 797.1234589999767
+          },
+          {
+            "query": "31b",
+            "status": "ok",
+            "wall_ms": 812.2776670002168
+          },
+          {
+            "query": "31c",
+            "status": "ok",
+            "wall_ms": 947.1168330001092
+          }
+        ],
+        "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))": [
+          {
+            "query": "31a",
+            "status": "ok",
+            "wall_ms": 818.9389169997412
+          },
+          {
+            "query": "31b",
+            "status": "ok",
+            "wall_ms": 842.0982079996975
+          },
+          {
+            "query": "31c",
+            "status": "ok",
+            "wall_ms": 984.9190009999802
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mi it1) (mk k)) (((ci ((mi_idx it2) (mc cn))) n) t))",
+          "archive_ratios": {
+            "31a": 0.4948649150641574,
+            "31c": 0.47710597979349295
+          },
+          "support": 2,
+          "mean_ratio": 0.4859854474288252,
+          "worst_ratio": 0.4948649150641574,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2556.5179590003027,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((ci ((mi_idx it2) (mc cn))) n) (((mi it1) (mk k)) t))",
+          "archive_ratios": {
+            "31a": 0.49927542286714094,
+            "31c": 0.482757204539466
+          },
+          "support": 2,
+          "mean_ratio": 0.49101631370330345,
+          "worst_ratio": 0.49927542286714094,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 2645.956125999419,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "31": {
+      "family": 31,
+      "training_queries": [
+        "32a",
+        "32b"
+      ],
+      "canonical_relations": {
+        "k": "keyword",
+        "lt": "link_type",
+        "mk": "movie_keyword",
+        "ml": "movie_link",
+        "t1": "title",
+        "t2": "title"
+      },
+      "chosen_tree": "(((((mk k) ml) t1) t2) lt)",
+      "fallback_reason": null,
+      "baseline_training": {
+        "32a": {
+          "status": "ok",
+          "wall_ms": 58.55020799981503
+        },
+        "32b": {
+          "status": "ok",
+          "wall_ms": 64.2336669998258
+        }
+      },
+      "candidate_evaluations": {
+        "(((((mk k) ml) t1) t2) lt)": [
+          {
+            "query": "32a",
+            "status": "ok",
+            "wall_ms": 57.900750000044354
+          },
+          {
+            "query": "32b",
+            "status": "ok",
+            "wall_ms": 64.93904100034342
+          }
+        ],
+        "(((((mk k) ml) lt) t1) t2)": [
+          {
+            "query": "32a",
+            "status": "ok",
+            "wall_ms": 61.35241699985272
+          },
+          {
+            "query": "32b",
+            "status": "ok",
+            "wall_ms": 62.49770800013721
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((((mk k) ml) t1) t2) lt)",
+          "archive_ratios": {
+            "32a": 0.9501797978991802,
+            "32b": 0.9980393452735002
+          },
+          "support": 2,
+          "mean_ratio": 0.9741095715863402,
+          "worst_ratio": 0.9980393452735002,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 122.83979100038778,
+          "training_penalty_ms": 0
+        },
+        {
+          "tree": "(((((mk k) ml) lt) t1) t2)",
+          "archive_ratios": {
+            "32a": 0.996838572081,
+            "32b": 1.0
+          },
+          "support": 2,
+          "mean_ratio": 0.9984192860405,
+          "worst_ratio": 1.0,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 123.85012499998993,
+          "training_penalty_ms": 0
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    },
+    "32": {
+      "family": 32,
+      "training_queries": [
+        "33a",
+        "33b",
+        "33c"
+      ],
+      "canonical_relations": {
+        "cn1": "company_name",
+        "cn2": "company_name",
+        "it1": "info_type",
+        "it2": "info_type",
+        "kt1": "kind_type",
+        "kt2": "kind_type",
+        "lt": "link_type",
+        "mc1": "movie_companies",
+        "mc2": "movie_companies",
+        "mi_idx1": "movie_info_idx",
+        "mi_idx2": "movie_info_idx",
+        "ml": "movie_link",
+        "t1": "title",
+        "t2": "title"
+      },
+      "chosen_tree": "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))",
+      "fallback_reason": null,
+      "baseline_training": {
+        "33a": {
+          "status": "ok",
+          "wall_ms": 106.27533299975767
+        },
+        "33b": {
+          "status": "ok",
+          "wall_ms": 126.69337499983158
+        },
+        "33c": {
+          "status": "ok",
+          "wall_ms": 128.8672079999742
+        }
+      },
+      "candidate_evaluations": {
+        "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))": [
+          {
+            "query": "33a",
+            "status": "ok",
+            "wall_ms": 146.31250000002183
+          },
+          {
+            "query": "33b",
+            "status": "ok",
+            "wall_ms": 122.8974579998976
+          },
+          {
+            "query": "33c",
+            "status": "ok",
+            "wall_ms": 213.35283299958974
+          }
+        ],
+        "((((mi_idx2 it2) t2) kt2) ((mc2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) cn2))": [
+          {
+            "query": "33a",
+            "status": "ok",
+            "wall_ms": 216.305082999952
+          },
+          {
+            "query": "33b",
+            "status": "ok",
+            "wall_ms": 158.94741600004636
+          },
+          {
+            "query": "33c",
+            "status": "ok",
+            "wall_ms": 200.93416700001399
+          }
+        ]
+      },
+      "shortlist": [
+        {
+          "tree": "(((mc2 (((mi_idx2 it2) t2) kt2)) cn2) ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1))",
+          "archive_ratios": {
+            "33a": 1.2813918395758637,
+            "33b": 1.153644105955776,
+            "33c": 1.2568797023593206
+          },
+          "support": 3,
+          "mean_ratio": 1.2306385492969867,
+          "worst_ratio": 1.2813918395758637,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 482.56279099950916,
+          "training_penalty_ms": 124.5227919998797
+        },
+        {
+          "tree": "((((mi_idx2 it2) t2) kt2) ((mc2 ((mc1 ((((mi_idx1 it1) (ml lt)) t1) kt1)) cn1)) cn2))",
+          "archive_ratios": {
+            "33a": 1.7000915401632466,
+            "33b": 1.4786698880114653,
+            "33c": 1.7627465196694003
+          },
+          "support": 3,
+          "mean_ratio": 1.6471693159480374,
+          "worst_ratio": 1.7627465196694003,
+          "training_plan_grouping_matched": true,
+          "training_wall_ms": 576.1866660000123,
+          "training_penalty_ms": 218.14666700038288
+        }
+      ],
+      "training_sql_sha256": "2985d3471d36a280e4e0512ae09c0d534af07c28bdda6d4e2d7c222d79c57e1f"
+    }
+  }
+}
