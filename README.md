@@ -44,6 +44,48 @@ docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps --
 
 </details>
 
+### 用 396 条新查询验证冻结策略
+
+第三轮沿用上一轮的模板开关、连接树和 5%／20% 的验证门槛。先冻结策略，再为同样的 33 个模板各生成 12 条查询。生成脚本保留原 SQL 的投影和连接关系，从 IMDb 实际能匹配的记录取新参数，并与 113 条原始 JOB、983 条 JOB-sample 和此前自建的 56 条查询去重。计时开始前保存 396 条 SQL 及其来源、参数和取样记录。[冻结策略](experiments/explicit-join-training-gate/policy.json) · [396 条 SQL 和取样记录](experiments/explicit-join-fresh-imdb/workload.json) · [运行清单与哈希](experiments/explicit-join-fresh-imdb/workload_manifest.json) · [生成脚本](experiments/explicit-join-fresh-imdb/scripts/generate_fresh.py)
+
+在同一台 Apple Silicon Mac 的 PostgreSQL 16.1 上，每条查询在默认组和冻结策略组各执行一次，每个模板的 12 条查询各有一半先跑默认组、一半先跑策略组。策略组改写 12 个模板的 144 条查询，其余 252 条执行默认 SQL。全部 396 条均返回至少一个非空值，两组逐条一致，均无超时。[计时代码](experiments/explicit-join-fresh-imdb/scripts/measure_fresh.py) · [逐条计时](experiments/explicit-join-fresh-imdb/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-fresh-imdb/results.json)
+
+| 指标 | 默认 PostgreSQL | 冻结策略 |
+| --- | ---: | ---: |
+| 端到端总耗时 | 598.117 秒 | 564.243 秒（**下降 5.66%**） |
+| 单条查询耗时 P95 | 3.484 秒 | 2.089 秒（**下降 40.04%**） |
+| 比默认慢超过 20% | — | 27 条 |
+| 耗时超过默认两倍 | — | 1 条 |
+
+- **实际改写的 144 条**合计从 136.036 秒降到 92.488 秒。其中 12 条慢超过 20%。另外 15 条明显变慢的查询在两组执行相同的默认 SQL，反映单次计时的波动。
+- **模板 `26` 的 12 条全部变快。** 合计从 35.908 秒降到 5.695 秒，贡献整轮约 89% 的净节省。去掉它，其余 384 条的总耗时下降 0.65%。
+- **模板 `22` 的 12 条均走默认计划。** 仍开启的模板 `16` 合计耗时从 7.941 秒升到 10.409 秒，12 条中有 7 条慢超过 20%。其中 `16_fresh_11` 从 0.425 秒升到 0.888 秒，是本轮相对退化最大的一条。
+
+本轮测的是同一份 IMDb 数据上，已知模板换用新参数时的表现。样本来自能命中数据的条件组合，每条 SQL 每组只有一次计时。
+
+<details>
+<summary>在 Mac 上复测已发布的 396 条 SQL</summary>
+
+按下文的 Mac CPU 配置启动 IMDb 数据库并构建 `replay` 镜像。使用位于 Docker Desktop 可共享路径下的完整仓库，从根目录执行。新运行目录保存本轮计时。若中断，用同一个 `run_dir` 再执行 `docker compose` 命令即可续跑。
+
+```bash
+repo_root="$PWD"
+fresh="$repo_root/experiments/explicit-join-fresh-imdb"
+run_dir="$(mktemp -d "$repo_root/experiments/explicit-join-fresh-rerun.XXXXXX")"
+cp "$fresh/workload.json" "$run_dir/workload.json"
+cd "$repo_root/Athena"
+docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps --pull never \
+  -v "$fresh/scripts:/scripts:ro" \
+  -v "$repo_root/experiments/explicit-join-training-gate:/frozen:ro" \
+  -v "$repo_root/experiments/explicit-join-full-job:/full:ro" \
+  -v "$repo_root/experiments/par2qo-template28:/prior:ro" \
+  -v "$repo_root/experiments/explicit-join-holdout:/old_holdout:ro" \
+  -v "$run_dir:/experiment" replay \
+  sh -c 'python -u /scripts/measure_fresh.py --check && exec python -u /scripts/measure_fresh.py'
+```
+
+</details>
+
 ### 完整 JOB-sample 结果
 
 第一轮全开实验在同一个 PostgreSQL 16.1 实例上，对 983 条查询做了两组配对实测。每条在两组各执行一次，并在每个模板内平衡先后顺序。计时包含策略侧 SQL 改写、执行和读取完整结果。983 条均应用了改写，返回结果逐条一致，两组均无超时。[逐查询记录](experiments/explicit-join-full-job/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-full-job/results.json)
