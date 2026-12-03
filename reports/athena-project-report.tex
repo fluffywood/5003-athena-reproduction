@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,tabularx,amsmath,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{3em}
+\title{Reproducing Athena and Reducing Online Join-Planning Overhead\\\large A PostgreSQL Study on the IMDb Join Order Benchmark}
+\author{\textbf{COMP5003 Group Project}\\[0.6em]
+\begin{tabular}{@{}lr@{}}
+ZHANG Tiankuo & 60300288 \\
+ZU Zeyuan & 60219542 \\
+MENG Quanlin & 61061314 \\
+LIU Fengqiong & 60951466 \\
+WANG Shihong & 60995230
+\end{tabular}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Athena improves PostgreSQL query execution by exploring more join orders and ranking the resulting plans with Tree-Mamba. We reproduced the IMDb Join Order Benchmark (JOB) workflow from a pinned author release, collected local execution labels, and trained a new model. Across three online trials on 983 JOB-sample queries, the selected plans executed 1.18--1.19 times as fast as the PostgreSQL baseline, while end-to-end latency totaled 3.09--3.18 times the baseline. Repeatedly planning hinted candidates dominated local overhead. We investigated two ways of reducing it. A fixed budget of two extra candidates brought end-to-end time close to parity in one full run. A CPU-only policy selected join trees offline and reused them through explicit joins for templates that passed a training gate. It reduced total time by 25.59\% on JOB-sample and by 5.66\% on 396 previously unseen parameter combinations of the same 33 templates. On the latter workload, P95 declined by 40.04\%, while one template accounted for approximately 89\% of the net savings. We report the source of the reproduction gap, the extent to which the improvements transfer across parameters, and a paired execution-plan diagnostic on representative speedups and regressions.
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Motivation and research questions}
+In a multiway join, early intermediate results feed later operators. A join order that avoids multiplying large intermediate inputs can reduce CPU work, memory use, and temporary I/O even though it returns the same answer. PostgreSQL ranks potential plans using a cost model and estimated cardinalities. Correlated predicates and differences in parameter selectivity can affect those estimates, particularly when several relations share a join key.
+
+Athena extends the optimizer's search and uses a learned comparator to rank candidate execution plans \cite{athena}. Exploring more alternatives also adds work to the critical path. A performance study therefore needs to measure SQL execution time and end-to-end latency separately. The paper reports a JOB end-to-end speedup of approximately $1.75\times$ (1,666 versus 954 seconds). We use this as the published reference for our local replication.
+
+We ask three questions:
+\begin{enumerate}
+\item Does the public Athena workflow reproduce the execution and end-to-end gains on a local PostgreSQL installation?
+\item How much planning time can a fixed candidate budget remove while retaining the ability to select fast plans?
+\item Can an offline tree-selection policy improve end-to-end latency on new parameter values within known templates, and how concentrated are those gains?
+\end{enumerate}
+
+\section{Workload, platforms, and measurement}
+JOB defines parameterized query families over the IMDb schema. A template represents a family of related SQL statements sharing base relations and join predicates. It can contain multiple concrete queries with different filters. The training workload consists of 113 original JOB statements, and the first test workload consists of 983 JOB-sample statements. Both cover 33 template families. The second test workload contains 396 additional queries, with exactly 12 new parameter combinations per family.
+
+\begin{table}[htbp]
+\centering
+\caption{Evaluation environments and experimental roles.}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Environment & Configuration & Role \\
+\midrule
+Local reproduction & Windows, WSL 2 and Docker; RTX 3060 Ti with 8 GiB; PyTorch 2.5.0 with CUDA 12.4; stock PostgreSQL 16.1 and Athena\_PG 16.1 & Label collection, GPU training, online reproduction, and candidate budgets \\
+Explicit-join benchmark & Apple Silicon Mac; PostgreSQL 16.1 in a Linux ARM64 container & CPU-only stock-plan and explicit-join comparisons \\
+Execution-plan diagnostic & Isolated WSL environment with PostgreSQL 16.1 & Operator-level inspection of representative published query pairs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The reproduction records database-reported execution time from \texttt{EXPLAIN ANALYZE} and client wall time for the complete query path. The explicit-join benchmark times ordinary \texttt{SELECT} and retrieval of the complete result, including routing and rewriting where applicable. We use within-run paired comparisons because machines, instrumentation, and baseline times differ across experiments. P95 refers to the 95th percentile of individual query latencies. A regression above 20\% means the measured alternative latency is greater than $1.2$ times that of the paired baseline.
+
+\section{Reproduction workflow}
+\subsection{Pinning source and preparing PostgreSQL}
+We pinned the author repository at commit \texttt{d5d52e9} and Athena\_PG at \texttt{a06410c}. The local Athena instance used \texttt{pg\_hint\_plan} release \texttt{REL16\_1\_6\_1}. A source manifest records 1,130 upstream files and hashes. We verified source hashes, CUDA availability, and both databases before collection. Each database passed checks for 21 IMDb tables, 21 indexes, and 2,528,312 rows in \texttt{title}. The reproduction artifacts record version information, the IMDb archive hash, training parameters, and the final model hash.
+
+\subsection{Collecting training and test candidates}
+For each original JOB query we used the author's candidate-generation logic and retained its default plan. The optimizer exports alternative join orders. For every alternative, the public client submits an \texttt{EXPLAIN} request with a \texttt{Leading} hint to obtain a physical plan. Successful training candidates were executed twice under the author's collection procedure, using the second execution as the training label. The collection produced 4,138 candidates, of which 3,638 had execution labels and 500 were retained after an execution timeout. We then generated 34,639 candidate plans for the 983 test statements. The test candidate generation pass collected physical plans without executing every alternative.
+
+\subsection{Training Tree-Mamba and validating plan replay}
+Tree-Mamba encodes each plan node using operator type, participating table identities, estimated output rows, and estimated row width. The model combines local tree convolution with a state-space update. The state of a parent depends on its own representation and a learned fusion of the child states. A scoring head uses the root representation to rank plans. We trained with pairs of plans from the same query, supervising their relative order with measured execution time and weighting mistakes by their execution-time differences.
+
+The authors' training code ran for 200 epochs with seed 3407, learning rate $10^{-5}$, and TaiLr settings $\alpha=1$ and $\gamma=0.9$. We used a batch size of 256 plan pairs, compared with 512 in the upstream JOB launcher. Training took approximately 13 hours and 45 minutes and produced checkpoint \texttt{199.pt}. The final model ranked the candidates for all 983 statements.
+
+We added a local replay adapter to apply the exact hint associated with each new selection. The adapter records actual and expected plan fingerprints and bypasses cached upstream timings. We also clear the previous query's hint export before enumerating, build every hint from the original SQL, and fix \texttt{PYTHONHASHSEED=3407} for candidate ordering. In the staged evaluation, both arms completed all 983 queries, and every executed Athena plan matched the selected plan fingerprint.
+
+\subsection{Online measurement and reproduction gap}
+The staged evaluation separates collection, ranking, and execution. The online study instead regenerates candidates, extracts features, scores candidates, and executes the chosen plan on the same request path. We prewarmed both arms and alternated paired order by query. The two additional rounds reused the same checkpoint, workload, and protocol. All three rounds completed 983 query pairs without SQL timeouts or plan fingerprint mismatches.
+
+\begin{table}[htbp]
+\centering
+\caption{Three complete online reproduction rounds. Times are summed over 983 queries.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Round & PostgreSQL & Athena & Athena / PG & SQL speedup & Candidate time \\
+ & (s) & (s) & & & (s) \\
+\midrule
+1 & 900.166 & 2863.811 & 3.181 & $1.181\times$ & 2032.213 \\
+2 & 907.124 & 2799.318 & 3.086 & $1.178\times$ & 1955.497 \\
+3 & 893.662 & 2812.037 & 3.147 & $1.193\times$ & 1996.456 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In round 1, the selected plans saved 136.943 seconds of SQL execution time, while candidate generation took 2,032.213 seconds, or 71.0\% of the Athena online total. Of this, 1,941.889 seconds were database planning time for 33,656 hinted requests. Feature extraction and GPU ranking took 57.199 seconds. Template 28 contributed 85.5\% of candidate-generation time in that round. Excluding it for diagnosis still left Athena approximately 24.3\% slower end to end on the remaining 953 queries.
+
+The paper describes using intermediate optimizer results to obtain alternatives within one optimization process. The public workflow used in this project exports join orders and replans the query for each hint. Our measurements quantify the cost of that public path. Hardware, PostgreSQL settings, and the training batch size also differ from the paper and were not varied independently. In round 1, selected plans required 755.154 seconds of SQL execution alone. Given the local 900.166-second baseline, reaching $1.75\times$ would require at most 514.4 seconds total. Eliminating local candidate and scoring overhead would still leave a gap to the published speedup.
+
+\section{New methods}
+\subsection{Fixed planning budgets and learned Top-2 routing}
+The fixed-budget variant always retains the default plan, then materializes physical plans for at most the first $K$ unique \texttt{Leading} hints in the same seeded enumeration order. Tree-Mamba ranks the default and the resulting alternatives. The online path still enumerates join orders. The intervention caps the number of extra optimization requests and trades exploration coverage for lower planning time.
+
+An earlier experiment constructed a library of up to five hints per template and compared two ways to pick two hints. The fixed arm ranked hints by median training-time cost relative to the default. The learned arm fitted a regularized linear model to 15 features derived from default-plan estimates and hint structure. It learned from feature differences between pairs of hints and the corresponding differences in log relative execution time. Both arms then used Tree-Mamba to select from the default plan and generated candidates. This experiment used older weights and median-of-three measurements, so its results are interpreted within its own experiment.
+
+\subsection{Offline selection and reuse of explicit join trees}
+For a known template, our second method moves tree selection offline. Following BayesQO's use of explicit joins to express a chosen tree \cite{bayesqo}, it rewrites the SQL's \texttt{FROM} clause as a parenthesized \texttt{CROSS JOIN} expression, preserves the filters and projection, and sets \texttt{join\_collapse\_limit=1}. PostgreSQL still chooses access paths and physical join operators. Online routing reads a per-template switch and, when enabled, a single tree. Each request submits one SQL statement and requires no model inference.
+
+For each template, we normalize aliases in the archived plans and form a shortlist of up to two distinct trees, favoring coverage across training variants and using both mean and worst relative execution time. We then measure the shortlisted trees and the default on the fitting queries. A valid candidate must return the same result and produce the expected join grouping under \texttt{EXPLAIN}. For candidate tree $r$ and query $q$, let $t_{qr}$ be its measured wall time and let $b_q$ be the fastest observed time among valid candidates and the default. We minimize
+\[
+S(r)=\sum_{q:\,t_{qr}>1.2 b_q}(t_{qr}-b_q).
+\]
+Total measured time breaks ties. The penalty gives priority to limiting the cost of unusually slow choices across variants.
+
+\subsection{Training gate and frozen policy}
+We leave out one original query per fold within each template. Both shortlisting and selection use only the remaining queries in that fold. The held-out query must pass correctness and grouping checks. Across folds, summed latency must improve by at least 5\% against the held-out defaults, and every held-out query must be within 20\% of its default latency. A qualifying template is refit on all its original queries to choose its deployed tree. We freeze the tree and switch before testing. The gate enables 12 of the 33 templates.
+
+This protocol uses two distinct comparators. Candidate selection penalizes large losses against the fastest measured training choice. The gate measures held-out regression against stock PostgreSQL. Leave-one-out validates the selection procedure because the selected tree can differ across folds. The new-parameter experiment evaluates the actual frozen policy.
+
+\section{Experimental design and results}
+\subsection{Candidate budgets}
+We tested $K=5,10,20$ in a single paired full-workload experiment. We then tested $K=2$ in a separate run with its own paired PostgreSQL baseline. Every budget arm retained the default plan and executed the model-selected plan. We verified plan fingerprints and checked that no query exceeded the specified budget.
+
+\begin{table}[htbp]
+\centering
+\caption{Candidate-budget results on 983 queries. The $K=2$ pair was measured separately.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Arm & Candidate time (s) & Execution (s) & End to end (s) & P95 (s) \\
+\midrule
+PostgreSQL, $K=5,10,20$ run & -- & 882.576 & 890.412 & 1.983 \\
+$K=5$ & 146.005 & 744.667 & 941.191 & 1.901 \\
+$K=10$ & 236.624 & 744.689 & 1033.002 & 1.999 \\
+$K=20$ & 418.440 & 748.850 & 1222.107 & 2.056 \\
+\midrule
+PostgreSQL, $K=2$ run & -- & 900.399 & 908.539 & 2.031 \\
+$K=2$ & 92.355 & 763.437 & 906.815 & 1.938 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Within the first run, increasing the budget from five to twenty made candidate generation approximately 2.87 times as expensive while selected-plan execution times stayed within about four seconds. The $K=5$ arm still took 5.70\% more end-to-end time than its PostgreSQL baseline. The $K=2$ arm completed 1.724 seconds faster than its own baseline, a lead of 0.19\% in one run. This supports near-parity under the measured protocol. Both runs retain an execution-stage benefit.
+
+The earlier learned Top-2 arm took 874.719 seconds versus 884.060 seconds for fixed Top-2, approximately 1.06\% lower total time, with a slightly higher P95. The experiment provides a preliminary comparison of hint-selection policies. Direct truncation, fixed Top-2, and learned Top-2 still need a repeated comparison with the same checkpoint, candidate budget, and measurement protocol.
+
+\subsection{Explicit joins on JOB-sample}
+We ran three arms on the same 983 statements: default PostgreSQL, explicit joins for all templates, and explicit joins for training-gated templates. Both explicit arms used the same set of final trees from the gated experiment. All arms used \texttt{geqo\_threshold=12}; the baseline used \texttt{join\_collapse\_limit=8} and the explicit arm used 1. The three arms completed every query without timeouts and returned matching results.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-arm explicit-join evaluation on JOB-sample.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Rewritten & Total (s) & P95 (s) & $>20\%$ slower & $>2\times$ slower \\
+\midrule
+Default PostgreSQL & 0 & 1029.232 & 2.261 & -- & -- \\
+All explicit & 983 & 818.330 & 1.753 & 171 & 64 \\
+Training-gated & 360 & 765.830 & 1.739 & 57 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gated policy lowered total latency by 25.59\% and P95 by 23.09\% relative to default PostgreSQL. It also reduced the total by 52.50 seconds relative to rewriting every template. Template 22 explains part of the benefit of gating. Its 30 queries took 44.667 seconds by default, 170.333 seconds with the all-explicit policy, and 44.388 seconds with the gated policy. A held-out original query for this family regressed from 0.251 to 10.328 seconds, causing the training gate to disable it. In contrast, template 26 passed the gate and fell from 239.212 to 17.013 seconds in the gated test. It supplied roughly 84\% of net savings in this run.
+
+Two JOB-sample statements are token-identical to original training SQL. Excluding them leaves a 25.60\% total-time reduction. A previous all-explicit experiment had shown a similar concentration of gains in template 26 and deterioration for template 22. The three-arm design above uses a shared set of selected trees and a common baseline, which isolates the effect of turning rewriting on or off within that run.
+
+\subsection{Frozen-policy test on new parameter values}
+After freezing the policy, we generated 12 concrete queries per template from IMDb values that matched rows, preserving the projection and join predicates. We removed overlaps with the 113 original queries, 983 JOB-sample queries, and 56 earlier hand-generated cases. The workload and policy hashes were recorded before measurements. For each template, half the queries ran the default arm first and half ran the frozen-policy arm first. Every statement returned at least one non-null value, and both arms returned matching results with no timeouts.
+
+\begin{table}[htbp]
+\centering
+\caption{Frozen-policy comparison on 396 new-parameter queries.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & PostgreSQL & Frozen policy \\
+\midrule
+Total latency (s) & 598.117 & 564.243 \\
+P95 (s) & 3.484 & 2.089 \\
+Queries rewritten & 0 & 144 \\
+Queries more than 20\% slower than default & -- & 27 \\
+Queries more than twice as slow as default & -- & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Total latency declined by 5.66\% and P95 by 40.04\%. The 144 actually rewritten queries totaled 136.036 seconds on the default arm and 92.488 seconds with rewriting. Twelve of those queries were more than 20\% slower. The other 15 such differences occurred on the 252 queries for which both arms executed the original SQL, illustrating the scale of variation possible under single-run measurements.
+
+All 12 template-26 queries improved, from 35.908 seconds to 5.695 seconds in aggregate. Their 30.213-second saving accounts for about 89\% of the workload's total saving. Removing that template leaves a 0.65\% reduction over 384 queries. The policy did not transfer uniformly across parameters even within enabled templates. Template 16 increased from 7.941 to 10.409 seconds and seven of its 12 queries slowed by more than 20\%. These observations qualify the aggregate results: a template can pass the training gate and still regress on a new parameter distribution.
+
+\subsection{What transfers across templates?}
+We inspected the 33 frozen-policy records and counted table references, counting aliases of the same relation separately. Enabled templates ranged from 5 to 17 references, with a median of 9. Disabled templates ranged from 4 to 14, with a median of 8. The overlap gives little support to selecting a strategy from table count alone. Nine of the 12 enabled trees directly group \texttt{movie\_keyword} with \texttt{keyword}. This is a recurring candidate pattern, but templates 16 and 26 both contain it and have opposite aggregate results. Seven enabled templates had lower aggregate latency on both test workloads.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected enabled templates. Positive values indicate a reduction in total latency relative to that experiment's PostgreSQL arm.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Template & Table references & JOB-sample reduction & Fresh-parameter reduction \\
+\midrule
+12 & 9 & 39.2\% & 60.1\% \\
+16 & 7 & $-11.7$\% & $-31.1$\% \\
+20 & 9 & 48.8\% & 7.2\% \\
+26 & 12 & 92.9\% & 84.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The structure shared by parameter variants makes a frozen tree possible. The selectivity of each variant determines how much work that tree does. For example, changing a year equality to a wide range preserves the underlying relations and join graph, but it can change the size of the first join's inputs and alter the best physical algorithm higher in the tree. This distinction motivates both the new-parameter test and the choice to diagnose a large and a small gain from the same template.
+
+\section{Execution-plan diagnosis: why can explicit joins help?}
+The design removes candidate production and learned scoring when compared with the full Athena online path. Relative to default PostgreSQL, it restricts the join search to a chosen grouping, which can change both planning latency and the resulting physical execution. A shorter planning time and a cheaper physical plan have different implications for deployment and are measured separately here.
+
+Template 26 contains 12 table references. Its fixed tree groups \texttt{movie\_keyword} with \texttt{keyword} and \texttt{movie\_link} with \texttt{link\_type}. A separate subtree groups \texttt{complete\_cast} with its completeness and subject-type lookups. This can allow selective predicates to affect early relations before joining the two larger subtrees. If the default plan instead feeds large, multiply matching inputs into a later join, additional work can appear as more actual rows, repeated index probes, buffered page visits, or hash or sort activity. The paired plans below test that hypothesis. The template-16 regression acts as a contrasting case.
+
+\begin{verbatim}
+(((mi ((cc cct2) cct1)) t) ((((mc (mk k)) (ml lt)) cn) ct))
+\end{verbatim}
+Here \texttt{mi}, \texttt{cc}, and \texttt{t} denote movie information, complete cast, and title. Aliases \texttt{cct1} and \texttt{cct2} refer to the same cast-type table with different roles. On the right, \texttt{mc}, \texttt{mk}, \texttt{k}, \texttt{ml}, \texttt{lt}, \texttt{cn}, and \texttt{ct} denote movie companies, movie keyword, keyword, movie link, link type, company name, and company type, respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{Published plain-SELECT wall times for the selected diagnostic cases.}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Case & Default (ms) & Explicit (ms) & Outcome \\
+\midrule
+\texttt{26\_fresh\_01} & 5635.100 & 360.434 & Large improvement \\
+\texttt{26\_fresh\_05} & 532.556 & 489.595 & Small improvement \\
+\texttt{16\_fresh\_11} & 425.317 & 887.707 & Regression \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paired WSL protocol}
+The diagnostic uses the identical SQL text and frozen policy from the published workload. We initialized stock PostgreSQL 16.1 on WSL x86-64, verified the IMDb archive against the recorded SHA-256, and checked 21 tables, 21 indexes, and 2,528,312 rows in \texttt{title}. We captured \texttt{EXPLAIN (ANALYZE, BUFFERS, SETTINGS, FORMAT JSON)} for both arms of each query, followed by two repeat passes with reversed then restored arm order. The repeats recorded I/O timing. In an additional plain-SELECT check, all three pairs returned matching results with at least one non-null field. The diagnostic ran on stock PostgreSQL over a private Unix socket and used the frozen policy without a model checkpoint.
+
+The comparison separates top-level planning and execution times before examining operators, actual output per loop, loop counts, and buffer activity. The product of actual rows and loops approximates a node's total output. Parent buffer counters include descendant work, so they cannot be summed over the tree. These instrumented timings are a separate diagnostic from the ordinary \texttt{SELECT} times on Mac.
+
+\begin{table}[htbp]
+\centering
+\caption{Two repeat passes on WSL after the initial measurement. Each cell gives the measured range across the two passes.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & \multicolumn{2}{c}{Planning (ms)} & \multicolumn{2}{c}{Execution (ms)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & Default & Explicit & Default & Explicit \\
+\midrule
+\texttt{26\_fresh\_01} & 26.5--27.2 & 1.3--2.2 & 2065.7--2068.8 & 666.2--749.6 \\
+\texttt{26\_fresh\_05} & 25.9--26.9 & 1.3--1.4 & 806.4--846.1 & 634.4--653.0 \\
+\texttt{16\_fresh\_11} & 1.2--1.6 & 0.4--0.5 & 1094.6--1104.7 & 1351.1--1412.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Template 26: fewer repeated scans and probes}
+For \texttt{26\_fresh\_01}, the default plan joins \texttt{movie\_link} through a nested loop. Its inner sequential scan read 29,997 rows each time and ran 565 times. The join filter rejected 16,947,924 candidate pairs. The explicit plan groups \texttt{movie\_link} with \texttt{link\_type} and uses a hash join between the two larger branches on the movie identifier. The \texttt{movie\_link} scan runs five times across the parallel participants. The default also performs 202,514 \texttt{keyword} index probes, whereas the explicit plan joins the keyword relation in a separate hash-join subtree and scans it five times. These loop counts recur with both execution orders. Across the two repeat passes, root shared-buffer hits plus reads total about 1.22 million for the default and 0.263 million for the explicit plan. No temporary blocks were reported for either arm. The approximately 25 ms planning saving contributes a small fraction of the more than 1.3 seconds saved in execution.
+
+For \texttt{26\_fresh\_05}, the default uses a similar shape, but only six outer rows reach the \texttt{movie\_link} nested loop. Its inner scan runs six times and the join filter rejects 179,942 pairs. The explicit plan still scans \texttt{movie\_link} five times across its parallel participants. The smaller reduction in repeated link scans helps explain why the same fixed tree gives a smaller benefit. These two cases show how much work a join order saves can depend on the parameters even when the plan operators and join order appear similar.
+
+\subsection{Template 16: earlier expansion and higher JIT overhead}
+For \texttt{16\_fresh\_11}, the default first joins \texttt{cast\_info} to a selective movie branch. That join emits 151 rows per participant over five loops, followed by 755 name-index probes. The fixed tree joins \texttt{cast\_info} and \texttt{name} earlier and produces 30,507 rows per participant over five loops before applying the movie branch. In the two repeat passes, the explicit plan is slower even though it takes less time to plan. PostgreSQL reports about 1.25--1.29 seconds of total JIT timing for the explicit plan and about 83 ms for the default. These are accumulated JIT timings across workers and are distinct from wall-clock execution time. The first pass showed the opposite latency ordering while one plan's sequential scan was much slower, which is why we repeated the pair with the arm order changed.
+
+To test whether compilation alone explained the difference, we ran two additional paired passes with \texttt{jit=off}, alternating which arm went first. The default executed in 1049.2--1064.0 ms and the explicit plan in 1177.9--1198.5 ms. The explicit plan remained about 12--13\% slower in both pairs. Turning off JIT narrows the regression in this diagnostic and leaves an execution-time penalty, consistent with the difference in join work. The reported cumulative JIT counters are unsuitable for direct subtraction from the parallel query's wall-clock time.
+
+The observed mechanism is query-dependent. In template 26, the fixed tree removes repeated scans and index probes. In template 16, it creates a substantially larger early intermediate result and incurs additional JIT work in this environment. This explains why a trained per-template switch can reduce risk and why it can still miss parameter-sensitive regressions.
+
+\section{Limitations and implications}
+\paragraph{External validity.} This project covers JOB on IMDb and tests transfer to fresh parameter values for known templates. It leaves transfer to unfamiliar join graphs, other database schemas, and other Athena paper benchmarks unmeasured. Since Tree-Mamba encodes table identities, transferring a checkpoint to a different schema also changes the meaning or size of input features.
+
+\paragraph{Measurement uncertainty.} The complete Athena workflow has three online runs, while the candidate budgets and explicit-join experiments each use one observation per query and arm within the reported run. Alternating execution order mitigates systematic order bias, but warm-cache effects and transient variance remain. The 0.19\% margin for $K=2$ and the 0.65\% reduction after removing template 26 warrant repetition before being treated as stable improvements.
+
+\paragraph{Policy selection.} Original JOB variants provide only a few examples per family, limiting the gate's ability to anticipate parameter-sensitive failures. All tested strategies operate with fixed training and selection settings. An independent comparison of loss functions or a matched-checkpoint routing experiment would help attribute effects to individual design choices.
+
+\section{Conclusion}
+The group reproduced the full JOB workflow from local data collection through GPU training and online execution. Athena's selected plans ran faster, but repeated planning requests dominated local online latency, so the paper's end-to-end speedup did not reproduce. A small candidate budget achieved near-parity in one run. The training-gated explicit-join extension reduced latency by moving search offline and reusing selected trees. It improved total and tail latency on the original and fresh-parameter workloads, with an important concentration of benefits in template 26. These results support evaluating both plan quality and the cost of obtaining a plan, and reporting individual template outcomes alongside aggregate speedups.
+
+\begin{thebibliography}{9}
+\bibitem{athena} Runzhong Li, Qilong Li, Haotian Liu, Rui Mao, Qing Li, and Bo Tang. Athena: An Effective Learning-based Framework for Query Optimizer Performance Improvement. \emph{Proceedings of the ACM on Management of Data}, 3(3), 2025. \href{https://doi.org/10.1145/3725395}{doi:10.1145/3725395}.
+\bibitem{bayesqo} Jeffrey Tao, Natalie Maus, Haydn Jones, Yimeng Zeng, Jacob R. Gardner, and Ryan Marcus. Learned Offline Query Planning via Bayesian Optimization. \emph{Proceedings of the ACM on Management of Data}, 3(3), 2025. \url{https://doi.org/10.1145/3725316}.
+\end{thebibliography}
+\end{document}
