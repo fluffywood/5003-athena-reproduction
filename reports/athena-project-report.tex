@@ -3,6 +3,8 @@
 \usepackage{booktabs,tabularx,amsmath,microtype}
 \usepackage[font=small,labelfont=bf,skip=6pt]{caption}
 \usepackage{enumitem}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{3pt}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{pgfplots}
@@ -20,31 +22,41 @@
 
 \title{\textbf{Reproducing Athena and Reducing Online Join-Planning Overhead}\\[0.35em]
 \large A PostgreSQL Study on the IMDb Join Order Benchmark}
-\author{\textbf{COMP5003 Group Project}\\[0.6em]
-\begin{tabular}{@{}lr@{}}
-ZHANG Tiankuo & 60300288 \\
-ZU Zeyuan & 60219542 \\
-MENG Quanlin & 61061314 \\
-LIU Fengqiong & 60951466 \\
-WANG Shihong & 60995230 \\
-ZHOU Liangpu & 60933701
-\end{tabular}}
-\date{2 December 2026}
+\author{\textbf{COMP5003 Group Project (Track 2: Research Paper Replication)}\\[0.35em]
+{\small\renewcommand{\arraystretch}{0.88}%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Name} & \textbf{Student ID} & \textbf{Undergraduate Major} \\
+\midrule
+ZHANG Tiankuo & 60300288 & \textit{[TBD: Major]} \\
+ZU Zeyuan & 60219542 & \textit{[TBD: Major]} \\
+MENG Quanlin & 61061314 & \textit{[TBD: Major]} \\
+LIU Fengqiong & 60951466 & \textit{[TBD: Major]} \\
+WANG Shihong & 60995230 & \textit{[TBD: Major]} \\
+ZHOU Liangpu & 60933701 & \textit{[TBD: Major]} \\
+\bottomrule
+\end{tabular}}}
+\date{\small 2 December 2026}
 
 \begin{document}
 \maketitle
+\vspace{-1.0em}
 
 \begin{abstract}
 Athena improves PostgreSQL query performance by exploring alternative join orders and ranking the resulting candidate plans with Tree-Mamba. We reproduce the IMDb Join Order Benchmark (JOB) workflow from a pinned upstream release, collect local execution labels, and train a model from scratch. Across three online trials on 983 JOB-sample queries, Athena's selected plans execute $1.18\text{--}1.19\times$ faster than stock PostgreSQL, yet end-to-end latency reaches $3.09\text{--}3.18\times$ the baseline because repeatedly planning hinted candidates dominates the critical path. We investigate two strategies to curb this overhead. First, capping online exploration to a fixed budget of two extra candidates brings end-to-end latency close to parity with PostgreSQL in a full paired run. Second, a CPU-only policy selects join trees offline and reuses them via explicit joins for templates that pass a leave-one-out training gate. This gated policy reduces end-to-end latency by 25.59\% on JOB-sample and by 5.66\% on 396 unseen parameter combinations drawn from the same 33 templates, lowering P95 latency on the latter workload by 40.04\%, with template~26 contributing the largest share of the net savings (${\sim}89\%$). We trace the root cause of the reproduction gap, analyze how offline join trees transfer across parameter distributions, and present an operator-level execution-plan diagnosis of representative speedups and regressions.
 \end{abstract}
 
-\vspace{-0.4em}
+\vspace{-0.6em}
 {\setlength{\parskip}{0pt}
 \setcounter{tocdepth}{1}
 \tableofcontents}
 \clearpage
 
-\section{Motivation and Research Questions}
+\section{Project Overview and Research Questions}
+\paragraph{Replicated paper and motivation for selection.}
+This project replicates \emph{Athena: An Effective Learning-based Framework for Query Optimizer Performance Improvement} by Runzhong Li, Qilong Li, Haotian Liu, Rui Mao, Qing Li, and Bo Tang, published in \emph{Proceedings of the ACM on Management of Data} (PACMMOD), Vol.~3, No.~3 (SIGMOD 2025)~\cite{athena}. Our selection is motivated by the growing field of \emph{AI4DB} (machine learning for database systems), where learned components aim to replace or augment hand-tuned database heuristics using real execution feedback. Query optimization—particularly multiway join-order selection—is one of the highest-impact problems in AI4DB because traditional cost models rely on independence and uniformity assumptions that frequently break down under correlated predicates. Athena is a compelling replication target within this space: it is a recent SIGMOD 2025 system integrated directly into PostgreSQL~16.1 with a public codebase and IMDb Join Order Benchmark (JOB) artifacts, introduces a modern Tree-Mamba architecture over physical plan trees, and enables us to examine a central practical question in AI4DB—whether ML-driven improvements in plan execution quality translate into net end-to-end latency gains once candidate generation and model inference overhead are included on real hardware.
+
+\paragraph{Problem background.}
 In multiway join queries, early intermediate results propagate directly into downstream operators. Choosing a join order that avoids multiplying large intermediate inputs can substantially reduce CPU work, memory pressure, and temporary I/O while returning identical results. PostgreSQL ranks candidate plans using a cost model driven by cardinality estimates; however, correlated predicates and varying parameter selectivities frequently distort these estimates, especially when multiple relations join on the same key.
 
 Athena addresses this limitation by expanding the optimizer's join-order search and training a learned comparator, Tree-Mamba, to rank the resulting plans \cite{athena}. Because generating and scoring additional candidates adds work to the query's critical path, evaluating a learned optimizer requires measuring SQL execution time and end-to-end latency separately. The Athena paper reports an end-to-end speedup of approximately $1.75\times$ on JOB (1,666 seconds for PostgreSQL versus 954 seconds for Athena), which serves as the published reference point for our replication.
@@ -76,7 +88,7 @@ Execution-plan diagnostic & Isolated WSL x86-64 environment with stock PostgreSQ
 
 Table~\ref{tab:environments} summarizes the three experimental environments used across the study. In the reproduction experiments, we record both database-reported execution time from \texttt{EXPLAIN ANALYZE} and client wall-clock time covering the complete request path. In the explicit-join benchmarks, we time ordinary \texttt{SELECT} statements through full result retrieval, including policy lookup and SQL rewriting when enabled. Because hardware, instrumentation, and baseline latencies vary across platforms, all comparisons are conducted as within-run paired measurements. Throughout the report, \emph{P95} denotes the 95th percentile of per-query latency, and a \emph{$>20\%$ regression} indicates that an alternative's measured latency exceeds $1.2\times$ that of its paired baseline.
 
-\section{Reproduction Workflow}
+\section{Technical Design and Reproduction Workflow}
 \subsection{Pinning Source Versions and Preparing PostgreSQL}
 We pinned the upstream Athena repository at commit \texttt{d5d52e9} and \texttt{Athena\_PG} at commit \texttt{a06410c}, paired with \texttt{pg\_hint\_plan} release \texttt{REL16\_1\_6\_1}. A source manifest records checksums for 1,130 upstream source and SQL files. Before data collection, we verified all source hashes, CUDA availability, and database integrity across both PostgreSQL instances; each database passed checks for 21 IMDb tables, 21 indexes, and 2,528,312 rows in \texttt{title}. Our artifact bundle logs software versions, the IMDb archive hash, training hyperparameters, and the final checkpoint SHA-256 digest.
 
@@ -88,7 +100,23 @@ Tree-Mamba encodes each physical plan node using its operator type, participatin
 
 We ran the locked upstream training script for 200 epochs (seed 3407, learning rate $10^{-5}$, and TaiLr parameters $\alpha=1$, $\gamma=0.9$). To fit within 8 GiB of GPU memory, we used a batch size of 256 plan pairs rather than the 512 specified in the upstream JOB launcher. Training completed in approximately 13 hours and 45 minutes, yielding checkpoint \texttt{199.pt}, which we used to rank all 983 test queries.
 
-To ensure faithful evaluation, we built a local replay adapter that applies the exact \texttt{Leading} hint corresponding to each model selection, records expected versus executed plan fingerprints, and bypasses cached upstream timings. We also cleared the prior query's exported hint file before each enumeration, constructed every hint from the unmodified SQL text, and fixed \texttt{PYTHONHASHSEED=3407} to guarantee deterministic candidate ordering. In staged evaluation, both arms completed all 983 queries with zero plan-fingerprint mismatches.
+To ensure faithful evaluation, we built a local replay adapter that applies the exact \texttt{Leading} hint corresponding to each model selection, records expected versus executed plan fingerprints, and bypasses cached upstream timings. We also cleared the prior query's exported hint file before each enumeration, constructed every hint from the unmodified SQL text, and fixed \texttt{PYTHONHASHSEED=3407} to guarantee deterministic candidate ordering. In staged evaluation, both arms completed all 983 queries with zero plan-fingerprint mismatches. Table~\ref{tab:deviations} summarizes our implementation strategy and deviations from the upstream paper setup.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of upstream Athena design, local implementation strategy, and deviations.}
+\label{tab:deviations}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+Component & Upstream paper / release & Local implementation \& deviation \\
+\midrule
+Join-order exploration & Describes reusing intermediate optimizer state within a single planning pass & Pinned \texttt{Athena\_PG} (\texttt{a06410c}) exports join-order strings; public client submits one hinted \texttt{EXPLAIN} per candidate \\
+Tree-Mamba training & 200 epochs, seed 3407, $\text{lr}=10^{-5}$, TaiLr ($\alpha=1,\gamma=0.9$), batch size 512 & Identical locked \texttt{train.py} and hyperparameters, except batch size 256 to fit 8~GiB RTX~3060~Ti VRAM \\
+Plan replay \& validation & \texttt{test\_model.py} prioritizes cached timings and shares hint export file & Custom replay adapter bypasses cache, clears stale hint exports, builds hints from raw SQL, fixes \texttt{PYTHONHASHSEED=3407}, and checks plan fingerprints \\
+Overhead reduction (extensions) & Full online candidate enumeration and Tree-Mamba scoring & Added online candidate budgets ($K\in\{2,5,10,20\}$) and CPU-only offline explicit-join tree reuse with LOO training gate \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Online Measurement and the Reproduction Gap}
 Whereas staged evaluation decouples candidate generation, scoring, and execution, the online benchmark executes all three steps on the live request path for each query. We prewarmed both database arms and alternated execution order per query. Two repeat rounds reused the same checkpoint, workload, and protocol; all three rounds completed 983 query pairs with no timeouts or plan-fingerprint mismatches (Table~\ref{tab:online-repro}).
@@ -436,15 +464,15 @@ To isolate whether JIT compilation alone caused the regression, we ran two addit
 
 Taken together, the diagnostic confirms that the mechanism is inherently query-dependent: on template~26, explicit joins eliminate massive repeated scans and index probes, whereas on template~16 they force early intermediate expansion and incur extra JIT compilation. This explains both why a training-gated switch mitigates catastrophic regressions and why parameter-sensitive regressions can still slip through.
 
-\section{Discussion and Future Work}
-\paragraph{Workload and schema scope.}
-This study evaluates JOB on IMDb, covering both JOB-sample and freshly generated unseen-parameter workloads across all 33 template families. Extending offline join-tree reuse and Tree-Mamba evaluation to novel join graphs and additional benchmarks (STATS-CEB, TPC-DS, DSB) is an important next step, particularly because Tree-Mamba's node encodings depend on schema-specific table identities.
+\section{Challenges, Lessons Learned, and Future Work}
+\paragraph{Engineering challenges.}
+Reproducing an end-to-end learned database optimizer surfaced several practical systems challenges. First, running CUDA-accelerated Tree-Mamba alongside two isolated PostgreSQL~16.1 instances required coordinating WSL~2, Docker GPU passthrough, and pinned upstream builds while fitting training into 8~GiB of VRAM (requiring a batch size of 256). Second, auditing the public upstream scripts revealed subtle reproducibility hazards—including cached timing shortcuts, a shared temporary hint file (\texttt{/tmp/Athena\_join\_order\_plans.txt}) susceptible to cross-query leakage, and non-deterministic candidate set ordering—which we resolved via our local replay adapter and strict fingerprint checks. Third, diagnosing why explicit joins helped or regressed required separating planning from execution across ARM64 (Mac) and x86-64 (WSL) PostgreSQL instances with order-alternated \texttt{EXPLAIN ANALYZE} runs and \texttt{jit=off} ablations.
 
-\paragraph{Runtime variance and multi-trial benchmarking.}
-Order-alternated paired execution eliminates systematic ordering bias across all experiments, and our three full Athena reproduction rounds confirm tight run-to-run consistency ($3.09\text{--}3.18\times$). Extending multi-round repetition to the candidate-budget and explicit-join benchmarks will further sharpen confidence intervals around finer margins such as the 0.19\% $K=2$ lead and the 0.65\% non-template-26 improvement.
+\paragraph{Key lessons learned.}
+Three methodological lessons stood out: (1)~always report SQL execution time and end-to-end wall-clock time separately, since a $1.18\text{--}1.19\times$ execution gain can still be $3.1\times$ slower end to end when candidate planning dominates; (2)~inspect per-template distributions alongside aggregate speedups, as a single template (template~26) can drive over 80\% of net savings while another (template~16 or~22) regresses sharply; and (3)~verify plan fingerprints and row-level result equivalence automatically on every run to guarantee that measured speedups reflect valid, intended plans.
 
-\paragraph{Selectivity-aware gating and ablations.}
-Even with only a few original JOB queries per template, leave-one-out gating effectively blocks severe regressions such as template~22 while enabling 12 templates. Incorporating selectivity-aware features or broader training pools per template offers a promising path to catch parameter-sensitive cases like template~16, and matched-checkpoint ablations can further attribute gains across loss weighting, batch size, and hint-routing policies.
+\paragraph{Scope and future work.}
+This study evaluates JOB on IMDb, covering both JOB-sample and freshly generated unseen-parameter workloads across all 33 template families. Extending offline join-tree reuse and Tree-Mamba evaluation to novel join graphs and additional benchmarks (STATS-CEB, TPC-DS, DSB) is an important next step, particularly because Tree-Mamba's node encodings depend on schema-specific table identities. Extending multi-round repetition to the candidate-budget and explicit-join benchmarks will further sharpen confidence intervals around finer margins (such as the 0.19\% $K=2$ lead and 0.65\% non-template-26 improvement), while selectivity-aware gating and matched-checkpoint ablations can further separate the contributions of loss weighting, batch size, and hint routing.
 
 \section{Conclusion}
 We reproduced the full Athena JOB workflow—from local label collection and GPU training to live online execution—and evaluated two practical approaches to reducing join-planning overhead:
@@ -454,6 +482,34 @@ We reproduced the full Athena JOB workflow—from local label collection and GPU
 \item \textbf{RQ3 (Offline explicit-join reuse):} Moving join-tree selection offline with a leave-one-out training gate eliminated online search and inference, reducing total latency by 25.59\% on JOB-sample and by 5.66\% (with a 40.04\% P95 reduction) on 396 unseen-parameter queries. Template~26 contributed the largest share of net savings (${\sim}84\text{--}89\%$), and operator-level diagnostics trace how selectivity governs both the large scan reductions on template~26 and the intermediate-expansion regression on template~16.
 \end{itemize}
 Overall, our findings underscore the value of evaluating learned query optimizers on end-to-end latency alongside execution quality, and of reporting per-template distributions alongside aggregate speedups.
+
+\section{Contribution Statement and Deliverables}
+\subsection{Group Contribution Statement}
+Table~\ref{tab:contributions} breaks down each team member's role and contributions across the project.
+
+\begin{table}[htbp]
+\centering
+\caption{Breakdown of group member roles and contributions.}
+\label{tab:contributions}
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+Member & Student ID & Role and Contributions \\
+\midrule
+ZHANG Tiankuo & 60300288 & \textit{[TBD: Primary role and contributions]} \\
+ZU Zeyuan & 60219542 & \textit{[TBD: Primary role and contributions]} \\
+MENG Quanlin & 61061314 & \textit{[TBD: Primary role and contributions]} \\
+LIU Fengqiong & 60951466 & \textit{[TBD: Primary role and contributions]} \\
+WANG Shihong & 60995230 & \textit{[TBD: Primary role and contributions]} \\
+ZHOU Liangpu & 60933701 & \textit{[TBD: Primary role and contributions]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Links to Deliverables}
+\begin{itemize}[leftmargin=*,itemsep=3pt,topsep=4pt]
+\item \textbf{Source Code Repository:} \href{https://github.com/fluffywood/5003-athena-reproduction}{https://github.com/fluffywood/5003-athena-reproduction}
+\item \textbf{Video Demonstration:} \textit{[TBD: Insert working video demonstration link]}
+\end{itemize}
 
 \begin{thebibliography}{9}
 \bibitem{athena} Runzhong Li, Qilong Li, Haotian Liu, Rui Mao, Qing Li, and Bo Tang. Athena: An Effective Learning-based Framework for Query Optimizer Performance Improvement. \emph{Proceedings of the ACM on Management of Data}, 3(3), 2025. \href{https://doi.org/10.1145/3725395}{https://doi.org/10.1145/3725395}.
