@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=23mm]{geometry}
-\usepackage{booktabs,tabularx,amsmath,microtype}
+\usepackage{booktabs,tabularx,amsmath,microtype,graphicx}
 \usepackage[font=small,labelfont=bf,skip=6pt]{caption}
 \usepackage{enumitem}
 \usepackage{tocloft}
@@ -28,11 +28,11 @@
 \toprule
 \textbf{Name} & \textbf{Student ID} & \textbf{Undergraduate Major} \\
 \midrule
-ZHANG Tiankuo & 60300288 & \textit{[TBD: Major]} \\
+ZHANG Tiankuo & 60300288 & Data Science \\
 ZU Zeyuan & 60219542 & \textit{[TBD: Major]} \\
-MENG Quanlin & 61061314 & \textit{[TBD: Major]} \\
+MENG Quanlin & 61061314 & Computer Science \\
 LIU Fengqiong & 60951466 & \textit{[TBD: Major]} \\
-WANG Shihong & 60995230 & \textit{[TBD: Major]} \\
+WANG Shihong & 60995230 & Architecture \\
 ZHOU Liangpu & 60933701 & \textit{[TBD: Major]} \\
 \bottomrule
 \end{tabular}}}
@@ -97,6 +97,16 @@ For each of the 113 original JOB queries, we ran the authors' candidate-generati
 
 \subsection{Training Tree-Mamba and Validating Plan Replay}
 Tree-Mamba encodes each physical plan node using its operator type, participating table identities, estimated output cardinality, and estimated row width. It combines local tree convolution with a state-space recurrence in which each parent state integrates its own node features with a learned fusion of its children's states; a scoring head maps the root representation to a scalar rank score. Training supervises pairs of candidate plans from the same query using their measured execution order, weighting ranking errors by execution-time differences.
+
+Figure~\ref{fig:tree-mamba-encoding} traces the bottom-up encoding and the supervision used to train the plan comparator.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{athena-tree-mamba-figure}
+\caption{Tree-Mamba encoding and pairwise supervision. (a) Tree convolution combines local features. Each parent fuses its children's state-space model (SSM) states and updates the result using its local input. The scoring head reads the root representation after two Tree-Mamba blocks. (b) Two candidate plans for the same query share the encoder. TaiLr compares their score difference with the measured runtime order and weights each pair by its absolute runtime gap ($\alpha=1$), normalized within the batch.}
+\label{fig:tree-mamba-encoding}
+\end{figure}
+
 
 We ran the locked upstream training script for 200 epochs (seed 3407, learning rate $10^{-5}$, and TaiLr parameters $\alpha=1$, $\gamma=0.9$). To fit within 8 GiB of GPU memory, we used a batch size of 256 plan pairs rather than the 512 specified in the upstream JOB launcher. Training completed in approximately 13 hours and 45 minutes, yielding checkpoint \texttt{199.pt}, which we used to rank all 983 test queries.
 
@@ -176,6 +186,16 @@ Across all three rounds, Athena's chosen plans execute faster than stock Postgre
 Two factors explain the gap relative to the published $1.75\times$ speedup. First, while the paper describes reusing intermediate optimizer state within a single planning pass, the public implementation exports join-order strings and replans the query once per hint. Second, even if planning and scoring overhead were reduced to zero, the selected plans alone do not achieve $1.75\times$: in Round~1, achieving $1.75\times$ over the 900.166-second baseline would permit at most 514.4 seconds total, yet SQL execution of Athena's chosen plans already required 755.154 seconds. Differences in hardware, PostgreSQL tuning, and training batch size relative to the original setup further separate the two baselines.
 
 \section{Methods for Reducing Planning Overhead}
+
+Figure~\ref{fig:athena-methods} contrasts full Athena with the two approaches to reducing its online planning cost.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{athena-methods-figure}
+\caption{Offline policy training and online query processing. Full Athena and the fixed-budget variant rank candidate plans with Tree-Mamba. The explicit JOIN variant looks up a frozen per-template policy and rewrites eligible SQL before PostgreSQL plans and executes it.}
+\label{fig:athena-methods}
+\end{figure}
+
 \subsection{Fixed Candidate Budgets and Learned Top-2 Routing}
 Our first intervention caps online exploration via a fixed candidate budget $K$. For every query, the system retains PostgreSQL's default plan and materializes physical plans for at most the first $K$ unique \texttt{Leading} hints in the seeded enumeration order, then ranks the default and budgeted alternatives with Tree-Mamba. Although join-order enumeration still runs online, capping $K$ bounds the number of hinted \texttt{EXPLAIN} calls and trades exploration breadth for lower planning latency.
 
@@ -495,7 +515,7 @@ Table~\ref{tab:contributions} breaks down each team member's role and contributi
 \toprule
 Member & Student ID & Role and Contributions \\
 \midrule
-ZHANG Tiankuo & 60300288 & \textit{[TBD: Primary role and contributions]} \\
+ZHANG Tiankuo & 60300288 & Topic selection and report writing \\
 ZU Zeyuan & 60219542 & \textit{[TBD: Primary role and contributions]} \\
 MENG Quanlin & 61061314 & \textit{[TBD: Primary role and contributions]} \\
 LIU Fengqiong & 60951466 & \textit{[TBD: Primary role and contributions]} \\
