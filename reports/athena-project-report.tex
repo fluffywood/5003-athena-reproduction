@@ -29,11 +29,11 @@
 \textbf{Name} & \textbf{Student ID} & \textbf{Undergraduate Major} \\
 \midrule
 ZHANG Tiankuo & 60300288 & Data Science \\
-ZU Zeyuan & 60219542 & \textit{[TBD: Major]} \\
-MENG Quanlin & 61061314 & Computer Science \\
-LIU Fengqiong & 60951466 & \textit{[TBD: Major]} \\
-WANG Shihong & 60995230 & Architecture \\
-ZHOU Liangpu & 60933701 & \textit{[TBD: Major]} \\
+MENG Quanlin & 61061314 & Data Science and Big Data Technology \\
+WANG Shihong & 60995230 & Urban and Rural Planning \\
+ZU Zeyuan & 60219542 & Economics \\
+LIU Fengqiong & 60951466 & Energy and Power Engineering \\
+ZHOU Liangpu & 60933701 & Energy and Power Engineering \\
 \bottomrule
 \end{tabular}}}
 \date{\small 2 December 2026}
@@ -485,11 +485,17 @@ To isolate whether JIT compilation alone caused the regression, we ran two addit
 Taken together, the diagnostic confirms that the mechanism is inherently query-dependent: on template~26, explicit joins eliminate massive repeated scans and index probes, whereas on template~16 they force early intermediate expansion and incur extra JIT compilation. This explains both why a training-gated switch mitigates catastrophic regressions and why parameter-sensitive regressions can still slip through.
 
 \section{Challenges, Lessons Learned, and Future Work}
-\paragraph{Engineering challenges.}
-Reproducing an end-to-end learned database optimizer surfaced several practical systems challenges. First, running CUDA-accelerated Tree-Mamba alongside two isolated PostgreSQL~16.1 instances required coordinating WSL~2, Docker GPU passthrough, and pinned upstream builds while fitting training into 8~GiB of VRAM (requiring a batch size of 256). Second, auditing the public upstream scripts revealed subtle reproducibility hazards—including cached timing shortcuts, a shared temporary hint file (\texttt{/tmp/Athena\_join\_order\_plans.txt}) susceptible to cross-query leakage, and non-deterministic candidate set ordering—which we resolved via our local replay adapter and strict fingerprint checks. Third, diagnosing why explicit joins helped or regressed required separating planning from execution across ARM64 (Mac) and x86-64 (WSL) PostgreSQL instances with order-alternated \texttt{EXPLAIN ANALYZE} runs and \texttt{jit=off} ablations.
+\paragraph{Methodological and implementation challenges.}
+In our reproduction of Athena, the plans selected by Tree-Mamba executed faster, while end-to-end performance fell short of the speedup reported in the paper. We kept the upstream model, loss function, number of training epochs, and other training settings, but reduced the batch size from 512 in the public launcher to 256 to fit the available GPU memory. This change may affect which plans the model selects. Measuring its effect would require a controlled comparison. When we timed each stage of the request separately, we found that the released workflow we ran locally spent most of its time repeatedly calling PostgreSQL to turn candidate join orders into complete execution plans.
 
-\paragraph{Key lessons learned.}
-Three methodological lessons stood out: (1)~always report SQL execution time and end-to-end wall-clock time separately, since a $1.18\text{--}1.19\times$ execution gain can still be $3.1\times$ slower end to end when candidate planning dominates; (2)~inspect per-template distributions alongside aggregate speedups, as a single template (template~26) can drive over 80\% of net savings while another (template~16 or~22) regresses sharply; and (3)~verify plan fingerprints and row-level result equivalence automatically on every run to guarantee that measured speedups reflect valid, intended plans.
+We first tried a selector to screen out some candidates before generating their plans. The selected plans saved execution time, but each query still had to go through screening, plan generation, and comparison. Once we counted that work, the end-to-end benefit was small. We then took advantage of the fact that JOB queries often reuse the same template with different parameters. We chose join orders offline and used explicit \texttt{JOIN} clauses to reuse them. In the implementation, we checked that the rewritten SQL returned the same results and that PostgreSQL used the intended join grouping. We used leave-one-out validation on the original training queries to decide which templates should be rewritten.
+
+\subsection*{Key lessons learned}
+\begin{enumerate}[leftmargin=*,itemsep=3pt,topsep=4pt]
+\item \textbf{Locate the replication gap within the request.} SQL execution timings showed that Tree-Mamba selected faster plans. Measuring candidate generation, model scoring, and final execution separately showed where the full request spent its time. This let us distinguish the measured planning bottleneck from the open question about batch size.
+\item \textbf{Account for costs paid on every request.} The selector trial showed that a smaller candidate set can be useful, and that screening and planning still count toward the cost of each query. For recurring query structures, choosing the join order offline lets multiple queries from the same template share that work.
+\item \textbf{Focus on recurring templates that consume substantial time.} With the policy frozen, the 12 fresh variants of template~26 went from 35.91 to 5.70 seconds in total, accounting for about 89\% of the net time saved. Some individual queries took longer, while total time across the 396 new queries fell by 5.66\%. We learned to identify where the workload spends its time and test whether the same change can save time repeatedly there. The amount of time saved matters alongside the number of queries that improve. Per-query timings also show which parameter settings may still benefit from letting PostgreSQL choose the plan.
+\end{enumerate}
 
 \paragraph{Scope and future work.}
 This study evaluates JOB on IMDb, covering both JOB-sample and freshly generated unseen-parameter workloads across all 33 template families. Extending offline join-tree reuse and Tree-Mamba evaluation to novel join graphs and additional benchmarks (STATS-CEB, TPC-DS, DSB) is an important next step, particularly because Tree-Mamba's node encodings depend on schema-specific table identities. Extending multi-round repetition to the candidate-budget and explicit-join benchmarks will further sharpen confidence intervals around finer margins (such as the 0.19\% $K=2$ lead and 0.65\% non-template-26 improvement), while selectivity-aware gating and matched-checkpoint ablations can further separate the contributions of loss weighting, batch size, and hint routing.
@@ -505,22 +511,22 @@ Overall, our findings underscore the value of evaluating learned query optimizer
 
 \section{Contribution Statement and Deliverables}
 \subsection{Group Contribution Statement}
-Table~\ref{tab:contributions} breaks down each team member's role and contributions across the project.
+Table~\ref{tab:contributions} lists each team member's responsibilities.
 
 \begin{table}[htbp]
 \centering
-\caption{Breakdown of group member roles and contributions.}
+\caption{Group member roles and contributions.}
 \label{tab:contributions}
 \begin{tabularx}{\linewidth}{@{}llY@{}}
 \toprule
 Member & Student ID & Role and Contributions \\
 \midrule
-ZHANG Tiankuo & 60300288 & Topic selection, figure design, and report writing \\
-ZU Zeyuan & 60219542 & \textit{[TBD: Primary role and contributions]} \\
-MENG Quanlin & 61061314 & \textit{[TBD: Primary role and contributions]} \\
-LIU Fengqiong & 60951466 & \textit{[TBD: Primary role and contributions]} \\
-WANG Shihong & 60995230 & \textit{[TBD: Primary role and contributions]} \\
-ZHOU Liangpu & 60933701 & \textit{[TBD: Primary role and contributions]} \\
+ZHANG Tiankuo & 60300288 & Topic selection, figure and poster design, and report writing \\
+MENG Quanlin & 61061314 & Athena environment setup, reproduction workflow design, and explicit \texttt{JOIN} design and evaluation \\
+WANG Shihong & 60995230 & Model training, end-to-end reproduction, results analysis, and improvement proposals \\
+ZU Zeyuan & 60219542 & Candidate plan selector implementation and benchmarking, screening overhead analysis, and demo video recording \\
+LIU Fengqiong & 60951466 & Topic selection, performance metric verification, and results synthesis \\
+ZHOU Liangpu & 60933701 & Demo video scriptwriting \\
 \bottomrule
 \end{tabularx}
 \end{table}
