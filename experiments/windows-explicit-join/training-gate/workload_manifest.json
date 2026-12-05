@@ -1,0 +1,19 @@
+{
+  "query_count": 983,
+  "test_sql_sha256": "d4bd31916a275d866fc2c63312f750cdb09c190e22c24c2a13daecaf5d0b9ac6",
+  "policy_sha256": "3178af92f5115db406667abbc6964d757c77135e9c5dc9c27f69559f06867793",
+  "arms": [
+    "postgres_default",
+    "all_explicit",
+    "training_gated"
+  ],
+  "seed": 3407,
+  "runs_per_query_per_arm": 1,
+  "timeout": "120s",
+  "timing": "Routing, rewrite (when enabled), plain SELECT, and complete result fetch",
+  "timeout_accounting": "Observed elapsed time is included in workload totals; paired ratios require equal successful results",
+  "test_queries_matching_original_sql_tokens": {
+    "01_0012": "2b",
+    "31_0003": "32b"
+  }
+}

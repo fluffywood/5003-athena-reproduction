@@ -1,0 +1,62 @@
+{
+  "source_revision": "5c1e5e737ef469a7140b436e9630466aa0df5e6e",
+  "host": {
+    "os": "Microsoft Windows 11 Pro",
+    "build": "26200",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13400",
+    "physical_cores": 10,
+    "logical_cpus": 16,
+    "memory_bytes": 34135179264
+  },
+  "docker": {
+    "server_version": "29.9.3",
+    "architecture": "x86_64",
+    "vm_kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "vm_memory_bytes": 16657530880,
+    "vm_logical_cpus": 16,
+    "networking": "shared isolated database loopback, no published ports"
+  },
+  "postgres": {
+    "image": "athena-job-pg:16.1",
+    "image_id": "sha256:6ab7da208f23f549b0d3667737714fc13275e82640573bb7adee1d5fc5349c4d",
+    "details": {
+      "server": "PostgreSQL 16.1 on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "jit_available": false,
+      "table_count": 21,
+      "index_count": 21,
+      "settings": {
+        "default_statistics_target": "500",
+        "effective_cache_size": "5952MB",
+        "effective_io_concurrency": "200",
+        "geqo_threshold": "12",
+        "jit": "on",
+        "join_collapse_limit": "8",
+        "max_parallel_workers": "10",
+        "max_parallel_workers_per_gather": "4",
+        "random_page_cost": "4",
+        "shared_buffers": "1984MB",
+        "shared_preload_libraries": "pg_hint_plan,pg_prewarm",
+        "work_mem": "33MB"
+      }
+    },
+    "configuration": "Athena/postgres_service/postgresql.conf",
+    "import": "Athena/postgres_service/docker-entrypoint.sh",
+    "imported_title_rows": 2528312,
+    "local_source_archive_roots": [
+      "Athena_PG-a06410cb3bbeb41b5cdf75a5eba5bc786d170317",
+      "pg_hint_plan-REL16_1_6_1"
+    ]
+  },
+  "replay": {
+    "image": "athena-job-smoke:torch2.5",
+    "image_id": "sha256:4dcc1ac60119ddf89b2a3571b8b6d33c0dddb7a99246819acfc2368f2da7d5a2",
+    "runtime": {
+      "python": "3.11.10",
+      "numpy": "2.1.2",
+      "psycopg2": "2.9.10 (dt dec pq3 ext lo64)",
+      "tqdm": "4.67.1"
+    },
+    "gpu": false
+  },
+  "imdb_archive_sha256": "25f9d893c54f903366e0c263f88db0d429dbc2b159d4987ebc1e203242a7e988"
+}

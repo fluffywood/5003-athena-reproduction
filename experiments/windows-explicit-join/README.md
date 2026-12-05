@@ -1,0 +1,14 @@
+# Windows cross-platform replication
+
+This run replays the published Mac policies on Windows x86-64. It uses the same SQL, arm schedules, rewrite logic, timeout and client-side measurement scripts. The benchmark database uses PostgreSQL 16.1 from the pinned Athena_PG source. Every benchmark connection disables the join-order exporter. The Windows setup uses the repository's PostgreSQL settings and a fresh import of the verified IMDb archive. The measured changes are within-platform comparisons. Hardware, Linux userspace, PostgreSQL build, data statistics and cache state may differ between machines.
+
+The source checkout was `5c1e5e737ef469a7140b436e9630466aa0df5e6e`. `fresh-imdb` uses the unchanged 396-query workload and training-gated policy. `training-gate` uses the published gated policy with all three arms on 983 JOB-sample queries. `full-job` uses the published first-round policy with both arms on the same 983-query workload. Policy fitting and query generation are prior offline steps and were held fixed for this comparison.
+
+## Replay
+
+1. Start Docker Desktop with Linux containers. Use the IMDb archive whose SHA-256 is `25f9d893c54f903366e0c263f88db0d429dbc2b159d4987ebc1e203242a7e988`.
+2. From the repository root, run `./experiments/windows-explicit-join/start-database.ps1 -ImdbArchive <absolute-path-to-imdb.tgz>`. It imports a separate database and publishes no host port. `environment.json` records the images and versions actually used. The local images came from the Windows GPU reproduction. A Docker Hub connectivity failure prevented rebuilding the Ubuntu and Python Slim images during this run. To build equivalent runtime images on another host, use `Athena/postgres_service/Dockerfile` and `Athena/Dockerfile.replay`, then supply `-PostgresImage` and `-ReplayImage` respectively.
+3. For an independent rerun, use a clean worktree and move the three recorded suite directories outside that checkout before starting. Run `./experiments/windows-explicit-join/run.ps1`. It executes suites sequentially in the order fresh parameters, training-gated and first all-explicit. It waits for the import, checks the frozen inputs and uses the upstream harness's resume support for interrupted suites. Start a fresh run to obtain new timings after a prior completed run.
+4. Run `python experiments/windows-explicit-join/compare.py` with Matplotlib and NumPy installed to validate the logs and regenerate the two PDF figures, LaTeX table and comparison JSON. Compile `reports/athena-project-report.tex` from the `reports` directory.
+
+Each `measurements.jsonl` records client wall time, treatment application and result equality for the arms measured on that machine. The report uses total latency and P95 calculated from the complete per-arm timings. Excluding template 26 is a post-hoc sensitivity check, calculated by removing it from both arms without rerunning SQL.

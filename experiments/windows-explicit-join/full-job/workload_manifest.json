@@ -1,0 +1,10 @@
+{
+  "test_count": 983,
+  "test_sql_sha256": "d4bd31916a275d866fc2c63312f750cdb09c190e22c24c2a13daecaf5d0b9ac6",
+  "policy_sha256": "7a2268ea88922f66fa658d78fb66846cef0fbf2de64fc9fc86bea4e4509a9048",
+  "rng_seed": 3407,
+  "measured_pairs_per_query": 1,
+  "timeout_per_request": "120s",
+  "timed_operation": "Plain SELECT, policy routing/rendering, execute and complete result fetch",
+  "timeout_accounting": "Observed time until timeout stays in workload wall totals; no retry"
+}

@@ -36,14 +36,14 @@ LIU Fengqiong & 60951466 & Energy and Power Engineering \\
 ZHOU Liangpu & 60933701 & Energy and Power Engineering \\
 \bottomrule
 \end{tabular}}}
-\date{\small 2 December 2026}
+\date{\small 5 December 2026}
 
 \begin{document}
 \maketitle
 \vspace{-1.0em}
 
 \begin{abstract}
-Athena improves PostgreSQL query performance by exploring alternative join orders and ranking the resulting candidate plans with Tree-Mamba. We reproduce the IMDb Join Order Benchmark (JOB) workflow from a pinned upstream release, collect local execution labels, and train a model from scratch. Across three online trials on 983 JOB-sample queries, Athena's selected plans execute $1.18\text{--}1.19\times$ faster than stock PostgreSQL, yet end-to-end latency reaches $3.09\text{--}3.18\times$ the baseline because repeatedly planning hinted candidates dominates the critical path. We investigate two strategies to curb this overhead. First, capping online exploration to a fixed budget of two extra candidates brings end-to-end latency close to parity with PostgreSQL in a full paired run. Second, a CPU-only policy selects join trees offline and reuses them via explicit joins for templates that pass a leave-one-out training gate. This gated policy reduces end-to-end latency by 25.59\% on JOB-sample and by 5.66\% on 396 unseen parameter combinations drawn from the same 33 templates, lowering P95 latency on the latter workload by 40.04\%, with template~26 contributing the largest share of the net savings (${\sim}89\%$). We trace the root cause of the reproduction gap, analyze how offline join trees transfer across parameter distributions, and present an operator-level execution-plan diagnosis of representative speedups and regressions.
+Athena improves PostgreSQL query performance by exploring alternative join orders and ranking the resulting candidate plans with Tree-Mamba. We reproduce the IMDb Join Order Benchmark (JOB) workflow from a pinned upstream release, collect local execution labels, and train a model from scratch. Across three online trials on 983 JOB-sample queries, Athena's selected plans execute $1.18\text{--}1.19\times$ faster than stock PostgreSQL, yet end-to-end latency reaches $3.09\text{--}3.18\times$ the baseline because repeatedly planning hinted candidates dominates the critical path. We investigate two strategies to curb this overhead. First, capping online exploration to a fixed budget of two extra candidates brings end-to-end latency close to parity with PostgreSQL in a full paired run. Second, a CPU-only policy selects join trees offline and reuses them via explicit joins for templates that pass a leave-one-out training gate. On Mac, this gated policy reduces end-to-end latency by 25.59\% on JOB-sample and by 5.66\% on 396 unseen parameter combinations drawn from the same 33 templates, lowering P95 latency on the latter workload by 40.04\%, with template~26 contributing the largest share of the net savings (${\sim}89\%$). We trace the root cause of the reproduction gap, analyze how offline join trees transfer across parameter distributions, and present an operator-level execution-plan diagnosis. In a matched Windows x86-64 replay of the 396-query workload, total latency fell by 6.50\% while P95 rose by 23.49\%. A substantial share of the Windows net saving occurred on queries that ran the same SQL in both arms, underscoring the need to compare rewritten and fallback queries separately.
 \end{abstract}
 
 \vspace{-0.6em}
@@ -86,7 +86,7 @@ Execution-plan diagnostic & Isolated WSL x86-64 environment with stock PostgreSQ
 \end{tabularx}
 \end{table}
 
-Table~\ref{tab:environments} summarizes the three experimental environments used across the study. In the reproduction experiments, we record both database-reported execution time from \texttt{EXPLAIN ANALYZE} and client wall-clock time covering the complete request path. In the explicit-join benchmarks, we time ordinary \texttt{SELECT} statements through full result retrieval, including policy lookup and SQL rewriting when enabled. Because hardware, instrumentation, and baseline latencies vary across platforms, all comparisons are conducted as within-run paired measurements. Throughout the report, \emph{P95} denotes the 95th percentile of per-query latency, and a \emph{$>20\%$ regression} indicates that an alternative's measured latency exceeds $1.2\times$ that of its paired baseline.
+Table~\ref{tab:environments} summarizes the original experimental environments. Section~\ref{sec:cross-platform} adds a full Windows replay of the Mac CPU benchmarks. In the reproduction experiments, we record both database-reported execution time from \texttt{EXPLAIN ANALYZE} and client wall-clock time covering the complete request path. In the explicit-join benchmarks, we time ordinary \texttt{SELECT} statements through full result retrieval, including policy lookup and SQL rewriting when enabled. Because hardware, instrumentation, and baseline latencies vary across platforms, all comparisons are conducted as within-run paired measurements. Throughout the report, \emph{P95} denotes the 95th percentile of per-query latency, and a \emph{$>20\%$ regression} indicates that an alternative's measured latency exceeds $1.2\times$ that of its paired baseline.
 
 \section{Technical Design and Reproduction Workflow}
 \subsection{Pinning Source Versions and Preparing PostgreSQL}
@@ -426,6 +426,8 @@ Template & Table references & JOB-sample reduction & Fresh-parameter reduction \
 
 While a shared join graph allows a frozen tree to be syntactically reused across parameter variants, each variant's filter selectivity governs the actual intermediate cardinalities processed by that tree. Replacing an equality predicate on production year with a broad range, for instance, leaves the join graph unchanged but can inflate early join inputs and shift the optimal physical operator higher in the tree. This interaction motivates our operator-level diagnosis of a large speedup, a small speedup, and a regression.
 
+\input{athena-cross-platform-section.tex}
+
 \section{Execution-Plan Diagnosis: Why Can Explicit Joins Help?}
 Compared with full online Athena, explicit-join reuse eliminates candidate enumeration and neural scoring. Compared with stock PostgreSQL, restricting join search to a fixed grouping affects both planning latency and physical execution. Because faster planning and cheaper execution carry different deployment implications, we isolate the two mechanisms on three published cases (Table~\ref{tab:diagnostic-mac}).
 
@@ -509,6 +511,8 @@ We reproduced the full Athena JOB workflow—from local label collection and GPU
 \end{itemize}
 Overall, our findings underscore the value of evaluating learned query optimizers on end-to-end latency alongside execution quality, and of reporting per-template distributions alongside aggregate speedups.
 
+Section~\ref{sec:cross-platform} extends the CPU evaluation to Windows using the same frozen policies and workloads. The cross-platform figures report both the full workloads and the sensitivity to template~26.
+
 \section{Contribution Statement and Deliverables}
 \subsection{Group Contribution Statement}
 Table~\ref{tab:contributions} lists each team member's responsibilities.
@@ -536,6 +540,8 @@ ZHOU Liangpu & 60933701 & Demo video scriptwriting \\
 \item \textbf{Source Code Repository:} \href{https://github.com/fluffywood/5003-athena-reproduction}{https://github.com/fluffywood/5003-athena-reproduction}
 \item \textbf{Video Demonstration:} \textit{[TBD: Insert working video demonstration link]}
 \end{itemize}
+
+The Windows replay procedure and raw timings are in \texttt{experiments/windows-explicit-join/} in the linked source repository.
 
 \begin{thebibliography}{9}
 \bibitem{athena} Runzhong Li, Qilong Li, Haotian Liu, Rui Mao, Qing Li, and Bo Tang. Athena: An Effective Learning-based Framework for Query Optimizer Performance Improvement. \emph{Proceedings of the ACM on Management of Data}, 3(3), 2025. \href{https://doi.org/10.1145/3725395}{https://doi.org/10.1145/3725395}.

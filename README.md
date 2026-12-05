@@ -1,5 +1,12 @@
 # COMP5003 Athena 查询优化复现
 
+## Windows 跨平台复跑（2026-12-05）
+
+在 Windows 11、WSL 2 和 Docker 的 x86-64 环境上，使用同一份 IMDb 归档、Mac 提交的冻结策略、查询和执行顺序，复跑 396 条新参数和两组 983 条 JOB-sample 对照。396 条测试中，Windows 端到端总耗时下降 6.50%，P95 上升 23.49%。Mac 同轮对照的总耗时下降 5.66%，P95 下降 40.04%。完整报告同时列出实际改写、默认 SQL 回退和剔除模板 26 的结果。
+
+- [更新后的英文报告](reports/athena-project-report.pdf)
+- [复跑步骤、环境和原始计时](experiments/windows-explicit-join/)
+
 ## 新增实验：按模板复用显式 JOIN 连接树
 
 我们把 Athena 的候选连接树用于离线选树，再借鉴 BayesQO 的方式把选中的树写成带括号的 `CROSS JOIN`。每个模板从原始 JOB 的 113 条训练查询的归档计划中筛出最多两棵候选树，在 Mac 上实测候选并核对结果。候选耗时比同一训练查询的最快实测方案高出 20% 以上时，差值计入惩罚。根据训练结果为 33 个模板各固定一棵树。JOB-sample 模板 `28` 沿用了先前用 `29a`、`29b` 选出并在 `29c` 验证过的树。[BayesQO 论文 §5.1](https://www.speculative.tech/publications/sigmod25-bayesqo.pdf) · [选树记录](experiments/explicit-join-full-job/training.jsonl) · [冻结策略](experiments/explicit-join-full-job/policy.json)

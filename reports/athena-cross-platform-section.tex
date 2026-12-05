@@ -1,0 +1,46 @@
+\clearpage
+\section{Cross-Platform Replication on Windows}
+\label{sec:cross-platform}
+\input{athena-cross-platform-table.tex}
+
+\paragraph{Protocol.} We replayed the published Mac queries and frozen join trees on an Intel Core i5-13400 under Windows 11, WSL~2 and Docker. The local x86-64 container used PostgreSQL~16.1 from the same pinned Athena\_PG source, with its join-order exporter disabled in every session. The repository supplied the IMDb import script and database configuration. The IMDb archive matched the published SHA-256. We preserved the seed, per-query arm order, query text, policy, client wall-clock timer, and 120-second timeout. Each query ran once per arm. Baselines are measured within the same run and platform. The three replay schedules cover 983 queries in the first two-arm benchmark, 983 queries in the three-arm comparison, and 396 new parameter combinations. They exercise frozen policy transfer without refitting any tree or changing the workload.
+
+\paragraph{Platform differences.} The Mac used an ARM64 Ubuntu PostgreSQL build. The Windows experiment reused the local Debian-based x86-64 image and an existing Python~3.11 replay environment after Docker Hub was unavailable. Both recorded server versions are 16.1. The local build reported unavailable JIT support. The compiler, database statistics after import, VM resources, cache state and hardware can all affect timings. Two machines and one pass per arm can establish whether the observed result transfers to this setup. They cannot isolate the effect of the instruction set or the host operating system.
+
+\begingroup
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\captionof{table}{Same-run baseline and strategy totals. Positive percentages denote a reduction. The last column counts queries over 20\% slower than their paired baseline. Timings include query routing and SQL rewriting where applicable.}
+\label{tab:cross-platform}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Scenario & Host & Base (s) & Policy (s) & $\Delta$ total & $\Delta$ P95 & $>20\%$ \\
+\midrule
+\CrossPlatformRows
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+\begingroup
+\centering
+\includegraphics[width=\linewidth]{athena-cross-platform-overview.pdf}
+\captionof{figure}{Total latency reductions with all templates and after removing template~26 from both arms. Each bar uses its own platform and run's baseline. The exclusion is a recomputation of the observed timings.}
+\label{fig:cross-platform-overview}
+\endgroup
+
+\clearpage
+\subsection{Template-Level Transfer and Workload Sensitivity}
+
+\input{athena-cross-platform-findings.tex}
+
+\begingroup
+\centering
+\includegraphics[width=.90\linewidth]{athena-cross-platform-templates.pdf}
+\captionof{figure}{Contribution to total time saved by each of the 33 templates in the 396-query comparison. Both platforms tested 12 queries per template. Positive bars are time saved. Hatched bars mark templates where both arms ran identical SQL. The highlighted templates are 16, 22, and 26.}
+\label{fig:cross-platform-templates}
+\endgroup
+
+\paragraph{Interpretation.} Equal query counts can still yield concentrated gains because the slowest queries dominate total latency. The new parameters come from known IMDb templates and were chosen to yield non-null results. Stability over repeated runs and under a different template mix remains open.
+
+\clearpage
