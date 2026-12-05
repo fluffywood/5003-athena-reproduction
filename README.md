@@ -4,7 +4,8 @@
 
 在 Windows 11、WSL 2 和 Docker 的 x86-64 环境上，使用同一份 IMDb 归档、Mac 提交的冻结策略、查询和执行顺序，复跑 396 条新参数和两组 983 条 JOB-sample 对照。396 条测试中，Windows 端到端总耗时下降 6.50%，P95 上升 23.49%。Mac 同轮对照的总耗时下降 5.66%，P95 下降 40.04%。完整报告同时列出实际改写、默认 SQL 回退和剔除模板 26 的结果。
 
-- [更新后的英文报告](reports/athena-project-report.pdf)
+- [新版英文报告 v2](reports/athena-project-report-v2.pdf) · [上一版报告](reports/athena-project-report.pdf)
+- [英文竖版学术海报（A1）](reports/athena-poster-a1-portrait.pdf) · [海报生成脚本](reports/build-athena-poster.py)
 - [复跑步骤、环境和原始计时](experiments/windows-explicit-join/)
 
 ## 新增实验：按模板复用显式 JOIN 连接树
