@@ -79,14 +79,13 @@ JOB defines parameterized query families over the IMDb relational schema. Each \
 \toprule
 Environment & Configuration & Role \\
 \midrule
-Local reproduction & Windows, WSL 2, and Docker; RTX 3060 Ti (8 GiB); PyTorch 2.5.0 with CUDA 12.4; stock PostgreSQL 16.1 and Athena\_PG 16.1 & Label collection, GPU training, online reproduction, and candidate-budget sweeps \\
-Explicit-join benchmark & Apple Silicon Mac; PostgreSQL 16.1 in a Linux ARM64 container & CPU-only stock-plan and explicit-join evaluations \\
-Execution-plan diagnostic & Isolated WSL x86-64 environment with stock PostgreSQL 16.1 & Operator-level inspection of representative published query pairs \\
+Local reproduction & Docker on Windows via WSL~2; RTX~3060~Ti (8 GiB); PyTorch 2.5.0 with CUDA 12.4; stock PostgreSQL 16.1 and Athena\_PG 16.1 & Athena reproduction (including label collection) and candidate-budget evaluation. Tree-Mamba training and online plan scoring used an RTX~3060~Ti. \\
+Mac evaluation & Apple Silicon Mac; stock PostgreSQL 16.1 in an ARM64 Docker container & CPU-only stock-plan and explicit \texttt{JOIN} benchmarks and operator-level diagnostics of representative query pairs \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Table~\ref{tab:environments} summarizes the three experimental environments used across the study. In the reproduction experiments, we record both database-reported execution time from \texttt{EXPLAIN ANALYZE} and client wall-clock time covering the complete request path. In the explicit-join benchmarks, we time ordinary \texttt{SELECT} statements through full result retrieval, including policy lookup and SQL rewriting when enabled. Because hardware, instrumentation, and baseline latencies vary across platforms, all comparisons are conducted as within-run paired measurements. Throughout the report, \emph{P95} denotes the 95th percentile of per-query latency, and a \emph{$>20\%$ regression} indicates that an alternative's measured latency exceeds $1.2\times$ that of its paired baseline.
+Table~\ref{tab:environments} summarizes the two experimental environments used across the study. In the reproduction experiments, we record both database-reported execution time from \texttt{EXPLAIN ANALYZE} and client wall-clock time covering the complete request path. In the explicit-join benchmarks, we time ordinary \texttt{SELECT} statements through full result retrieval, including policy lookup and SQL rewriting when enabled. Because hardware, instrumentation, and baseline latencies vary across platforms, all comparisons are conducted as within-run paired measurements. Throughout the report, \emph{P95} denotes the 95th percentile of per-query latency, and a \emph{$>20\%$ regression} indicates that an alternative's measured latency exceeds $1.2\times$ that of its paired baseline.
 
 \section{Technical Design and Reproduction Workflow}
 \subsection{Pinning Source Versions and Preparing PostgreSQL}
@@ -121,7 +120,7 @@ To ensure faithful evaluation, we built a local replay adapter that applies the 
 Component & Upstream paper / release & Local implementation \& deviation \\
 \midrule
 Join-order exploration & Describes reusing intermediate optimizer state within a single planning pass & Pinned \texttt{Athena\_PG} (\texttt{a06410c}) exports join-order strings; public client submits one hinted \texttt{EXPLAIN} per candidate \\
-Tree-Mamba training & 200 epochs, seed 3407, $\text{lr}=10^{-5}$, TaiLr ($\alpha=1,\gamma=0.9$), batch size 512 & Identical locked \texttt{train.py} and hyperparameters, except batch size 256 to fit 8~GiB RTX~3060~Ti VRAM \\
+Tree-Mamba training & 200 epochs, seed 3407, $\text{lr}=10^{-5}$, TaiLr ($\alpha=1,\gamma=0.9$), batch size 512 & We used the locked \texttt{train.py} and retained the other hyperparameters. We reduced the batch size from 512 to 256 to fit the 8~GiB of VRAM on the RTX~3060~Ti used for Tree-Mamba training. \\
 Plan replay \& validation & \texttt{test\_model.py} prioritizes cached timings and shares hint export file & Custom replay adapter bypasses cache, clears stale hint exports, builds hints from raw SQL, fixes \texttt{PYTHONHASHSEED=3407}, and checks plan fingerprints \\
 Overhead reduction (extensions) & Full online candidate enumeration and Tree-Mamba scoring & Added online candidate budgets ($K\in\{2,5,10,20\}$) and CPU-only offline explicit-join tree reuse with LOO training gate \\
 \bottomrule
@@ -437,7 +436,7 @@ Here \texttt{mi}, \texttt{cc}, and \texttt{t} denote \texttt{movie\_info}, \text
 
 \begin{table}[htbp]
 \centering
-\caption{Published plain-\texttt{SELECT} wall-clock times (Mac benchmark) for the three diagnostic cases.}
+\caption{Wall-clock times for three representative queries from the Mac Docker benchmark.}
 \label{tab:diagnostic-mac}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
@@ -450,15 +449,15 @@ Case & Default (ms) & Explicit (ms) & Outcome \\
 \end{tabular}
 \end{table}
 
-\subsection{Paired WSL Diagnostic Protocol}
-Using the exact SQL text and frozen policy from the published fresh-parameter workload, we initialized stock PostgreSQL 16.1 on an isolated WSL x86-64 instance over a private Unix socket, verified the IMDb archive SHA-256 digest, and confirmed 21 tables, 21 indexes, and 2,528,312 rows in \texttt{title}. For each pair, we collected \texttt{EXPLAIN (ANALYZE, BUFFERS, SETTINGS, FORMAT JSON)} on both arms, followed by two repeat passes with reversed and then restored arm order (with I/O timing enabled). A separate plain-\texttt{SELECT} check confirmed identical non-null results across all three pairs.
+\subsection{Paired Execution-Plan Diagnostics}
+Using the exact SQL text and frozen policy from the published fresh-parameter workload, we ran the diagnostics against stock PostgreSQL 16.1 in an ARM64 Docker container on the Apple Silicon Mac used for the explicit-join benchmarks. The database used the verified IMDb archive and contained 21 tables, 21 indexes, and 2,528,312 rows in \texttt{title}. For each pair, we collected \texttt{EXPLAIN (ANALYZE, BUFFERS, SETTINGS, FORMAT JSON)} on both arms, followed by two repeat passes with reversed and then restored arm order (with I/O timing enabled). A separate plain-\texttt{SELECT} check confirmed identical non-null results across all three pairs.
 
-We separate top-level planning and execution times (Table~\ref{tab:wsl-repeats}) before inspecting per-node operators, rows per loop, loop counts, and buffer hits/reads. Because parent buffer counters include descendant work, we compare root buffer totals rather than summing across nodes. These instrumented timings isolate operator-level behavior in the WSL diagnostic environment.
+We separate top-level planning and execution times (Table~\ref{tab:diagnostic-repeats}) before inspecting per-node operators, rows per loop, loop counts, and buffer hits/reads. Because parent buffer counters include descendant work, we compare root buffer totals rather than summing across nodes.
 
 \begin{table}[htbp]
 \centering
-\caption{Paired planning and execution times across two repeat passes on WSL (range across passes).}
-\label{tab:wsl-repeats}
+\caption{Planning and execution times from two paired diagnostic passes in Docker on the Mac.}
+\label{tab:diagnostic-repeats}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Case & \multicolumn{2}{c}{Planning (ms)} & \multicolumn{2}{c}{Execution (ms)} \\
