@@ -1,39 +1,39 @@
-# COMP5003 Athena 查询优化复现
+# COMP5003 Athena Query Optimization Replication
 
-## 项目进度与交付
+## Project Progress and Deliverables
 
-[正式英文报告（PDF）](reports/athena-project-report.pdf) · [LaTeX 源文件](reports/athena-project-report.tex) · [演示视频](https://youtu.be/BAeYZOMZlb0)
+[Final report (PDF)](reports/athena-project-report.pdf) · [LaTeX source](reports/athena-project-report.tex) · [Video demonstration](https://youtu.be/BAeYZOMZlb0)
 
-1. **复现原版 Athena。** 在 Windows 的 WSL 2／Docker 环境采集 JOB 训练标签、训练 Tree-Mamba，并完成三轮 983 条 JOB-sample 在线对照。RTX 3060 Ti 用于模型训练和在线计划打分。选中的计划执行更快，但完整请求仍慢于默认 PostgreSQL，主要开销是反复为候选连接顺序生成完整计划。
-2. **探索如何减少在线候选。** 在 Windows 的复现环境测试固定候选数量上限。最多增加两条候选时，端到端总耗时与同轮 PostgreSQL 基本持平。早期学习型 Top-2 路由也做了独立对照，总耗时比固定 Top-2 略低，P95 略高。
-3. **评估按模板复用显式 `JOIN`。** 在 Apple Silicon Mac 的 ARM64 Docker 容器中运行 PostgreSQL 16.1，用 CPU 离线选树并验证模板开关。先跑 983 条 JOB-sample 对照，再用 396 条新参数查询验证冻结策略。三组代表性查询的 `EXPLAIN ANALYZE` 执行计划诊断也在这套 Mac 环境完成，见英文报告第 6 节。
+1. **Reproduce the original Athena workflow.** We collected JOB training labels, trained Tree-Mamba, and ran three online comparisons on 983 JOB-sample queries in Docker on Windows via WSL 2. An RTX 3060 Ti handled model training and online plan scoring. The selected plans executed faster, but end-to-end latency exceeded that of default PostgreSQL. The main overhead came from repeatedly building full plans for candidate join orders.
+2. **Reduce the number of online candidates.** We tested fixed candidate budgets in the Windows reproduction environment. With at most two additional candidates, total end-to-end time was close to that of PostgreSQL in the same run. A separate, earlier comparison found that learned Top-2 routing had slightly lower total latency and slightly higher P95 latency than fixed Top-2 routing.
+3. **Evaluate template-based reuse of explicit joins.** On an Apple Silicon Mac, we ran PostgreSQL 16.1 in an ARM64 Docker container and used the CPU to select join trees offline and validate which templates to enable. We compared strategies on 983 JOB-sample queries, then evaluated the frozen policy on 396 queries with new parameter values. We also ran `EXPLAIN ANALYZE` diagnostics for three representative query pairs in the same Mac environment. See Section 6 of the report.
 
-## 新增实验：按模板复用显式 JOIN 连接树
+## Explicit Join-Tree Reuse by Template
 
-我们把 Athena 的候选连接树用于离线选树，再借鉴 BayesQO 的方式把选中的树写成带括号的 `CROSS JOIN`。每个模板从原始 JOB 的 113 条训练查询的归档计划中筛出最多两棵候选树，在 Mac 上实测候选并核对结果。候选耗时比同一训练查询的最快实测方案高出 20% 以上时，差值计入惩罚。根据训练结果为 33 个模板各固定一棵树。JOB-sample 模板 `28` 沿用了先前用 `29a`、`29b` 选出并在 `29c` 验证过的树。[BayesQO 论文 §5.1](https://www.speculative.tech/publications/sigmod25-bayesqo.pdf) · [选树记录](experiments/explicit-join-full-job/training.jsonl) · [冻结策略](experiments/explicit-join-full-job/policy.json)
+We select join trees offline from Athena's candidates, then encode the chosen trees as parenthesized `CROSS JOIN` expressions following BayesQO. For each template, we shortlist up to two trees from the archived plans for the 113 original JOB training queries, measure the candidates on the Mac, and verify their results. If a candidate takes more than 20% longer than the fastest measured alternative for the same training query, the time difference counts toward its penalty. We freeze one tree for each of the 33 templates. JOB-sample template `28` reused a tree previously chosen using `29a` and `29b` and validated on `29c`. [BayesQO paper, §5.1](https://www.speculative.tech/publications/sigmod25-bayesqo.pdf) · [Tree selection records](experiments/explicit-join-full-job/training.jsonl) · [Frozen policy](experiments/explicit-join-full-job/policy.json)
 
-在线根据模板改写 `FROM`，在显式组设置 `join_collapse_limit=1`，保留树的连接分组。两组都用 `geqo_threshold=12`。PostgreSQL 仍自行选择扫描和物理连接算子。在线每条查询只提交一次 `SELECT`，在 Apple Silicon Mac 上用 CPU 完成，无需加载 Tree-Mamba。
+At query time, we rewrite the `FROM` clause according to the template and set `join_collapse_limit=1` in the explicit-join arm to preserve the tree's join grouping. Both arms use `geqo_threshold=12`. PostgreSQL still chooses scan and physical join operators. The Mac submits one `SELECT` per query using the CPU, without loading Tree-Mamba.
 
-### 用训练集决定哪些模板开启显式 JOIN
+### Selecting Templates Using the Training Set
 
-第二轮只用原始 JOB 的 113 条查询决定模板开关。每个模板轮流留一条查询做验证，从其余变体的归档计划筛候选，并用其余变体的本机实测选树。所有留出查询均通过结果和连接分组检查、合计耗时至少下降 5%，且没有一条慢超过 20%，该模板才开启显式 `JOIN`。留一验证检验的是选树流程。测试用的固定树再用该模板的全部原始变体选定，随后冻结开关和连接树。33 个模板中开启了 12 个，覆盖 360 条 JOB-sample 查询，其余 623 条走默认 PostgreSQL。[实验代码](experiments/explicit-join-training-gate/training_gate.py) · [训练清单](experiments/explicit-join-training-gate/training_manifest.json) · [留一验证记录](experiments/explicit-join-training-gate/training.jsonl) · [冻结策略](experiments/explicit-join-training-gate/policy.json)
+In the second round, we used only the 113 original JOB queries to decide which templates to enable. For each template, we held out one query at a time, shortlisted candidates from the archived plans for the remaining variants, and selected a tree using local measurements on those variants. A template qualified for explicit joins if every held-out query passed both the result and join-grouping checks, the combined latency fell by at least 5%, and no individual query became more than 20% slower. Leave-one-out validation evaluates the tree selection procedure. For testing, we selected the fixed tree using all original variants of that template, then froze both the enablement decision and the tree. We enabled 12 of 33 templates, covering 360 JOB-sample queries. The remaining 623 used default PostgreSQL. [Experiment code](experiments/explicit-join-training-gate/training_gate.py) · [Training manifest](experiments/explicit-join-training-gate/training_manifest.json) · [Leave-one-out records](experiments/explicit-join-training-gate/training.jsonl) · [Frozen policy](experiments/explicit-join-training-gate/policy.json)
 
-在同一台 Apple Silicon Mac 的 PostgreSQL 16.1 上交错执行三组，每组跑完 983 条。全开和按模板开启使用本轮选出的同一批树。每条 SQL 在每组执行一次，计时包含策略判断、需要时的改写、执行和读取完整结果。三组返回结果逐条一致，均无超时。[测试清单](experiments/explicit-join-training-gate/workload_manifest.json) · [983 条逐查询记录](experiments/explicit-join-training-gate/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-training-gate/results.json)
+We interleaved three benchmark arms on the same Apple Silicon Mac running PostgreSQL 16.1. Each arm ran all 983 queries. The all-explicit and training-gated arms used the same trees selected for this round. We timed each query once per arm, including policy lookup, rewriting when applicable, execution, and fetching the complete result. The three arms returned identical results for every query, with zero timeouts. [Workload manifest](experiments/explicit-join-training-gate/workload_manifest.json) · [Per-query records for 983 queries](experiments/explicit-join-training-gate/measurements.jsonl) · [Summary and per-template results](experiments/explicit-join-training-gate/results.json)
 
-| 本轮方案 | 显式 `JOIN` 条数 | 端到端总耗时 | 查询耗时 P95 | 比默认慢超过 20% | 耗时超过默认两倍 |
+| Strategy | Queries with explicit `JOIN` | Total end-to-end time | P95 query latency | More than 20% slower than default | More than twice the default time |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 默认 PostgreSQL | 0 | 1,029.232 秒 | 2.261 秒 | — | — |
-| 全开显式 `JOIN` | 983 | 818.330 秒 | 1.753 秒 | 171 | 64 |
-| **只开训练验证通过的模板** | **360** | **765.830 秒** | **1.739 秒** | **57** | **12** |
+| Default PostgreSQL | 0 | 1,029.232 s | 2.261 s | — | — |
+| All explicit `JOIN` | 983 | 818.330 s | 1.753 s | 171 | 64 |
+| **Training-gated explicit `JOIN`** | **360** | **765.830 s** | **1.739 s** | **57** | **12** |
 
-相比默认 PostgreSQL，只开启通过训练验证的模板，端到端总耗时下降 **25.59%**，P95 下降 **23.09%**。相比所有模板都启用显式 `JOIN`，按模板开启又节省了 **52.50 秒**，比默认 PostgreSQL 慢超过 20% 的查询从 **171 条降到 57 条**。
+Compared with default PostgreSQL, enabling only the templates that passed training validation reduced total end-to-end time by **25.59%** and P95 latency by **23.09%**. Compared with applying explicit joins to every template, this policy saved another **52.50 seconds** and reduced the number of queries more than 20% slower than default PostgreSQL **from 171 to 57**.
 
-本轮使用同一批此前已评估的 983 条 JOB-sample 查询。测试集中两条 SQL 与训练 SQL 的词法内容一致。排除 `01_0012` 和 `31_0003` 后，剩余 981 条的总耗时和 P95 分别比默认组下降 25.60% 和 23.84%，比默认慢超过 20% 的查询数仍从全开的 171 条降至 57 条。
+This round used the same 983 JOB-sample queries evaluated previously. Two test queries had the same SQL tokens as training queries. After excluding `01_0012` and `31_0003`, the remaining 981 queries showed a 25.60% reduction in total time and a 23.84% reduction in P95 latency relative to default. The count of queries more than 20% slower than default still fell from 171 in the all-explicit arm to 57 in the training-gated arm.
 
 <details>
-<summary>在 Mac 上重跑三组对照</summary>
+<summary>Rerun the three-arm benchmark on a Mac</summary>
 
-按下文的 Mac CPU 配置启动 IMDb 数据库并构建 `replay` 镜像。使用位于 Docker Desktop 可共享路径下的仓库，从根目录执行。新目录保存本次训练、策略和基准结果。中断后用原运行目录重新执行 `docker compose` 命令可以续跑。
+Use the Mac CPU setup below to start the IMDb database and build the `replay` image. Run these commands from the root of a checkout in a folder that Docker Desktop can share. The new directory saves the training output, policy, and benchmark results. To resume after an interruption, rerun the `docker compose` command with the original run directory.
 
 ```bash
 repo_root="$PWD"
@@ -49,30 +49,30 @@ docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps --
 
 </details>
 
-### 用 396 条新查询验证冻结策略
+### Validating the Frozen Policy on 396 New Queries
 
-第三轮沿用上一轮的模板开关、连接树和 5%／20% 的验证门槛。先冻结策略，再为同样的 33 个模板各生成 12 条查询。生成脚本保留原 SQL 的投影和连接关系，从 IMDb 实际能匹配的记录取新参数，并与 113 条原始 JOB、983 条 JOB-sample 和此前自建的 56 条查询去重。计时开始前保存 396 条 SQL 及其来源、参数和取样记录。[冻结策略](experiments/explicit-join-training-gate/policy.json) · [396 条 SQL 和取样记录](experiments/explicit-join-fresh-imdb/workload.json) · [运行清单与哈希](experiments/explicit-join-fresh-imdb/workload_manifest.json) · [生成脚本](experiments/explicit-join-fresh-imdb/scripts/generate_fresh.py)
+The third round used the same template switches, join trees, and 5% and 20% validation thresholds as the previous round. After freezing the policy, we generated 12 new queries for each of the same 33 templates. The generator preserves the original projections and join relationships, samples parameters from matching IMDb records, and removes duplicates of the 113 original JOB queries, the 983 JOB-sample queries, and 56 queries we had previously generated. Before timing, we saved all 396 SQL statements along with their sources, parameters, and sampling records. [Frozen policy](experiments/explicit-join-training-gate/policy.json) · [396 SQL statements and sampling records](experiments/explicit-join-fresh-imdb/workload.json) · [Run manifest and hashes](experiments/explicit-join-fresh-imdb/workload_manifest.json) · [Generation script](experiments/explicit-join-fresh-imdb/scripts/generate_fresh.py)
 
-在同一台 Apple Silicon Mac 的 PostgreSQL 16.1 上，每条查询在默认组和冻结策略组各执行一次，每个模板的 12 条查询各有一半先跑默认组、一半先跑策略组。策略组改写 12 个模板的 144 条查询，其余 252 条执行默认 SQL。全部 396 条均返回至少一个非空值，两组逐条一致，均无超时。[计时代码](experiments/explicit-join-fresh-imdb/scripts/measure_fresh.py) · [逐条计时](experiments/explicit-join-fresh-imdb/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-fresh-imdb/results.json)
+On the same Apple Silicon Mac running PostgreSQL 16.1, we executed each query once with default PostgreSQL and once with the frozen policy. For each template, half of the 12 queries ran in the default arm first, and half ran in the policy arm first. The policy rewrote 144 queries from 12 templates and ran the remaining 252 with the default SQL. All 396 queries returned at least one non-null value, with identical results in both arms and zero timeouts. [Timing code](experiments/explicit-join-fresh-imdb/scripts/measure_fresh.py) · [Per-query timings](experiments/explicit-join-fresh-imdb/measurements.jsonl) · [Summary and per-template results](experiments/explicit-join-fresh-imdb/results.json)
 
-| 指标 | 默认 PostgreSQL | 冻结策略 |
+| Metric | Default PostgreSQL | Frozen policy |
 | --- | ---: | ---: |
-| 端到端总耗时 | 598.117 秒 | 564.243 秒（**下降 5.66%**） |
-| 单条查询耗时 P95 | 3.484 秒 | 2.089 秒（**下降 40.04%**） |
-| 比默认慢超过 20% | — | 27 条 |
-| 耗时超过默认两倍 | — | 1 条 |
+| Total end-to-end time | 598.117 s | 564.243 s (**down 5.66%**) |
+| P95 query latency | 3.484 s | 2.089 s (**down 40.04%**) |
+| Queries more than 20% slower than default | — | 27 |
+| Queries taking more than twice the default time | — | 1 |
 
-冻结模板开关和连接树后，我们在同一份 IMDb 数据上测试了 396 条使用新参数的查询。相比默认 PostgreSQL，端到端总耗时下降 **5.66%**，P95 下降 **40.04%**。两组查询结果逐条一致，均无超时。
+After freezing the template switches and join trees, we tested 396 queries with new parameter values on the same IMDb dataset. Compared with default PostgreSQL, the policy reduced total end-to-end time by **5.66%** and P95 latency by **40.04%**. The two arms returned identical results for every query, with zero timeouts.
 
-- **实际改写的 144 条**合计从 136.036 秒降到 92.488 秒。其中 12 条慢超过 20%。另外 15 条明显变慢的查询在两组执行相同的默认 SQL，反映单次计时的波动。
-- **模板 `22` 的 12 条均走默认计划。** 仍开启的模板 `16` 合计耗时从 7.941 秒升到 10.409 秒，12 条中有 7 条慢超过 20%。其中 `16_fresh_11` 从 0.425 秒升到 0.888 秒，是本轮相对退化最大的一条。
+- **The 144 rewritten queries** took 92.488 seconds in total, down from 136.036 seconds. Of these, 12 were more than 20% slower. The other 15 queries that exceeded the slowdown threshold ran identical default SQL in both arms, showing variation between individual timings.
+- **All 12 queries in template `22` used default plans.** Template `16` remained enabled, and its total time rose from 7.941 to 10.409 seconds. Seven of its 12 queries were more than 20% slower. The largest relative slowdown was for `16_fresh_11`, which went from 0.425 to 0.888 seconds.
 
-本轮测的是同一份 IMDb 数据上，已知模板换用新参数时的表现。样本来自能命中数据的条件组合，每条 SQL 每组只有一次计时。
+This round measures how known templates perform with new parameter values on the same IMDb dataset. We sampled combinations that match database records and timed each SQL statement once per arm.
 
 <details>
-<summary>在 Mac 上复测已发布的 396 条 SQL</summary>
+<summary>Rerun the 396 published SQL statements on a Mac</summary>
 
-按下文的 Mac CPU 配置启动 IMDb 数据库并构建 `replay` 镜像。使用位于 Docker Desktop 可共享路径下的完整仓库，从根目录执行。新运行目录保存本轮计时。若中断，用同一个 `run_dir` 再执行 `docker compose` 命令即可续跑。
+Use the Mac CPU setup below to start the IMDb database and build the `replay` image. From the root of a complete checkout in a folder that Docker Desktop can share, run the following commands. The new directory saves the timings for this run. To resume after an interruption, rerun the `docker compose` command with the same `run_dir`.
 
 ```bash
 repo_root="$PWD"
@@ -92,27 +92,27 @@ docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps --
 
 </details>
 
-### 完整 JOB-sample 结果
+### Full JOB-sample Results
 
-第一轮全开实验在同一个 PostgreSQL 16.1 实例上，对 983 条查询做了两组配对实测。每条在两组各执行一次，并在每个模板内平衡先后顺序。计时包含策略侧 SQL 改写、执行和读取完整结果。983 条均应用了改写，返回结果逐条一致，两组均无超时。[逐查询记录](experiments/explicit-join-full-job/measurements.jsonl) · [汇总和分模板结果](experiments/explicit-join-full-job/results.json)
+In the first all-explicit experiment, we ran both arms of a paired comparison on the same PostgreSQL 16.1 instance. We ran each of the 983 queries once per arm and balanced which arm ran first within each template. Timing included any SQL rewriting, execution, and fetching the complete result. We rewrote all 983 queries in the explicit-join arm. Results matched for every query, with zero timeouts in both arms. [Per-query records](experiments/explicit-join-full-job/measurements.jsonl) · [Summary and per-template results](experiments/explicit-join-full-job/results.json)
 
-| 指标 | 默认 PostgreSQL | 显式 `JOIN` | 变化 |
+| Metric | Default PostgreSQL | Explicit `JOIN` | Change |
 | --- | ---: | ---: | ---: |
-| 端到端总耗时 | 905.325 秒 | 737.467 秒 | **下降 18.54%** |
-| 端到端 P95 | 1.950 秒 | 1.580 秒 | **下降 18.99%** |
+| Total end-to-end time | 905.325 s | 737.467 s | **down 18.54%** |
+| End-to-end P95 latency | 1.950 s | 1.580 s | **down 18.99%** |
 
-- **逐查询退化**共有 495 条变快、488 条变慢。276 条变慢超过 10%，178 条超过 20%，73 条耗时超过默认组的两倍。`22_0021` 从 0.273 秒升到 13.355 秒。
-- **收益集中在部分模板。** 33 个模板中有 19 个总耗时下降。JOB-sample 模板 `26` 从 214.07 秒降到 15.13 秒，节省约 199 秒。模板 `22` 从 38.97 秒升到 156.76 秒。去掉模板 `26`，其余 953 条的总耗时上升 4.50%。这轮实测支持按模板验证收益。
+- **Per-query slowdowns.** 495 queries ran faster and 488 ran slower. Of these, 276 were more than 10% slower, 178 were more than 20% slower, and 73 took more than twice as long as in the default arm. Query `22_0021` went from 0.273 to 13.355 seconds.
+- **The gains were concentrated in a few templates.** Total time fell for 19 of the 33 templates. JOB-sample template `26` went from 214.07 to 15.13 seconds, saving about 199 seconds. Template `22` went from 38.97 to 156.76 seconds. Excluding template `26`, the remaining 953 queries took 4.50% longer in total. These results motivated per-template validation.
 
-### 模板 28 的前期对照
+### Early Comparisons for Template 28
 
-用固定 `Leading` 提示时，30 条样本的请求总耗时从 4.892 秒升到 10.998 秒，主要开销来自规划。随后固定同一连接树，在一轮三组对照中用显式 `JOIN` 将总耗时从默认组的 4.766 秒降到 3.160 秒，但 P95 从 246 毫秒升到 414 毫秒。这 30 条的聚合结果均为 `NULL`。[固定提示结果](experiments/par2qo-template28/results.json) · [三组对照](experiments/par2qo-template28/explicit_join.json)
+With a fixed `Leading` hint, total request time for the 30-query sample rose from 4.892 to 10.998 seconds, mainly because of planning overhead. In a subsequent three-arm comparison with the same fixed join tree, explicit joins reduced total time from 4.766 seconds in the default arm to 3.160 seconds, while P95 latency rose from 246 to 414 milliseconds. The aggregate results were `NULL` for all 30 queries. [Fixed-hint results](experiments/par2qo-template28/results.json) · [Three-arm comparison](experiments/par2qo-template28/explicit_join.json)
 
-为另测非空数据，按原始 `29b` 的 SQL 结构从 IMDb 取了 56 组匹配参数。它们均未参与选树或校准。交错跑四次取逐查询中位数后，普通 `SELECT` 总耗时从 45.335 秒降到 42.579 秒，P95 从 954 毫秒降到 778 毫秒。45 条更快，11 条更慢，最大退化为 7.2%。这组参数独立于 983 条 JOB-sample 汇总。[冻结的非空参数](experiments/explicit-join-holdout/holdout.json) · [留出集结果](experiments/explicit-join-holdout/results.json)
+To test non-null results separately, we sampled 56 matching parameter combinations from IMDb using the original `29b` SQL structure. We excluded these combinations from tree selection and calibration. We interleaved four runs and used the median timing for each query. The total time for ordinary `SELECT` statements went from 45.335 to 42.579 seconds, and P95 latency went from 954 to 778 milliseconds. Of the 56 queries, 45 ran faster and 11 ran slower, with a maximum slowdown of 7.2%. The 983-query JOB-sample results exclude this independent sample. [Frozen non-null parameter sets](experiments/explicit-join-holdout/holdout.json) · [Holdout results](experiments/explicit-join-holdout/results.json)
 
-### 在 Mac 上重跑全量对照
+### Rerunning the Full Benchmark on a Mac
 
-按下文的 Mac CPU 配置启动 IMDb 数据库并构建 `replay` 镜像，再从仓库根目录执行。新建的运行目录会保存本次选树策略、逐查询记录和汇总。中断后使用原运行目录重跑同一命令，可从已保存的记录继续。[全量基准脚本](experiments/explicit-join-full-job/full_job.py) · [本次实验清单](experiments/explicit-join-full-job/workload_manifest.json)
+Use the Mac CPU setup below to start the IMDb database and build the `replay` image, then run the following commands from the repository root. The new directory saves the join-tree selection policy, per-query records, and summary. To resume after an interruption, rerun the same command with the original run directory. [Full benchmark script](experiments/explicit-join-full-job/full_job.py) · [Workload manifest](experiments/explicit-join-full-job/workload_manifest.json)
 
 ```bash
 repo_root="$PWD"
@@ -125,37 +125,37 @@ docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps \
   sh -c 'python -u /scripts/full_job.py train && python -u /scripts/full_job.py benchmark'
 ```
 
-## 本地 JOB 复现进展（2026-11-28）
+## Local JOB Reproduction Progress (2026-11-28)
 
-在已有 Mac 环境准备、作者结果回放和 CPU 路由方案的基础上，小组已在 Windows + Docker / WSL 2 + RTX 3060 Ti 上完成以下工作：
+After setting up the Mac environment, replaying the authors' results, and developing a CPU-based routing approach, we completed the following work on Windows with Docker, WSL 2, and an RTX 3060 Ti.
 
-1. 根据固定作者提交重新采集 113 条 JOB 训练查询的标签，并用 `batch_size=256`、seed=3407 训练 200 轮 Tree-Mamba，保留最终 `199.pt`。
-2. 对 983 条 JOB-sample 查询完成三轮全量在线对照。SQL 执行阶段获得约 1.178–1.193× 加速，但包含候选生成和评分的端到端耗时为 PostgreSQL 的 3.086–3.181 倍。
-3. 针对规划开销，测试最多 5、10、20 和 2 个额外候选。最新限额 2 为 906.815 秒，同轮 PostgreSQL 为 908.539 秒；P95 分别为 1.938 和 2.031 秒。端到端基本持平，单轮 0.19% 差值还需重复验证。
-4. 已完成受 MoEPlan 思路启发的早期本地 Top-2 实测：学习组 874.719 秒、固定组 884.060 秒，学习组总耗时少约 1.06%，P95 略高。此处每条测三次取中位数，且使用旧权重，不能直接与后期限额 2 的绝对耗时排名。
+1. Using the pinned upstream commit, we collected new execution-time labels for 113 JOB training queries and trained Tree-Mamba for 200 epochs with `batch_size=256` and seed 3407. We retained the final checkpoint, `199.pt`.
+2. We ran three full online trials on 983 JOB-sample queries. Athena's selected plans achieved approximately 1.178–1.193× SQL execution speedup. End-to-end latency, including candidate generation and scoring, was 3.086–3.181 times that of PostgreSQL.
+3. To reduce planning overhead, we tested budgets of 5, 10, 20, and 2 additional candidates. In the budget-of-two run, total latency was 906.815 seconds compared with 908.539 seconds for PostgreSQL in the same run. P95 was 1.938 and 2.031 seconds, respectively. End-to-end latency was essentially at parity. The 0.19% difference in this single run needs further validation.
+4. In an early local Top-2 experiment inspired by MoEPlan, learned routing took 874.719 seconds and fixed routing took 884.060 seconds. Learned routing reduced total latency by about 1.06%, with a slightly higher P95. The experiment used an earlier checkpoint and the median of three measurements per query. Comparing absolute latencies with the later budget-of-two experiment requires a shared checkpoint and timing protocol.
 
-同学提供 MoEPlan 仓库作为方案参考，小组将“先筛选、后生成计划”落实为本地提示库与路由实验。这套 15 特征线性排序实现位于 `Athena/local-job/routing.py`，与仓库原有 9 特征 RidgeRouter 分别保留。两者不是同一次端到端实验。
+Inspired by MoEPlan, we built a local hint library and tested routing policies that screen candidates before generating plans. The 15-feature linear ranker is in `Athena/local-job/routing.py`. The repository also includes its original 9-feature RidgeRouter. The end-to-end routing results above are for the 15-feature ranker.
 
-- [早期中文实验总结 v3](<reports/Athena 实验复现与优化总结 v3.pdf>)
-- [作者流程复现实验记录](Athena-repro-job256/实验记录.md)
-- [三轮在线结果](Athena-repro-job256/online/three-round-summary.json)
-- [限额 2 结果](Athena-repro-job256/budget-2-online/summary.json)
-- [早期路由结果](Athena/local-job/results/extensions.summary.json)
-- [环境与固定版本](Athena-repro-job256/provenance.json)
+- [Early Chinese-language experiment summary v3](<reports/Athena 实验复现与优化总结 v3.pdf>)
+- [Experiment log for reproducing the authors' workflow](Athena-repro-job256/实验记录.md)
+- [Results from three online trials](Athena-repro-job256/online/three-round-summary.json)
+- [Results for the budget of two](Athena-repro-job256/budget-2-online/summary.json)
+- [Early routing results](Athena/local-job/results/extensions.summary.json)
+- [Environment and pinned versions](Athena-repro-job256/provenance.json)
 
-最终权重 SHA-256：`d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705`。论文 JOB 的 1.75× 端到端加速尚未复现，当前完成范围不覆盖论文全部数据集和消融。
+The final checkpoint has SHA-256 `d1970d881308790f5e2b681c0f4c181e89e483d436dbc0b9bca6f8ff879f5705`. The paper's 1.75× end-to-end JOB speedup remains unreplicated locally, and some of its datasets and ablations are outside the scope of the completed work.
 
-原版 Athena 的直接截取、固定路由和学习路由仍待按同一新权重与候选预算做三轮对照。上方的显式 `JOIN` 是在 Mac 上运行的另一组 CPU 实验。
+A three-round comparison of direct Athena candidate truncation, fixed routing, and learned routing with the same new checkpoint and candidate budget remains pending. The explicit `JOIN` experiments above used a separate CPU-only setup on Mac.
 
-本目录提供报告、代码、权重、摘要和 CSV。完整原始候选与运行记录通过同一私有仓库的版本附件分享；下载精简版本后，请先按 [实验档案恢复说明](docs/experiment-artifacts.md) 恢复原始数据，再运行逐条重算脚本。本机双数据库流程尚未通过全新机器的安装验证。
+This repository contains reports, code, checkpoints, summaries, and CSV files. Complete raw candidate plans and run records are available as GitHub Release assets. If you downloaded the lightweight version, follow the [experiment archive restoration instructions](docs/experiment-artifacts.md) to restore the raw data before running the scripts that recompute per-query results. The local dual-database setup still awaits validation on a clean machine.
 
-## 一键配置与训练
+## One-Step Setup and Training
 
-项目复现 Athena 在 PostgreSQL 上的 JOB / IMDb 实验，并测试了受 MoEPlan 启发的岭回归路由和按模板复用显式 `JOIN` 的 CPU 方案。复现源码和 Docker 配置在 [Athena/](Athena)，新增显式 `JOIN` 实验保存在 [experiments/](experiments)。安装入口会下载并校验 IMDb 数据、构建镜像、启动 PostgreSQL，再检查数据库和选计划流程。
+This project reproduces Athena's JOB / IMDb experiments on PostgreSQL and evaluates MoEPlan-inspired ridge regression routing and a CPU-only approach that reuses explicit `JOIN` trees by template. The [Athena source and Docker configuration](Athena) support reproduction, and the [experiments directory](experiments) contains the explicit `JOIN` experiments. The setup scripts download and verify the IMDb data, build the images, start PostgreSQL, and check both the database and the plan selection workflow.
 
-### 在 Windows 上一键配置
+### One-Step Setup on Windows
 
-先打开 Docker Desktop，确认它运行的是 Linux 容器。用可以访问这个私有仓库的 GitHub 账号克隆项目。已经克隆过的电脑在仓库根目录运行 `git pull --ff-only` 即可更新。
+Start Docker Desktop and confirm that it is running Linux containers. Clone the repository. For an existing clone, run `git pull --ff-only` from the repository root to update it.
 
 ```powershell
 git clone https://github.com/fluffywood/5003-athena-reproduction.git
@@ -163,9 +163,9 @@ cd 5003-athena-reproduction
 .\setup.cmd
 ```
 
-克隆后，也可以双击项目根目录的 [setup.cmd](setup.cmd)。默认模式配置 PostgreSQL、IMDb、作者结果回放和岭回归的 CPU 环境。第一次会下载约 1.2 GB 的 IMDb 归档并导入数据库。看到 `Setup complete` 就表示环境检查通过。再次运行会复用已校验的归档和数据库卷。
+After cloning, you can also double-click [setup.cmd](setup.cmd) in the repository root. The default mode sets up PostgreSQL, IMDb, replay of the authors' results, and a CPU environment for ridge regression. On the first run, the script downloads about 1.2 GB of IMDb data and imports it into the database. The `Setup complete` message confirms that the environment checks passed. Subsequent runs reuse the verified archive and the database volume.
 
-要在 Windows 上配置 Tree-Mamba 的训练环境，使用带 NVIDIA GPU 的电脑、支持 WSL 2 的 Windows NVIDIA 驱动，以及 Docker Desktop 的 WSL 2 后端。以下命令先验证 CUDA，再用仓库自带的 JOB 数据启动训练。 [Docker Desktop GPU 配置](https://docs.docker.com/desktop/features/gpu/)
+To set up Tree-Mamba training on Windows, use an NVIDIA GPU, a Windows NVIDIA driver with WSL 2 support, and Docker Desktop with its WSL 2 backend. The following commands verify CUDA and then start training on the JOB data included in the repository. [Docker Desktop GPU setup](https://docs.docker.com/desktop/features/gpu/)
 
 ```powershell
 .\setup.cmd -Gpu
@@ -173,9 +173,9 @@ cd Athena
 docker compose run --rm athena
 ```
 
-### 在 Linux 服务器上训练
+### Training on a Linux Server
 
-默认训练镜像适用于 Linux amd64。服务器需提前装好 Docker、Docker Compose v2、NVIDIA 驱动和 [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。用具有该私有仓库访问权限的 GitHub 账号克隆并运行以下命令。
+The default training image targets Linux amd64. Install Docker, Docker Compose v2, NVIDIA drivers, and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) on the server. Clone the repository and run the following commands.
 
 ```bash
 git clone https://github.com/fluffywood/5003-athena-reproduction.git
@@ -185,9 +185,9 @@ cd Athena
 docker compose run --rm --user "$(id -u):$(id -g)" athena
 ```
 
-训练检查点写入 `Athena/models/athena/JOB/athena/3407/models/`。如果服务器需要其他 PyTorch CUDA 镜像，可在配置和训练前设置 `ATHENA_PYTORCH_IMAGE`。
+Training checkpoints are saved in `Athena/models/athena/JOB/athena/3407/models/`. If the server requires a different PyTorch CUDA image, set `ATHENA_PYTORCH_IMAGE` before setup and training.
 
-### 在 Mac 上配置与回放
+### Setup and Replay on Mac
 
 ```bash
 bash setup.sh --cpu
@@ -195,45 +195,45 @@ cd Athena
 docker compose -f docker-compose.yml -f compose.mac.yml run --rm replay
 ```
 
-Mac 上已验证数据库初始化、候选计划生成和 983 条作者记录的回放，并完成上方显式 `JOIN` 性能对照及三组代表性查询的执行计划诊断。
+On Mac, we verified database initialization, candidate plan generation, and replay of 983 records from the authors. We also ran the explicit `JOIN` performance comparisons above and analyzed the execution plans for three representative cases.
 
-### 项目材料和来源
+### Project Materials and Sources
 
-| 内容 | 位置 |
+| Material | Location |
 | --- | --- |
-| 配置脚本及复现改动 | [Windows](setup.cmd) · [Linux 和 Mac](setup.sh) · [Athena 源码与配置](Athena) |
-| 论文解读与实验计划 | [Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>) |
-| Athena 上游代码 | [固定提交 d5d52e9](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e) |
-| MoEPlan 源码 | [Jason010122/MoEPlan](https://github.com/Jason010122/MoEPlan) |
-| 原始论文和数据 | [Athena DOI](https://doi.org/10.1145/3725395) · [MoEPlan DOI](https://doi.org/10.1145/3800575) · [JOB IMDb 归档](https://event.cwi.nl/da/job/imdb.tgz) |
+| Setup scripts and reproduction changes | [Windows](setup.cmd) · [Linux and Mac](setup.sh) · [Athena source and configuration](Athena) |
+| Paper analysis and experiment plan | [Original Word document](<essay/Athena 论文解读与复现实验计划.docx>) |
+| Upstream Athena source | [Pinned commit d5d52e9](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e) |
+| MoEPlan source | [Jason010122/MoEPlan](https://github.com/Jason010122/MoEPlan) |
+| Original papers and data | [Athena DOI](https://doi.org/10.1145/3725395) · [MoEPlan DOI](https://doi.org/10.1145/3800575) · [JOB IMDb archive](https://event.cwi.nl/da/job/imdb.tgz) |
 
-脚本会把 IMDb 原始归档下载到本地。新训练的模型也保存在本地，论文可通过上面的 DOI 链接访问。
+The scripts download the original IMDb archive and save newly trained models locally. Use the DOI links above to access the papers.
 
-## Athena 论文解读与复现实验计划
+## Athena Paper Overview and Replication Plan
 
-[Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>)
+[Original Word document](<essay/Athena 论文解读与复现实验计划.docx>)
 
-Athena 用机器学习帮 PostgreSQL 给同一条 SQL 选更快的执行计划。下文保留项目早期的实验计划与上游默认配置。已完成的原版复现、在线候选探索和显式 `JOIN` 结果见上方项目进度，原版复现的具体流程见 [JOB 复现实验记录](Athena-repro-job256/实验记录.md)。
+Athena uses machine learning to help PostgreSQL choose faster execution plans for a SQL query. This section records the project's early experiment plan and the upstream defaults. See the project progress above for the completed Athena replication, online candidate exploration, and explicit `JOIN` results. The [JOB replication log](Athena-repro-job256/实验记录.md) documents the procedure used for the original Athena replication.
 
-### 同一条 SQL 为什么有快有慢
+### Why the Same SQL Query Can Run at Different Speeds
 
-假设你想找某位演员参演的法国电影。数据库可以先筛出这位演员的作品，再查这些电影的出品国。它也可以先找出所有法国电影，再查每部电影的演员。两条路返回同样的答案，但中途要读和拼接的数据量可能差很多。数据库把这些操作安排成一棵树，叫作执行计划。PostgreSQL 会在执行前估算每条路要处理多少行，再挑一个它认为最便宜的计划。估算偏差大时，就容易选错。
+Suppose you want to find French films featuring a particular actor. The database can filter for films featuring the actor and then check their countries of production. It can also find all French films first and then check the cast of each one. Both approaches return the same answer, but the amount of data they read and join along the way can differ substantially. An execution plan organizes these operations into a tree. Before running a query, PostgreSQL estimates how many rows each approach will process and picks the plan with the lowest estimated cost. Large estimation errors can lead it to choose a slow plan.
 
-### Athena 怎样选计划
+### How Athena Chooses an Execution Plan
 
-**先找不同走法**。Athena 重点改变最后一次连接把哪些表分到左右两边。它复用 PostgreSQL 在规划过程中已经算过的子计划，让不同的“最后一步”带出结构不同的完整候选。这样能扩大搜索范围，又省去把所有连接顺序逐个试一遍的成本。
+**Generate alternative plans.** Athena varies which tables are on the left and right sides of the final join. It reuses subplans that PostgreSQL has already computed during planning, so different final joins yield structurally distinct complete candidates. This expands the search without evaluating every join order individually.
 
-**再给计划打分**。Tree-Mamba 读取计划树上的操作类型、估计行数等信息。它先看相邻节点怎么配合，再从子节点往上汇总两条分支的信息，让上层知道下层做了什么。模型给每个候选一个相对分数，选分数最低的一条。这个分数用来排顺序。
+**Score the candidates.** Tree-Mamba reads plan-tree features such as operator types and estimated row counts. It first captures how neighboring nodes interact, then combines information from the two child branches as it moves up the tree. This gives each parent node information about the work performed below it. The model assigns each candidate a relative score and picks the one with the lowest score. The scores are used to rank plans.
 
-**让模型重视代价大的错误**。训练时，Athena 比较同一条 SQL 的两个计划，用实际耗时的差距给比较加权。把 100 毫秒和 110 毫秒排反，只多花 10 毫秒。把 100 毫秒和 10 秒排反，就会多花近 10 秒。作者用加权 TaiLr，让后面这类错误对训练的影响更大。
+**Give costly ranking errors more weight.** During training, Athena compares two plans for the same SQL query and weights the comparison by the difference in measured runtimes. Reversing two plans that take 100 and 110 milliseconds adds only 10 milliseconds. Reversing two plans that take 100 milliseconds and 10 seconds adds nearly 10 seconds. The authors use weighted TaiLr to give the latter kind of error more influence during training.
 
-论文表 2 报告，JOB 的端到端总耗时从原生 PostgreSQL 的 1666 秒降到 Athena 的 954 秒，耗时约为原来的 57%。STATS-CEB、TPC-DS 和 DSB 也有改善。我们先以 JOB 为主，因为我们已经用 Docker 配好 IMDB，仓库也提供了这组实验的查询和候选计划。[1][2]
+Table 2 of the paper reports that total end-to-end JOB time fell from 1666 seconds with stock PostgreSQL to 954 seconds with Athena, about 57% of the baseline. STATS-CEB, TPC-DS, and DSB also improved. Our initial focus was JOB because we had already set up IMDb in Docker and the repository supplies the queries and candidate plans for that experiment. [1][2]
 
-### 我们要复现哪些内容
+### Replication Steps
 
-#### 第一步核对本地环境
+#### Step 1. Verify the Local Environment
 
-这一步已完成。我们在 Apple Silicon Mac 上跑通了 Athena_PG 16.1，核对了 IMDB 的 21 张表和 title 表的 2,528,312 行。JOB 的 1a.sql 成功执行，优化器还为它生成了 12 条候选连接顺序。README 第 3.3 步读到了作者的全部 983 条 JOB-sample 执行记录。其总计约 818.366 秒，统计的是作者记录中的执行时间。论文的 954 秒还包括规划和模型打分，两组数字的计时范围不同。
+This step is complete. We ran Athena_PG 16.1 on an Apple Silicon Mac and verified that IMDb contained 21 tables and that the `title` table had 2,528,312 rows. JOB query `1a.sql` ran successfully, and the optimizer generated 12 candidate join orders for it. Following step 3.3 of the README, we read all 983 JOB-sample execution records supplied by the authors. Their recorded execution times totaled approximately 818.366 seconds. The 954 seconds reported in the paper also include planning and model scoring, so the two totals cover different portions of the workflow.
 
 ```bash
 cd Athena
@@ -241,9 +241,9 @@ docker compose -f docker-compose.yml -f compose.mac.yml up -d --wait postgres
 docker compose -f docker-compose.yml -f compose.mac.yml run --rm replay
 ```
 
-#### 第二步准备训练和测试用的查询计划
+#### Step 2. Prepare Plans for Training and Testing
 
-使用 workloads/JOB 中的 113 条原始查询训练，用 workloads/JOB-sample 中的 983 条扩展查询测试。这两组来自同一批 33 个查询模板，对应论文的 JOB 主实验。先用仓库自带的候选计划和耗时跑训练流程，再按参与连接的表数分组，每组挑几条重新采集，核实我们能生成候选、把提示传回数据库并得到实际耗时。接着为 983 条测试查询生成新的候选，并保留默认计划作为第 0 个候选。 [1 §7.1][2]
+Train on the 113 original queries in `workloads/JOB` and test on the 983 expanded queries in `workloads/JOB-sample`. Both sets draw from the same 33 query templates and correspond to the paper's main JOB experiment. First run the training workflow with the candidate plans and timings included in the repository. Then group queries by the number of joined tables and regenerate candidates for a few queries in each group to check that we can generate alternatives, pass hints back to the database, and measure actual runtimes. Finally, generate new candidates for the 983 test queries and keep the default plan as candidate 0. [1 §7.1][2]
 
 ```bash
 python -u src/Athena/generate_dataset.py --database imdb --workload JOB
@@ -251,11 +251,11 @@ python -u src/Athena/generate_dataset.py --database imdb --workload JOB-sample \
   --generate_candidate_plans
 ```
 
-上面第一条只有在我们要重采全部训练候选时才需要运行。生成脚本会写进 datasets。请在独立实验副本里运行，按查询名和计划指纹保存每个候选的对应关系。重新生成的候选编号可能变化，不能沿用旧的选中编号或耗时。候选生成脚本逐个拼接提示，重采前要确保每次都从原始 SQL 开始拼。仓库的 Docker Compose 配置通过 `ATHENA_PLANS_FILE` 指定候选计划文件 `/var/lib/athena-plans/Athena_join_order_plans.txt`，客户端和数据库通过共享卷访问。未设置该变量时，采集脚本回退到 `/tmp/Athena_join_order_plans.txt`。在自建环境中，请确保客户端能读取数据库写出的那个文件，并连接到对应的数据库实例。
+Run the first command only when regenerating all training candidates. The generator writes to `datasets`. Use a separate working copy and record each candidate by query name and plan fingerprint. Candidate indices can change when plans are regenerated, so record new selections and timings for the new candidate set. The generator adds hints one at a time. Before regenerating candidates, make sure each hint is added to the original SQL. The repository's Docker Compose configuration sets `ATHENA_PLANS_FILE` to `/var/lib/athena-plans/Athena_join_order_plans.txt`, which the client and database access through a shared volume. If that variable is unset, the collection script falls back to `/tmp/Athena_join_order_plans.txt`. In a custom setup, make sure the client can read the file written by the database and connects to the corresponding database instance.
 
-#### 第三步重新训练并让模型选计划
+#### Step 3. Retrain the Model and Select Plans
 
-原版训练和推理显式调用 CUDA。把这一步放到有 NVIDIA GPU 的 Linux 主机。若沿用上游 Compose，把训练命令里过时的 ours 改为 athena。上游 JOB 配置使用随机种子 3407、训练 200 轮、批大小 512、学习率 0.00001，加权损失的 α=1、γ=0.9。本仓库另外提供本地复现时用批大小 256 训练出的 [199.pt](Athena-repro-job256/run/models/athena/JOB/athena/3407-batch256/models/199.pt)。下面的命令在配好的 GPU 环境中运行。 [2]
+The upstream training and inference code explicitly uses CUDA. Run this step on a Linux host with an NVIDIA GPU. When using the upstream Compose configuration, replace the outdated `ours` method name in the training command with `athena`. The upstream JOB configuration uses random seed 3407, 200 training epochs, a batch size of 512, a learning rate of 0.00001, and weighted-loss parameters α=1 and γ=0.9. The repository also provides the [199.pt](Athena-repro-job256/run/models/athena/JOB/athena/3407-batch256/models/199.pt) checkpoint from our local replication with batch size 256. Run the commands below in the configured GPU environment. [2]
 
 ```bash
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
@@ -265,46 +265,46 @@ python src/Athena/test.py --dataset imdb/JOB-sample/Athena \
   --model models/athena/JOB/athena/3407/models/199.pt
 ```
 
-### 怎样知道我们复现到了什么
+### How to Evaluate the Replication
 
-#### 第四步在同一台机器上计时
+#### Step 4. Benchmark on the Same Machine
 
-对同一批 983 条测试 SQL，测原生 PostgreSQL 默认计划和完整 Athena。用相同数据、数据库参数、预热方式、超时限制和并发数。预热后交错运行各组，每条查询重复至少三次，取中位数。分别记录候选规划、模型打分和选中计划的执行时间，同时测从提交到完成的墙钟时间。端到端计时用当次生成的计划和当次打分。逐条记录执行计划、超时状态和每次耗时。
+Benchmark the stock PostgreSQL default plan and full Athena on the same 983 test queries. Use the same data, database settings, warm-up procedure, timeout, and concurrency level. After warm-up, interleave the two approaches, run each query at least three times, and report the median. Measure candidate planning, model scoring, and execution of the selected plan separately, as well as wall-clock time from submission to completion. End-to-end timing should include the plans generated and scored during that run. Record the execution plan, timeout status, and timing for each run of each query.
 
-正式计时要走实时执行路径。当前 scripts/test_model.py 优先读缓存，且实时分支只识别 JOP，README 却传 Athena。先修通该分支或写一个独立计时脚本，确认候选 0 不附加提示，其余候选只附加对应的 Leading 提示，并用 EXPLAIN 核对执行树。脚本打印的 GMRL 写死为 1，本次用逐查询实测数据自行计算指标。 [2]
+The benchmark must execute queries live. The current `scripts/test_model.py` prefers cached results, and its live path recognizes only `JOP`, while the README passes `Athena`. Fix that path or write a separate timing script. Verify that candidate 0 runs without a hint and that each other candidate receives only its corresponding `Leading` hint. Use `EXPLAIN` to verify the execution tree. The script prints a hard-coded GMRL of 1, so calculate the metrics from the measured per-query results. [2]
 
-#### 需要交付的结果
+#### Results to Report
 
-| **实验** | **论文的 JOB 对照** | **我们要交付的结果** |
+| **Experiment** | **JOB results in the paper** | **Results to report** |
 | --- | --- | --- |
-| 整体效果 | 表 2<br>PostgreSQL 1666 秒<br>Athena 954 秒 | 两组端到端总时间及加速比 |
-| 分项开销 | 表 9 至 11<br>规划、推理、训练 | 各阶段耗时及每条查询的候选数 |
-| 单条查询有没有变慢 | 图 8<br>36 条变慢，161 条变快 | 逐查询快慢、超时数及 P95 延迟 |
-| 加权损失有没有帮助 | 表 8<br>加权 TaiLr 954 秒<br>普通 BCE 1034 秒 | 用同一批候选和同一模型结构<br>重训对照组并实际计时 |
+| Overall performance | Table 2<br>PostgreSQL: 1666 seconds<br>Athena: 954 seconds | Total end-to-end time for both approaches and the speedup |
+| Cost by stage | Tables 9 to 11<br>Planning, inference, and training | Time per stage and the candidate count for each query |
+| Query-level regressions | Figure 8<br>36 queries slowed down, 161 sped up | Per-query speedups and slowdowns, timeout count, and P95 latency |
+| Benefit of the weighted loss | Table 8<br>Weighted TaiLr: 954 seconds<br>Standard BCE: 1034 seconds | Retrain and benchmark the control model with the same candidates and model architecture |
 
-表中的秒数来自作者的实验机器。图 8 略去差距小于 1 秒的查询。 [1 §7]
+Times in the table come from the authors' experimental machine. Figure 8 omits queries whose runtimes differ by less than 1 second. [1 §7]
 
-P95 是 95% 的查询都能在其内完成的时间。先完成前三项。第四项专门检查训练时按耗时差加权有没有用。固定候选、训练设置和种子，只改训练损失。普通 BCE 对照用等权，仓库代码里可设 α=0、γ=0。最终报告给出环境配置、每次运行的原始记录和汇总表。主要看 Athena 在我们机器上能否复现改善趋势，以及改善来自执行时间还是规划时间。 [2]
+P95 is the time within which 95% of queries complete. Complete the first three comparisons before testing the weighted loss. The fourth tests whether weighting the training loss by runtime differences helps. Keep the candidates, training configuration, and seed fixed and change only the loss. The standard BCE control uses equal weights. This can be configured in the repository code with α=0 and γ=0. Document the environment, raw records for each run, and summary tables in the final report. The main questions are whether Athena shows similar gains on our machine and how execution and planning times contribute to the result. [2]
 
-当前范围是 JOB 主实验。论文还在另外三个数据集上做了对照，并让训练和测试使用不同模板来检验稳健性。扩展复现需要单独准备这些数据和划分。 [1 §7.1–7.2]
+The current scope is the main JOB experiment. The paper also compares results on three other datasets and tests robustness by using different templates for training and testing. A broader replication would need to prepare those datasets and splits separately. [1 §7.1–7.2]
 
-### 先选连接顺序再生成计划
+### Select Join Orders Before Generating Plans
 
-#### 为什么借鉴 MoEPlan
+#### Motivation from MoEPlan
 
-论文表 9 中，JOB 的累计规划时间是 Athena 132 秒、原生 PostgreSQL 11 秒。仓库脚本先搜索连接顺序，再逐个生成计划。我们的目标是省下全量搜索时间，同时保留快计划。 [1][2]
+In Table 9 of the paper, cumulative JOB planning time was 132 seconds for Athena and 11 seconds for stock PostgreSQL. The repository scripts first search join orders, then generate plans one at a time. Our goal was to reduce the cost of that full search while retaining fast plans. [1][2]
 
-MoEPlan 从默认计划提取特征，学会先挑出值得尝试的优化器，再让胜出的优化器生成计划。我们借用先筛后生成的办法，把筛选对象换成 Athena 找到的连接顺序。生成计划后，仍由 Athena 的 Tree-Mamba 做最后一轮比较。 [3 §3]
+MoEPlan extracts features from the default plan, learns to shortlist promising optimizers, and lets the selected optimizers generate plans. We borrow this screening step and apply it to the join orders found by Athena. After generating the plans, Athena's Tree-Mamba still makes the final selection. [3 §3]
 
-#### 怎样建库和挑选
+#### Build the Candidate Library and Select Hints
 
-**离线准备**。每个 JOB 模板保存 3–5 条连接顺序，用 Leading 提示表达“先连哪些表”。仓库每个模板只有 2–6 条原始训练查询。先划好训练、校准和测试，再用训练查询建库，补测各候选的耗时。用这些耗时教一个跨模板共享的小模型，根据默认计划的估计行数和提示的结构给候选排序。测试查询留到最后评估。
+**Offline preparation.** Keep 3–5 join orders per JOB template, expressed as `Leading` hints. The repository contains only 2–6 original training queries per template. Define the training, calibration, and test splits first. Build the library from training queries and measure each candidate's runtime. Use the measured runtimes to train a small model shared across templates. The model ranks candidates using estimated row counts from the default plan and the structure of the hint. Reserve the test queries for final evaluation.
 
-**在线挑选**。同一个模板换了演员或年份，先筛哪张表可能就要变。模型先看这次查询的默认计划，再挑两条提示。PostgreSQL 只为这两条提示生成新计划，Tree-Mamba 从它们和默认计划中选一条。遇到未见模板时，走完整 Athena。
+**Online selection.** When an actor or year changes within a template, the best table to filter first may change too. The model reads the default plan for the current query and selects two hints. PostgreSQL generates new plans only for those hints, and Tree-Mamba chooses among those two plans and the default. Unseen templates fall back to full Athena.
 
-#### 在 Mac 上跑岭回归小模型
+#### Run the Ridge Regression Model on a Mac
 
-[岭回归实验脚本](Athena/scripts/run_ridge_router.py) 从 JOB 训练查询收集 `Leading` 提示和实测耗时。它读取默认计划里的估计行数，用岭回归预测每条提示相对默认计划的耗时，再为分数最低的两条提示生成候选。先在已经配好 IMDb 的 Mac 上试模板 1。串行运行采集命令，因为数据库把候选顺序写到共享文件里。
+The [ridge regression experiment script](Athena/scripts/run_ridge_router.py) collects `Leading` hints and measured runtimes from the JOB training queries. It reads estimated row counts from the default plan, uses ridge regression to predict each hinted plan's runtime relative to the default, and generates candidates for the two lowest-scoring hints. Start with template 1 on a Mac with IMDb configured. Run collection commands serially because the database writes candidate join orders to a shared file.
 
 ```bash
 cd Athena
@@ -323,23 +323,23 @@ docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps \
   -v "$ridge_dir:/ridge:ro" replay \
   python scripts/run_ridge_router.py route --model /ridge/model.json --query 00_0000 > "$ridge_dir/route.json"
 
-printf '实验文件保存在 %s\n' "$ridge_dir"
+printf 'Experiment files saved in %s\n' "$ridge_dir"
 ```
 
-`samples.json` 保存提示和实测耗时，`model.json` 保存岭回归权重和候选库，`route.json` 保存默认计划、生成的候选和规划次数。`fallback_required` 表示该查询应交给完整 Athena。这个 CPU 实验在生成候选后结束，完整实验再用 Tree-Mamba 选出要执行的计划。
+`samples.json` stores hints and measured runtimes. `model.json` stores the ridge regression weights and the candidate library. `route.json` stores the default plan, generated candidates, and the number of planner calls. `fallback_required` indicates that full Athena should handle the query. This CPU experiment ends after candidate generation. In the full experiment, Tree-Mamba then chooses the plan to execute.
 
-#### 怎样验证挑得值不值
+#### Evaluate Whether Screening Helps
 
-**Mac 上先做小样本**。先挑几个模板，两组都保留默认计划、额外生成两条候选。一组固定挑训练时平均最快的两条，另一组让模型按当前 SQL 挑。把小候选库里的计划都实测一遍，再记录两组的规划器调用次数、规划耗时，以及各自保留的最快计划离全库最快差多少。
+**Start with a small sample on a Mac.** Choose a few templates. Both approaches retain the default plan and generate two additional candidates. The fixed approach chooses the two hints with the fastest average training runtime, while the learned approach selects hints for the current query. Benchmark all plans in the small candidate library. Record planner calls and planning times for both approaches, along with the gap between the fastest plan retained by each and the fastest plan in the full library.
 
-**用 GPU 做完整对照**。锁定候选库和路由，用同一个 Tree-Mamba 检查点比较完整 Athena、固定两条和模型挑两条，另测原生 PostgreSQL。记录端到端总耗时、P95 和明显变慢的查询数，把读取默认计划和路由的耗时也算进去。第一轮结论只覆盖已见模板的新参数。
+**Run the full comparison on a GPU.** Freeze the candidate library and routing policy. Use a common Tree-Mamba checkpoint to compare full Athena, fixed Top-2, and learned Top-2. Include a separate stock PostgreSQL baseline. Record total end-to-end runtime, P95, and the number of queries that slow down substantially. Include the time to obtain the default plan and route the query. The first round covers new parameters for known templates.
 
-学习组要比固定组少漏快计划，并且比完整 Athena 的端到端总时间更短、P95 没有恶化，才值得保留。
+Keep learned routing only if it misses fewer fast plans than fixed routing, reduces end-to-end time relative to full Athena, and preserves or improves P95.
 
-#### 参考资料
+#### References
 
-- [1] Li 等，Athena，SIGMOD 2025。 [原文 DOI](https://doi.org/10.1145/3725395)
+- [1] Li et al., Athena, SIGMOD 2025. [Paper DOI](https://doi.org/10.1145/3725395)
 
-- [2] Athena 作者仓库，复现代码基于 d5d52e9。 [README 和源码](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e)
+- [2] Athena upstream repository. The replication is based on `d5d52e9`. [README and source code](https://github.com/DBGroup-SUSTech/Athena/tree/d5d52e950a5d14c43c65227c82c1778acdb7454e)
 
-- [3] Liu 等，MoEPlan，ACM TKDD，2026 年 4 月。 [论文 DOI](https://doi.org/10.1145/3800575)
+- [3] Liu et al., MoEPlan, ACM TKDD, April 2026. [Paper DOI](https://doi.org/10.1145/3800575)
