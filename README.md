@@ -1,5 +1,13 @@
 # COMP5003 Athena 查询优化复现
 
+## 项目进度与交付
+
+[正式英文报告（PDF）](reports/athena-project-report.pdf) · [LaTeX 源文件](reports/athena-project-report.tex) · [演示视频](https://youtu.be/BAeYZOMZlb0)
+
+1. **复现原版 Athena。** 在 Windows 的 WSL 2／Docker 环境采集 JOB 训练标签、训练 Tree-Mamba，并完成三轮 983 条 JOB-sample 在线对照。RTX 3060 Ti 用于模型训练和在线计划打分。选中的计划执行更快，但完整请求仍慢于默认 PostgreSQL，主要开销是反复为候选连接顺序生成完整计划。
+2. **探索如何减少在线候选。** 在 Windows 的复现环境测试固定候选数量上限。最多增加两条候选时，端到端总耗时与同轮 PostgreSQL 基本持平。早期学习型 Top-2 路由也做了独立对照，总耗时比固定 Top-2 略低，P95 略高。
+3. **评估按模板复用显式 `JOIN`。** 在 Apple Silicon Mac 的 ARM64 Docker 容器中运行 PostgreSQL 16.1，用 CPU 离线选树并验证模板开关。先跑 983 条 JOB-sample 对照，再用 396 条新参数查询验证冻结策略。三组代表性查询的 `EXPLAIN ANALYZE` 执行计划诊断也在这套 Mac 环境完成，见英文报告第 6 节。
+
 ## 新增实验：按模板复用显式 JOIN 连接树
 
 我们把 Athena 的候选连接树用于离线选树，再借鉴 BayesQO 的方式把选中的树写成带括号的 `CROSS JOIN`。每个模板从原始 JOB 的 113 条训练查询的归档计划中筛出最多两棵候选树，在 Mac 上实测候选并核对结果。候选耗时比同一训练查询的最快实测方案高出 20% 以上时，差值计入惩罚。根据训练结果为 33 个模板各固定一棵树。JOB-sample 模板 `28` 沿用了先前用 `29a`、`29b` 选出并在 `29c` 验证过的树。[BayesQO 论文 §5.1](https://www.speculative.tech/publications/sigmod25-bayesqo.pdf) · [选树记录](experiments/explicit-join-full-job/training.jsonl) · [冻结策略](experiments/explicit-join-full-job/policy.json)
@@ -130,7 +138,7 @@ docker compose -f docker-compose.yml -f compose.mac.yml run -T --rm --no-deps \
 
 同学提供 MoEPlan 仓库作为方案参考，小组将“先筛选、后生成计划”落实为本地提示库与路由实验。这套 15 特征线性排序实现位于 `Athena/local-job/routing.py`，与仓库原有 9 特征 RidgeRouter 分别保留。两者不是同一次端到端实验。
 
-- [最新总结报告](<reports/Athena 实验复现与优化总结 v3.pdf>)
+- [早期中文实验总结 v3](<reports/Athena 实验复现与优化总结 v3.pdf>)
 - [作者流程复现实验记录](Athena-repro-job256/实验记录.md)
 - [三轮在线结果](Athena-repro-job256/online/three-round-summary.json)
 - [限额 2 结果](Athena-repro-job256/budget-2-online/summary.json)
@@ -189,7 +197,7 @@ cd Athena
 docker compose -f docker-compose.yml -f compose.mac.yml run --rm replay
 ```
 
-Mac 上已验证数据库初始化、候选计划生成、983 条作者记录的回放，以及上方显式 `JOIN` 的全量实测。原版 Tree-Mamba 的本地训练使用下文记录的 NVIDIA GPU 环境。
+Mac 上已验证数据库初始化、候选计划生成和 983 条作者记录的回放，并完成上方显式 `JOIN` 性能对照及三组代表性查询的执行计划诊断。
 
 ### 项目材料和来源
 
@@ -207,7 +215,7 @@ Mac 上已验证数据库初始化、候选计划生成、983 条作者记录的
 
 [Word 原稿](<essay/Athena 论文解读与复现实验计划.docx>)
 
-Athena 用机器学习帮 PostgreSQL 给同一条 SQL 选更快的执行计划。我们先在电影数据库 IMDB 上复现它的 JOB 主实验。接着试一个小改动，让模型先挑几条值得试的连接顺序，再生成对应的计划，看看能否省下搜索时间。前期已在 Mac 上运行数据库、生成候选连接顺序和回放作者记录；后续在 Windows / RTX 3060 Ti 上完成了 batch_size=256 的重新训练和三轮本机在线实测，结果见上方进度摘要。下文保留最初的实验计划与默认配置，具体已完成流程以 Athena-repro-job256/实验记录.md 为准。
+Athena 用机器学习帮 PostgreSQL 给同一条 SQL 选更快的执行计划。下文保留项目早期的实验计划与上游默认配置。已完成的原版复现、在线候选探索和显式 `JOIN` 结果见上方项目进度，原版复现的具体流程见 [JOB 复现实验记录](Athena-repro-job256/实验记录.md)。
 
 ### 同一条 SQL 为什么有快有慢
 
@@ -245,7 +253,7 @@ python -u src/Athena/generate_dataset.py --database imdb --workload JOB-sample \
   --generate_candidate_plans
 ```
 
-上面第一条只有在我们要重采全部训练候选时才需要运行。生成脚本会写进 datasets。请在独立实验副本里运行，按查询名和计划指纹保存每个候选的对应关系。重新生成的候选编号可能变化，不能沿用旧的选中编号或耗时。候选生成脚本逐个拼接提示，重采前要确保每次都从原始 SQL 开始拼。脚本还要能读到数据库写的 /tmp/Athena_join_order_plans.txt。把客户端和数据库放在同一容器，或共享存放该文件的目录，并让客户端指向数据库。
+上面第一条只有在我们要重采全部训练候选时才需要运行。生成脚本会写进 datasets。请在独立实验副本里运行，按查询名和计划指纹保存每个候选的对应关系。重新生成的候选编号可能变化，不能沿用旧的选中编号或耗时。候选生成脚本逐个拼接提示，重采前要确保每次都从原始 SQL 开始拼。仓库的 Docker Compose 配置通过 `ATHENA_PLANS_FILE` 指定候选计划文件 `/var/lib/athena-plans/Athena_join_order_plans.txt`，客户端和数据库通过共享卷访问。未设置该变量时，采集脚本回退到 `/tmp/Athena_join_order_plans.txt`。在自建环境中，请确保客户端能读取数据库写出的那个文件，并连接到对应的数据库实例。
 
 #### 第三步重新训练并让模型选计划
 
