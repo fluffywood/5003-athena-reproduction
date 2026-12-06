@@ -40,7 +40,15 @@ ZHOU Liangpu & 60933701 & Energy and Power Engineering \\
 
 \begin{document}
 \maketitle
-\vspace{-1.0em}
+\vspace{-1.15em}
+\begin{center}
+  \begingroup
+  \setlength{\fboxsep}{7pt}
+  \href{https://youtu.be/BAeYZOMZlb0}{\colorbox{cTeal}{\textcolor{white}{\bfseries Watch the project demonstration on YouTube}}}
+  \endgroup\\[0.32em]
+  {\small\url{https://youtu.be/BAeYZOMZlb0}}
+\end{center}
+\vspace{-0.9em}
 
 \begin{abstract}
 Athena improves PostgreSQL query performance by exploring alternative join orders and ranking the resulting candidate plans with Tree-Mamba. We reproduce the IMDb Join Order Benchmark (JOB) workflow from a pinned upstream release, collect local execution labels, and train a model from scratch. Across three online trials on 983 JOB-sample queries, Athena's selected plans execute $1.18\text{--}1.19\times$ faster than stock PostgreSQL, yet end-to-end latency reaches $3.09\text{--}3.18\times$ the baseline because repeatedly planning hinted candidates dominates the critical path. We investigate two strategies to curb this overhead. First, capping online exploration to a fixed budget of two extra candidates brings end-to-end latency close to parity with PostgreSQL in a full paired run. Second, a CPU-only policy selects join trees offline and reuses them via explicit joins for templates that pass a leave-one-out training gate. This gated policy reduces end-to-end latency by 25.59\% on JOB-sample and by 5.66\% on 396 unseen parameter combinations drawn from the same 33 templates, lowering P95 latency on the latter workload by 40.04\%, with template~26 contributing the largest share of the net savings (${\sim}89\%$). We trace the root cause of the reproduction gap, analyze how offline join trees transfer across parameter distributions, and present an operator-level execution-plan diagnosis of representative speedups and regressions.
@@ -533,7 +541,7 @@ ZHOU Liangpu & 60933701 & Demo video scriptwriting \\
 \subsection{Links to Deliverables}
 \begin{itemize}[leftmargin=*,itemsep=3pt,topsep=4pt]
 \item \textbf{Source Code Repository:} \href{https://github.com/fluffywood/5003-athena-reproduction}{https://github.com/fluffywood/5003-athena-reproduction}
-\item \textbf{Video Demonstration:} \textit{[https://youtu.be/BAeYZOMZlb0]}
+\item \textbf{Video Demonstration:} \url{https://youtu.be/BAeYZOMZlb0}
 \end{itemize}
 
 \begin{thebibliography}{9}
